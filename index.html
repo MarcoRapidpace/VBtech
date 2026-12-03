@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CasinoVibes CRM Flow — Campaign Previews</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    padding: 40px 20px;
+    background: radial-gradient(circle at top, #2B1540 0%, #100818 100%);
+    font-family: 'Poppins', Arial, sans-serif;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+}
+.container {
+    width: 100%;
+    max-width: 650px;
+    background: linear-gradient(180deg, #1E1230 0%, #150D22 100%);
+    border: 1px solid rgba(255, 107, 53, 0.25);
+    border-radius: 16px;
+    padding: 35px;
+    box-shadow: 0 0 25px rgba(255, 107, 53, 0.12);
+}
+.wordmark {
+    display: block;
+    text-align: center;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+    color: #fff;
+    margin-bottom: 16px;
+}
+.wordmark span { color: #FF6B35; }
+h1 { font-size: 24px; font-weight: 800; text-align: center; margin: 0 0 6px; }
+.subtitle {
+    font-size: 13px; color: #FF6B35; text-align: center; margin-bottom: 22px;
+    font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+}
+.switch { display: flex; gap: 8px; justify-content: center; margin-bottom: 26px; flex-wrap: wrap; }
+.switch a {
+    font-size: 12px; font-weight: 600; text-decoration: none; color: #C5B8D4;
+    border: 1px solid #3D2A5C; border-radius: 20px; padding: 7px 16px; transition: .2s;
+}
+.switch a:hover { border-color: #FF6B35; color: #fff; }
+.switch a.on { background: #FF6B35; border-color: #FF6B35; color: #150D22; }
+.statusbar {
+    background: rgba(255, 201, 77, 0.08); border: 1px solid rgba(255, 201, 77, 0.3);
+    border-radius: 10px; padding: 13px 16px; font-size: 12.5px; line-height: 20px;
+    color: #E6D9C6; margin-bottom: 30px;
+}
+.statusbar strong { color: #FFC94D; }
+.section-title {
+    font-size: 13px; font-weight: 700; color: #FF6B35; text-transform: uppercase;
+    letter-spacing: 1px; margin: 32px 0 12px; border-bottom: 1px dashed rgba(255, 107, 53, 0.3);
+    padding-bottom: 6px;
+}
+.intro { font-size: 13.5px; line-height: 22px; color: #C5B8D4; margin: 0 0 18px; }
+
+/* featured preview */
+.featured { display: flex; gap: 22px; align-items: flex-start; margin-bottom: 8px; }
+.feat-phone {
+    flex: 0 0 185px; min-width: 0; background: #0B0612; border: 1px solid #3D2A5C;
+    border-radius: 18px; padding: 9px; position: relative;
+}
+.feat-screen { height: 310px; border-radius: 11px; overflow: hidden; background: #120A1C; position: relative; }
+/* The email is 600px wide; scale it down so the whole template is legible in the frame. */
+.feat-screen iframe {
+    position: absolute; top: 0; left: 0;
+    width: 600px; height: 1115px; border: 0; display: block;
+    transform: scale(0.278); transform-origin: top left;
+}
+.feat-hint { display: block; text-align: center; font-size: 10px; color: #8C7AA3; margin-top: 7px; }
+.feat-copy { flex: 1; min-width: 0; }
+.feat-eyebrow { font-size: 10.5px; letter-spacing: 1.5px; text-transform: uppercase; color: #FFC94D; font-weight: 700; }
+.feat-title { font-size: 21px; font-weight: 800; margin: 6px 0 8px; line-height: 27px; }
+.feat-title span { color: #FF6B35; }
+.feat-body { font-size: 13px; line-height: 21px; color: #C5B8D4; margin: 0 0 12px; }
+.feat-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.feat-chips span {
+    font-size: 10.5px; background: #2A1A42; border: 1px solid #3D2A5C;
+    border-radius: 12px; padding: 4px 10px; color: #D9CDE6;
+}
+@media (max-width: 620px) { .featured { flex-direction: column; } .feat-phone { flex: 1 1 auto; width: 100%; max-width: 230px; margin: 0 auto; } }
+
+/* journey map */
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 11px; color: #A796BA; margin-bottom: 16px; }
+.legend i { display: inline-block; width: 13px; height: 11px; border-radius: 3px; vertical-align: middle; margin-right: 5px; }
+.map-block { margin-bottom: 28px; }
+.map-label {
+    font-size: 12px; font-weight: 700; color: #fff; background: #2A1A42;
+    border-left: 3px solid #FF6B35; border-radius: 0 6px 6px 0; padding: 8px 12px; margin-bottom: 14px;
+}
+.map-label em { color: #A796BA; font-style: normal; font-weight: 500; }
+.flow { padding-left: 2px; }
+.node {
+    display: block; border-radius: 9px; padding: 11px 14px; text-decoration: none;
+    font-size: 13px; line-height: 19px; color: #fff; background: #241539; border: 1px solid #3D2A5C;
+}
+a.node { transition: .18s; }
+a.node:hover { border-color: #FF6B35; background: #2E1A48; transform: translateX(2px); }
+.node .when { display: block; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #FFC94D; font-weight: 700; margin-bottom: 3px; }
+.node .what { display: block; font-weight: 600; font-size: 13.5px; }
+.node .hook { display: block; font-size: 11.5px; color: #A796BA; line-height: 17px; margin-top: 3px; }
+.node.start { background: rgba(255, 107, 53, .12); border-color: #FF6B35; }
+.node.email { background: rgba(255, 201, 77, .07); border: 1px solid #FFC94D; }
+.node.check { background: transparent; border: 1px dashed #B9A6FF; color: #D9CDE6; font-size: 12px; font-weight: 600; }
+.node.end { background: transparent; border: 1px dashed #FF8A8A; color: #FFB9B9; font-size: 11.5px; }
+.wire { height: 18px; position: relative; margin-left: 17px; border-left: 2px solid #3D2A5C; }
+.wire span {
+    position: absolute; left: 12px; top: 1px; font-size: 10px; color: #8C7AA3;
+    white-space: nowrap; background: #190F28; padding: 0 5px;
+}
+.branches { display: flex; gap: 12px; margin-top: 4px; }
+.branch { flex: 1 1 0; min-width: 0; border: 1px solid #2E1F45; border-radius: 10px; padding: 11px; background: rgba(255,255,255,.015); }
+.branch-tag { display: inline-block; font-size: 9.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; border-radius: 4px; padding: 2px 7px; margin-bottom: 9px; }
+.branch-tag.no { background: #4A2230; color: #FFB9B9; }
+.branch-tag.yes { background: #1E4034; color: #9CE5C4; }
+.pills { display: flex; gap: 5px; margin-top: 7px; }
+.pills a {
+    font-size: 10px; font-weight: 700; text-decoration: none; color: #150D22;
+    background: #FFC94D; border-radius: 4px; padding: 2px 7px;
+}
+.pills a:hover { background: #fff; }
+.jump { font-size: 10.5px; color: #8C7AA3; margin-top: 9px; line-height: 16px; }
+@media (max-width: 560px) { .branches { flex-direction: column; } }
+
+/* template library */
+.template-list { list-style: none; padding: 0; margin: 0; }
+.template-item { margin-bottom: 10px; }
+.template-link {
+    display: block; background: #1B1029; border: 1px solid #4A3568; border-radius: 10px;
+    padding: 13px 16px; color: #fff; text-decoration: none; font-size: 13.5px; font-weight: 600; transition: .2s;
+}
+.template-link:hover { background: #2A1A42; border-color: #FF6B35; transform: translateY(-2px); }
+.template-link.upcoming { border-style: dashed; opacity: .6; cursor: default; }
+.template-link.upcoming:hover { transform: none; background: #1B1029; border-color: #4A3568; }
+.template-desc { font-size: 11.5px; color: #A796BA; margin-top: 4px; font-weight: 400; line-height: 18px; }
+.badge {
+    display: inline-block; font-size: 9.5px; font-weight: 700; letter-spacing: .5px;
+    color: #150D22; background: #FFC94D; border-radius: 4px; padding: 2px 6px;
+    margin-left: 7px; vertical-align: middle; text-transform: uppercase;
+}
+.badge.fi { background: #7FB3E8; }
+.badge.soon { background: #4A3568; color: #C5B8D4; }
+
+/* tables */
+.tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 8px; }
+.tbl th {
+    text-align: left; font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+    color: #FF6B35; padding: 8px 10px; border-bottom: 1px solid #3D2A5C; font-weight: 700;
+}
+.tbl td { padding: 9px 10px; border-bottom: 1px solid #2A1A42; color: #C5B8D4; line-height: 19px; vertical-align: top; }
+.tbl td strong { color: #fff; font-weight: 600; }
+.tblwrap { overflow-x: auto; }
+
+.note {
+    background: rgba(255,255,255,.035); border-radius: 8px; padding: 13px 15px;
+    font-size: 12.5px; line-height: 20px; color: #B3A4C4; margin: 14px 0 0;
+}
+.note strong { color: #fff; }
+.footer {
+    text-align: center; font-size: 11px; color: rgba(197, 184, 212, .55);
+    margin-top: 40px; border-top: 1px solid #2A1A42; padding-top: 20px; line-height: 170%;
+}
+.footer a { color: #FF6B35; text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<a href="https://www.casinovibes.com" target="_blank" class="wordmark">Casino<span>Vibes</span></a>
+<h1>CasinoVibes CRM Flow</h1>
+<div class="subtitle">Email Campaign Previews &amp; Player Journey</div>
+
+<div class="switch">
+    <a class="on" href="index.html">CasinoVibes</a>
+    <a href="arcanebet.html">Arcanebet</a>
+    <a href="launch-plan.html">Launch plan</a>
+</div>
+
+<div class="statusbar">
+    <strong>Draft, pre-migration.</strong> Built against the live site in December 2026, ahead of the CRM migration
+    at the end of January. Offers, codes and terms are taken from the current promotion pages and will need
+    rechecking once the migrated platform and the brand designs land. Templates marked
+    <em>planned</em> are mapped in the journey but not yet written.
+</div>
+
+<section class="featured">
+    <div class="feat-phone">
+        <div class="feat-screen">
+            <iframe src="cv-welcome-day0.html" title="CasinoVibes welcome email preview" loading="lazy"></iframe>
+        </div>
+        <span class="feat-hint">Scroll to explore ↕</span>
+    </div>
+    <div class="feat-copy">
+        <div class="feat-eyebrow">The email that matters most</div>
+        <h2 class="feat-title">One code stands between you and <span>150%</span></h2>
+        <p class="feat-body">The welcome bonus only attaches if the player types <strong>GREATVIBES</strong> on the
+            deposit page <em>before</em> paying. Deposit without it and nothing is credited, and it cannot be added
+            afterwards. That makes Day 0 the highest-leverage email in the whole flow — and it needs no bonus-crediting
+            integration to work.</p>
+        <div class="feat-chips"><span>🎟️ Code front and centre</span><span>4-step cashier walkthrough</span><span>Crypto exclusion flagged</span></div>
+    </div>
+</section>
+
+<div class="section-title" id="journey">🗺️ Player Journey Map</div>
+<p class="intro">Two registration tracks, because Finnish players are excluded from the welcome offer and Finland is
+    the brand's main market. Everything else is shared.</p>
+
+<div class="legend">
+    <span><i style="background:rgba(255,201,77,.25);border:1px solid #FFC94D"></i>Email</span>
+    <span><i style="border:1px dashed #B9A6FF"></i>CRM check</span>
+    <span><i style="border:1px dashed #FF8A8A"></i>Flow ends</span>
+</div>
+
+<div class="map-block">
+    <div class="map-label">Flow 1 · New Registrations <em>— welcome-eligible markets</em></div>
+    <div class="flow">
+        <div class="node start"><span class="what">Player registers</span><span class="hook">Country is not Finland → enters "New Registrations"</span></div>
+        <div class="wire"></div>
+        <div class="node check">Has the player deposited?</div>
+        <div class="branches">
+            <div class="branch">
+                <span class="branch-tag no">No</span>
+                <div class="wire"><span>Immediately</span></div>
+                <a class="node email" href="cv-welcome-day0.html"><span class="when">Email 1 · Day 0</span><span class="what">One code stands between you and 150%</span><span class="hook">GREATVIBES, the 4-step cashier walkthrough, crypto exclusion</span></a>
+                <div class="wire"><span>Wait 1 day</span></div>
+                <div class="node check">Deposited yet?</div>
+                <div class="wire"><span>No</span></div>
+                <a class="node email" href="cv-no-deposit-day1.html"><span class="when">Email 2 · Day 1</span><span class="what">Your code has not been used yet</span><span class="hook">Code again, plus weekend cashback as the no-code alternative</span></a>
+                <div class="wire"><span>Wait 2 days</span></div>
+                <div class="node check">Deposited yet?</div>
+                <div class="wire"><span>No</span></div>
+                <a class="node email" href="cv-no-deposit-day3.html"><span class="when">Email 3 · Day 3</span><span class="what">Depositing takes about forty seconds</span><span class="hook">Method table, declined-card fix, crypto not eligible</span></a>
+                <div class="wire"><span>Wait 4 days</span></div>
+                <div class="node check">Deposited yet?</div>
+                <div class="wire"><span>No</span></div>
+                <a class="node email" href="cv-no-deposit-day7.html"><span class="when">Email 4 · Day 7</span><span class="what">We will stop mentioning the bonus after this</span><span class="hook">No fake deadline · with-code vs without-code comparison</span></a>
+                <div class="wire"></div>
+                <div class="node end">End · player moves to the promo calendar</div>
+                <div class="jump">↗ A "Yes" at any check moves the player onto the deposit track</div>
+            </div>
+            <div class="branch">
+                <span class="branch-tag yes">Yes</span>
+                <div class="wire"><span>1 hour after deposit</span></div>
+                <a class="node email" href="cv-first-deposit-confirmed.html"><span class="when">Email 5 · +1h</span><span class="what">Three things can void your bonus</span><span class="hook">35× / 30 days · $5 max bet · spins first. Follows the platform receipt</span></a>
+                <div class="wire"><span>Wait 3 days</span></div>
+                <div class="node check">Still exactly 1 deposit?</div>
+                <div class="wire"><span>Yes</span></div>
+                <a class="node email" href="cv-second-deposit-nudge.html"><span class="when">Email 6 · Day 3</span><span class="what">Six promo days a week, no code needed</span><span class="hook">Hands the player to the recurring calendar</span></a>
+                <div class="wire"></div>
+                <div class="node end">End · player moves to the promo calendar</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="map-block">
+    <div class="map-label">Flow 1b · New Registrations <em>— Finland</em></div>
+    <div class="flow">
+        <div class="node start"><span class="what">Player registers</span><span class="hook">Country is Finland → the welcome offer does not apply</span></div>
+        <div class="wire"><span>Immediately</span></div>
+        <a class="node email" href="cv-fi-welcome-day0.html"><span class="when">Email 1 · Day 0</span><span class="what">No code, no bonus to chase</span><span class="hook">Says so plainly, then leads with 7-Day Vibes Rewards, cashback, Play Together</span><span class="pills"><a href="cv-fi-welcome-day0.html">EN</a><a href="#" onclick="return false" style="background:#4A3568;color:#C5B8D4;">FI planned</a></span></a>
+        <div class="wire"><span>Wait 1 day</span></div>
+        <div class="node check">Deposited yet?</div>
+        <div class="wire"><span>No</span></div>
+        <div class="node email" style="opacity:.6;border-style:dashed;"><span class="when">Email 2 · Day 1 · planned</span><span class="what">What the 7-Day Rewards actually give you</span><span class="hook">Day-by-day breakdown. No deposit ask</span></div>
+        <div class="wire"><span>Wait 2 days</span></div>
+        <div class="node check">Deposited yet?</div>
+        <div class="wire"><span>No</span></div>
+        <a class="node email" href="cv-fi-no-deposit-day3.html"><span class="when">Email 3 · Day 3</span><span class="what">Funding from a Finnish bank</span><span class="hook">Zimpler walkthrough. Brought forward — the practical barrier, not the offer</span></a>
+        <div class="wire"><span>Wait 4 days</span></div>
+        <div class="node check">Deposited yet?</div>
+        <div class="wire"><span>No</span></div>
+        <div class="node email" style="opacity:.6;border-style:dashed;"><span class="when">Email 4 · Day 7 · planned</span><span class="what">Your first weekend, and the 15% back</span><span class="hook">Cashback explained with a worked example</span></div>
+        <div class="wire"></div>
+        <div class="node end">End · player moves to the promo calendar</div>
+        <div class="jump">A deposit at any point hands over to the same post-deposit track as Flow 1, minus the bonus-mechanics email.</div>
+    </div>
+    <div class="note"><strong>This whole track is conditional.</strong> If a Finland-specific welcome offer is added,
+        Flow 1b collapses back into Flow 1 and this copy is wasted. It is the first open question on the
+        <a href="launch-plan.html" style="color:#FF6B35;">launch plan</a>.</div>
+</div>
+
+<div class="section-title">📂 Template Library</div>
+
+<div class="section-title" style="margin-top:22px;">🎁 Onboarding — welcome-eligible markets</div>
+<ul class="template-list">
+    <li class="template-item"><a href="cv-welcome-day0.html" class="template-link">1. One code stands between you and 150% — Day 0<span class="badge">EN</span><div class="template-desc">The code-first welcome. GREATVIBES in a dashed code block, four-step cashier walkthrough, crypto exclusion called out before the player hits a dead end.</div></a></li>
+    <li class="template-item"><a href="cv-no-deposit-day1.html" class="template-link">2. Your code has not been used yet — Day 1<span class="badge">EN</span><div class="template-desc">Reminder with the code repeated, and the weekend cashback offered as the thing that needs no code at all.</div></a></li>
+    <li class="template-item"><a href="cv-no-deposit-day3.html" class="template-link">3. Depositing takes about forty seconds — Day 3<span class="badge">EN</span><div class="template-desc">Payment-method table with bonus eligibility per method, the declined-card explanation, and the code reminder last.</div></a></li>
+    <li class="template-item"><a href="cv-no-deposit-day7.html" class="template-link">4. We will stop mentioning the bonus after this — Day 7<span class="badge">EN</span><div class="template-desc">Last reminder with no invented deadline. Sets the with-code offer against the no-code mechanics and lets the player choose.</div></a></li>
+</ul>
+
+<div class="section-title">🇫🇮 Onboarding — Finland track</div>
+<ul class="template-list">
+    <li class="template-item"><a href="cv-fi-welcome-day0.html" class="template-link">1b. No code, no bonus to chase — Day 0<span class="badge fi">EN</span><div class="template-desc">Opens by saying the welcome bonus is not available in Finland, then leads with the four mechanics that are. The honest framing is the asset here.</div></a></li>
+    <li class="template-item"><a href="cv-fi-no-deposit-day3.html" class="template-link">3b. Funding from a Finnish bank — Day 3<span class="badge fi">EN</span><div class="template-desc">Zimpler walkthrough with the weekend cashback as the reason to bother. Pulled forward to Day 3 because the barrier is practical, not motivational.</div></a></li>
+    <li class="template-item"><span class="template-link upcoming">2b. What the 7-Day Rewards actually give you — Day 1<span class="badge soon">Planned</span><div class="template-desc">Day-by-day breakdown of the reward ladder, no deposit ask. Needs the reward schedule from the platform.</div></span></li>
+    <li class="template-item"><span class="template-link upcoming">4b. Your first weekend, and the 15% back — Day 7<span class="badge soon">Planned</span><div class="template-desc">Cashback explained with a worked example. Needs the cashback calculation confirmed.</div></span></li>
+</ul>
+
+<div class="section-title">💰 Post-deposit</div>
+<ul class="template-list">
+    <li class="template-item"><a href="cv-first-deposit-confirmed.html" class="template-link">5. Three things can void your bonus — +1h<span class="badge">EN</span><div class="template-desc">Sent an hour after the platform's own receipt so it never doubles up. The three rules that actually cost players their bonus, and nothing else.</div></a></li>
+    <li class="template-item"><a href="cv-second-deposit-nudge.html" class="template-link">6. Six promo days a week, no code needed — Day 3<span class="badge">EN</span><div class="template-desc">Hand-off from the welcome offer to the recurring calendar. Monday Featured Spins through to the weekend cashback.</div></a></li>
+    <li class="template-item"><span class="template-link upcoming">7. Your withdrawal is being reviewed<span class="badge soon">Planned</span><div class="template-desc">Worth building early for a non-CRM reason: withdrawals are manual and support has an overnight gap, so this removes tickets nobody is on shift to answer.</div></span></li>
+    <li class="template-item"><span class="template-link upcoming">8. Quiet for three days<span class="badge soon">Planned</span><div class="template-desc">Cheap reactivation before anything is given away. New releases and the cashback only.</div></span></li>
+    <li class="template-item"><span class="template-link upcoming">9. Weekly newsletter<span class="badge soon">Planned</span><div class="template-desc">Where every flow hands off. Needs the game-tile refresh process agreed, as on BetterWin.</div></span></li>
+</ul>
+
+<div class="section-title">👥 Player Value Segments</div>
+<div class="tblwrap">
+<table class="tbl">
+    <tr><th>Segment</th><th>Definition</th><th>Flow</th></tr>
+    <tr><td><strong>Registered, no deposit</strong></td><td>Account created, <code>deposit_count</code> = 0</td><td>Flow 1 or 1b by country</td></tr>
+    <tr><td><strong>First-time depositor</strong></td><td><code>deposit_count</code> = 1</td><td>Post-deposit track</td></tr>
+    <tr><td><strong>Finland</strong></td><td>Country attribute = FI</td><td>Flow 1b — no welcome offer available</td></tr>
+    <tr><td><strong>Quiet</strong></td><td>No login for 3 days, has deposited before</td><td>Planned</td></tr>
+    <tr><td><strong>Dormant</strong></td><td>No login for 30 days</td><td>Planned</td></tr>
+</table>
+</div>
+<div class="note"><strong>Everything above runs on eight events and attributes.</strong> Registration, login, deposit,
+    withdrawal requested, bonus granted, country, the lifetime deposit and withdrawal counters, and per-channel
+    marketing consent. Wagering aggregates and loyalty tier are phase 2 — they only gate the two planned Finland
+    emails. The full phasing is on the <a href="launch-plan.html" style="color:#FF6B35;">launch plan</a>.</div>
+
+<div class="section-title">📊 What gets measured</div>
+<div class="tblwrap">
+<table class="tbl">
+    <tr><th>Metric</th><th>Why it is the one to watch</th></tr>
+    <tr><td><strong>Bonus attach rate</strong></td><td>Share of first deposits that carried the code. The headline number for this whole plan.</td></tr>
+    <tr><td><strong>Registration → first deposit, 7 days</strong></td><td>Whether Flow 1 is working at all.</td></tr>
+    <tr><td><strong>First → second deposit, 7 days</strong></td><td>Whether the hand-off to the calendar is working.</td></tr>
+    <tr><td><strong>Finland vs rest</strong></td><td>All of the above, split on the Finnish cohort. Tells you whether the bonus-free track holds up.</td></tr>
+</table>
+</div>
+<div class="note">A 10% holdout on every flow is the only way to show what the CRM added rather than what players would
+    have done anyway. Judge the emails on clicks and on deposits within 48 hours of a click, not on opens.</div>
+
+<div class="footer">
+    CasinoVibes · Viabella Limited — CRM onboarding flows, draft<br>
+    <a href="arcanebet.html">Arcanebet flows</a> · <a href="launch-plan.html">Launch plan &amp; integration requirements</a><br><br>
+    Prepared by RapidPace · December 2026
+</div>
+
+</div>
+</body>
+</html>

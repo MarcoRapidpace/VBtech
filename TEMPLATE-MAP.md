@@ -1,0 +1,94 @@
+# RapidPace template ↔ GitHub file map
+
+Reference for pasting HTML into RapidPace. Always quote the template number when handing
+over a file, not just the GitHub filename.
+
+Nothing here is in the CRM yet — the migration lands end of January 2026/27 cycle, so the
+**External ID** column is empty by design. Fill it in as each template is created in the
+platform, the same way the BetterWin map works.
+
+Drafted 3 December 2026 against the live pre-migration sites.
+
+---
+
+## CasinoVibes — welcome-eligible markets
+
+Welcome offer: **150% up to $150 + 50 free spins on Zeus vs Typhon**, code `GREATVIBES`,
+$10 minimum, 35× in 30 days, max bet $5 per spin / $0.50 per line, no crypto.
+
+| # | RapidPace template | External ID | GitHub (EN) | Needs |
+|---|---|---|---|---|
+| 1 | Welcome — One Code / 150% (Day 0) | — | `cv-welcome-day0.html` | |
+| 2 | Registered, No Deposit — Day 1 | — | `cv-no-deposit-day1.html` | |
+| 3 | How to Deposit — Day 3 | — | `cv-no-deposit-day3.html` | |
+| 4 | Last Reminder — Day 7 | — | `cv-no-deposit-day7.html` | |
+| 5 | Bonus Mechanics — 1h after deposit #1 | — | `cv-first-deposit-confirmed.html` | |
+| 6 | Promo Calendar Hand-off — Day 3 | — | `cv-second-deposit-nudge.html` | |
+| 7 | First Withdrawal — review + timing | — | *not written* | manual-withdrawal SLA |
+| 8 | Quiet 3 Days | — | *not written* | login event |
+| 9 | Weekly Newsletter | — | *not written* | game-tile refresh process |
+
+## CasinoVibes — Finland
+
+**No welcome bonus.** Finnish players are excluded from the welcome offer in the live terms,
+and Finland is the brand's main market. This track is built on the mechanics that do apply:
+7-Day Vibes Rewards, 15% weekend cashback, Play Together, LuckyVibes.
+
+| # | RapidPace template | External ID | GitHub (EN) | Needs |
+|---|---|---|---|---|
+| 1b | Welcome — No Code, No Bonus (Day 0) | — | `cv-fi-welcome-day0.html` | |
+| 2b | What the 7-Day Rewards Give You — Day 1 | — | *not written* | reward schedule |
+| 3b | Funding from a Finnish Bank — Day 3 | — | `cv-fi-no-deposit-day3.html` | |
+| 4b | Your First Weekend, 15% Back — Day 7 | — | *not written* | cashback calculation |
+
+> **Conditional.** If a Finland-specific welcome offer is added, this whole track collapses
+> back into the main CasinoVibes flow and the copy is wasted. Confirm before writing 2b and 4b.
+
+## Arcanebet
+
+Welcome offer: **100% up to $200 + 50 free spins on Big Bass Bonanza – Keeping it Reel**,
+code `WinBlitz`, $10 minimum, 35× in 30 days, **free spins must be played before the bonus
+funds**, no crypto.
+
+| # | RapidPace template | External ID | GitHub (EN) | Needs |
+|---|---|---|---|---|
+| 1 | Welcome — One Code / 100% (Day 0) | — | `ab-welcome-day0.html` | |
+| 2 | Registered, No Deposit — Day 1 | — | *not written* | no-code alternative on this brand |
+| 3 | How to Deposit — Day 3 | — | *not written* | Canadian payment methods |
+| 4 | Last Reminder — Day 7 | — | *not written* | somewhere to hand off to |
+| 5 | Bonus Mechanics — 1h after deposit #1 | — | `ab-first-deposit-confirmed.html` | |
+| 6 | What's Running This Week — Day 3 | — | *not written* | promotion inventory |
+
+---
+
+## Language versions
+
+Everything written so far is English only. Two language decisions are open and both change
+the file count:
+
+- **Finnish** for CasinoVibes — the obvious one, given the market.
+- **Quebec French** for Arcanebet — worth confirming early. If it is in scope it roughly
+  doubles the Arcanebet template count.
+
+Follow the BetterWin convention when they land: `-es.html` style suffixes
+(`cv-welcome-day0-fi.html`, `ab-welcome-day0-fr.html`), with the second language pasted into
+the Spanish-style variation inside the same RapidPace template where multi-variation is on.
+
+## Brand assets
+
+The email headers currently use a CSS wordmark rather than a logo image, so the files render
+standalone with no missing-image placeholders. To swap in the real logos, drop
+`img/casinovibes-logo.png` and `img/arcanebet-logo.png` into the repo and replace the
+wordmark anchor in each template's header — there is a comment marking the spot in every file.
+
+## Things to confirm before these go into the CRM
+
+1. Whether a CRM-triggered bonus can bypass the code requirement. If it can, every Day 0 and
+   Day 1 email changes substantially and the biggest funnel leak closes on its own.
+2. Whether a Finland welcome offer is coming.
+3. Per-channel marketing consent in the historical import — without it the imported base
+   cannot be mailed at all.
+4. Which transactional messages the platform already sends, so these never duplicate them.
+5. Loyalty Club tier thresholds, for the early high-value trigger.
+
+Full detail and the event phasing are on `launch-plan.html`.

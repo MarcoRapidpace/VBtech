@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arcanebet CRM Flow — Campaign Previews</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    padding: 40px 20px;
+    background: radial-gradient(circle at top, #1B2036 0%, #080A12 100%);
+    font-family: 'Poppins', Arial, sans-serif;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+}
+.container {
+    width: 100%;
+    max-width: 650px;
+    background: linear-gradient(180deg, #141827 0%, #0D1019 100%);
+    border: 1px solid rgba(232, 179, 58, 0.25);
+    border-radius: 16px;
+    padding: 35px;
+    box-shadow: 0 0 25px rgba(232, 179, 58, 0.12);
+}
+.wordmark {
+    display: block; text-align: center; font-size: 27px; font-weight: 800;
+    letter-spacing: -0.5px; text-decoration: none; color: #fff; margin-bottom: 16px;
+}
+.wordmark span { color: #E8B33A; }
+h1 { font-size: 24px; font-weight: 800; text-align: center; margin: 0 0 6px; }
+.subtitle {
+    font-size: 13px; color: #E8B33A; text-align: center; margin-bottom: 22px;
+    font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+}
+.switch { display: flex; gap: 8px; justify-content: center; margin-bottom: 26px; flex-wrap: wrap; }
+.switch a {
+    font-size: 12px; font-weight: 600; text-decoration: none; color: #AEB4C7;
+    border: 1px solid #2C3348; border-radius: 20px; padding: 7px 16px; transition: .2s;
+}
+.switch a:hover { border-color: #E8B33A; color: #fff; }
+.switch a.on { background: #E8B33A; border-color: #E8B33A; color: #0D1019; }
+.statusbar {
+    background: rgba(155, 134, 217, 0.09); border: 1px solid rgba(155, 134, 217, 0.3);
+    border-radius: 10px; padding: 13px 16px; font-size: 12.5px; line-height: 20px;
+    color: #D6D2E6; margin-bottom: 30px;
+}
+.statusbar strong { color: #B9A9E8; }
+.section-title {
+    font-size: 13px; font-weight: 700; color: #E8B33A; text-transform: uppercase;
+    letter-spacing: 1px; margin: 32px 0 12px; border-bottom: 1px dashed rgba(232, 179, 58, 0.3);
+    padding-bottom: 6px;
+}
+.intro { font-size: 13.5px; line-height: 22px; color: #AEB4C7; margin: 0 0 18px; }
+
+.featured { display: flex; gap: 22px; align-items: flex-start; margin-bottom: 8px; }
+.feat-phone {
+    flex: 0 0 185px; min-width: 0; background: #06080E; border: 1px solid #2C3348;
+    border-radius: 18px; padding: 9px; position: relative;
+}
+.feat-screen { height: 310px; border-radius: 11px; overflow: hidden; background: #0B0D17; position: relative; }
+/* The email is 600px wide; scale it down so the whole template is legible in the frame. */
+.feat-screen iframe {
+    position: absolute; top: 0; left: 0;
+    width: 600px; height: 1115px; border: 0; display: block;
+    transform: scale(0.278); transform-origin: top left;
+}
+.feat-hint { display: block; text-align: center; font-size: 10px; color: #7A8099; margin-top: 7px; }
+.feat-copy { flex: 1; min-width: 0; }
+.feat-eyebrow { font-size: 10.5px; letter-spacing: 1.5px; text-transform: uppercase; color: #9B86D9; font-weight: 700; }
+.feat-title { font-size: 21px; font-weight: 800; margin: 6px 0 8px; line-height: 27px; }
+.feat-title span { color: #E8B33A; }
+.feat-body { font-size: 13px; line-height: 21px; color: #AEB4C7; margin: 0 0 12px; }
+.feat-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.feat-chips span {
+    font-size: 10.5px; background: #1C2234; border: 1px solid #2C3348;
+    border-radius: 12px; padding: 4px 10px; color: #CBD0DE;
+}
+@media (max-width: 620px) { .featured { flex-direction: column; } .feat-phone { flex: 1 1 auto; width: 100%; max-width: 230px; margin: 0 auto; } }
+
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 11px; color: #8E95AB; margin-bottom: 16px; }
+.legend i { display: inline-block; width: 13px; height: 11px; border-radius: 3px; vertical-align: middle; margin-right: 5px; }
+.map-block { margin-bottom: 28px; }
+.map-label {
+    font-size: 12px; font-weight: 700; color: #fff; background: #1C2234;
+    border-left: 3px solid #E8B33A; border-radius: 0 6px 6px 0; padding: 8px 12px; margin-bottom: 14px;
+}
+.map-label em { color: #8E95AB; font-style: normal; font-weight: 500; }
+.flow { padding-left: 2px; }
+.node {
+    display: block; border-radius: 9px; padding: 11px 14px; text-decoration: none;
+    font-size: 13px; line-height: 19px; color: #fff; background: #192031; border: 1px solid #2C3348;
+}
+a.node { transition: .18s; }
+a.node:hover { border-color: #E8B33A; background: #1F2739; transform: translateX(2px); }
+.node .when { display: block; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #9B86D9; font-weight: 700; margin-bottom: 3px; }
+.node .what { display: block; font-weight: 600; font-size: 13.5px; }
+.node .hook { display: block; font-size: 11.5px; color: #8E95AB; line-height: 17px; margin-top: 3px; }
+.node.start { background: rgba(232, 179, 58, .12); border-color: #E8B33A; }
+.node.email { background: rgba(155, 134, 217, .08); border: 1px solid #9B86D9; }
+.node.check { background: transparent; border: 1px dashed #7FB3E8; color: #CBD0DE; font-size: 12px; font-weight: 600; }
+.node.end { background: transparent; border: 1px dashed #FF8A8A; color: #FFB9B9; font-size: 11.5px; }
+.wire { height: 18px; position: relative; margin-left: 17px; border-left: 2px solid #2C3348; }
+.wire span {
+    position: absolute; left: 12px; top: 1px; font-size: 10px; color: #7A8099;
+    white-space: nowrap; background: #11141F; padding: 0 5px;
+}
+.branches { display: flex; gap: 12px; margin-top: 4px; }
+.branch { flex: 1 1 0; min-width: 0; border: 1px solid #242B3D; border-radius: 10px; padding: 11px; background: rgba(255,255,255,.015); }
+.branch-tag { display: inline-block; font-size: 9.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; border-radius: 4px; padding: 2px 7px; margin-bottom: 9px; }
+.branch-tag.no { background: #42202C; color: #FFB9B9; }
+.branch-tag.yes { background: #1A3A30; color: #9CE5C4; }
+.jump { font-size: 10.5px; color: #7A8099; margin-top: 9px; line-height: 16px; }
+@media (max-width: 560px) { .branches { flex-direction: column; } }
+
+.template-list { list-style: none; padding: 0; margin: 0; }
+.template-item { margin-bottom: 10px; }
+.template-link {
+    display: block; background: #151A28; border: 1px solid #38405A; border-radius: 10px;
+    padding: 13px 16px; color: #fff; text-decoration: none; font-size: 13.5px; font-weight: 600; transition: .2s;
+}
+.template-link:hover { background: #1C2234; border-color: #E8B33A; transform: translateY(-2px); }
+.template-link.upcoming { border-style: dashed; opacity: .6; cursor: default; }
+.template-link.upcoming:hover { transform: none; background: #151A28; border-color: #38405A; }
+.template-desc { font-size: 11.5px; color: #8E95AB; margin-top: 4px; font-weight: 400; line-height: 18px; }
+.badge {
+    display: inline-block; font-size: 9.5px; font-weight: 700; letter-spacing: .5px;
+    color: #0D1019; background: #E8B33A; border-radius: 4px; padding: 2px 6px;
+    margin-left: 7px; vertical-align: middle; text-transform: uppercase;
+}
+.badge.soon { background: #38405A; color: #AEB4C7; }
+
+.tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 8px; }
+.tbl th {
+    text-align: left; font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+    color: #E8B33A; padding: 8px 10px; border-bottom: 1px solid #2C3348; font-weight: 700;
+}
+.tbl td { padding: 9px 10px; border-bottom: 1px solid #1C2234; color: #AEB4C7; line-height: 19px; vertical-align: top; }
+.tbl td strong { color: #fff; font-weight: 600; }
+.tblwrap { overflow-x: auto; }
+
+.note {
+    background: rgba(255,255,255,.035); border-radius: 8px; padding: 13px 15px;
+    font-size: 12.5px; line-height: 20px; color: #A3AABD; margin: 14px 0 0;
+}
+.note strong { color: #fff; }
+.warn {
+    background: rgba(255, 138, 138, .07); border: 1px solid rgba(255, 138, 138, .3);
+    border-radius: 10px; padding: 14px 16px; font-size: 12.5px; line-height: 20px;
+    color: #E8C5C5; margin: 16px 0 0;
+}
+.warn strong { color: #FFB9B9; }
+.footer {
+    text-align: center; font-size: 11px; color: rgba(174, 180, 199, .55);
+    margin-top: 40px; border-top: 1px solid #1C2234; padding-top: 20px; line-height: 170%;
+}
+.footer a { color: #E8B33A; text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<a href="https://www.arcanebet.com" target="_blank" class="wordmark">Arcane<span>bet</span></a>
+<h1>Arcanebet CRM Flow</h1>
+<div class="subtitle">Email Campaign Previews &amp; Player Journey</div>
+
+<div class="switch">
+    <a href="index.html">CasinoVibes</a>
+    <a class="on" href="arcanebet.html">Arcanebet</a>
+    <a href="launch-plan.html">Launch plan</a>
+</div>
+
+<div class="statusbar">
+    <strong>Draft, pre-migration.</strong> Built against the live site in December 2026, ahead of the CRM migration
+    at the end of January. The flow is deliberately shorter than CasinoVibes because there is less running on the
+    brand to point at — see the promotions note below.
+</div>
+
+<section class="featured">
+    <div class="feat-phone">
+        <div class="feat-screen">
+            <iframe src="ab-welcome-day0.html" title="Arcanebet welcome email preview" loading="lazy"></iframe>
+        </div>
+        <span class="feat-hint">Scroll to explore ↕</span>
+    </div>
+    <div class="feat-copy">
+        <div class="feat-eyebrow">The email that matters most</div>
+        <h2 class="feat-title">One code. <span>100% up to $200.</span></h2>
+        <p class="feat-body">Same structural problem as CasinoVibes: the bonus only attaches if the player types
+            <strong>WinBlitz</strong> on the deposit page before paying, and support cannot add it retroactively.
+            Arcanebet adds a second trap — the free spins have to be played <em>before</em> the bonus funds, or the
+            spin bonus can be voided. Both go in Day 0.</p>
+        <div class="feat-chips"><span>🎟️ Code front and centre</span><span>Spins-first rule</span><span>Crypto exclusion flagged</span></div>
+    </div>
+</section>
+
+<div class="section-title" id="journey">🗺️ Player Journey Map</div>
+<p class="intro">One registration track. Canada is the stated market and no market exclusion applies to the welcome
+    offer, so there is no Finland-style split here.</p>
+
+<div class="legend">
+    <span><i style="background:rgba(155,134,217,.25);border:1px solid #9B86D9"></i>Email</span>
+    <span><i style="border:1px dashed #7FB3E8"></i>CRM check</span>
+    <span><i style="border:1px dashed #FF8A8A"></i>Flow ends</span>
+</div>
+
+<div class="map-block">
+    <div class="map-label">Flow 1 · New Registrations</div>
+    <div class="flow">
+        <div class="node start"><span class="what">Player registers</span><span class="hook">Enters "New Registrations"</span></div>
+        <div class="wire"></div>
+        <div class="node check">Has the player deposited?</div>
+        <div class="branches">
+            <div class="branch">
+                <span class="branch-tag no">No</span>
+                <div class="wire"><span>Immediately</span></div>
+                <a class="node email" href="ab-welcome-day0.html"><span class="when">Email 1 · Day 0</span><span class="what">One code. 100% up to $200.</span><span class="hook">WinBlitz, 4-step walkthrough, spins-first rule, crypto exclusion</span></a>
+                <div class="wire"><span>Wait 1 day</span></div>
+                <div class="node check">Deposited yet?</div>
+                <div class="wire"><span>No</span></div>
+                <div class="node email" style="opacity:.6;border-style:dashed;"><span class="when">Email 2 · Day 1 · planned</span><span class="what">WinBlitz has not been used yet</span><span class="hook">Code reminder, with the weekend cashback as the no-code alternative</span></div>
+                <div class="wire"><span>Wait 2 days</span></div>
+                <div class="node check">Deposited yet?</div>
+                <div class="wire"><span>No</span></div>
+                <div class="node email" style="opacity:.6;border-style:dashed;"><span class="when">Email 3 · Day 3 · planned</span><span class="what">How to deposit</span><span class="hook">Method table with Canadian options. Mirrors the CasinoVibes Day 3</span></div>
+                <div class="wire"><span>Wait 4 days</span></div>
+                <div class="node check">Deposited yet?</div>
+                <div class="wire"><span>No</span></div>
+                <div class="node email" style="opacity:.6;border-style:dashed;"><span class="when">Email 4 · Day 7 · planned</span><span class="what">Last note about the bonus</span><span class="hook">No fake deadline. Hands off to the newsletter</span></div>
+                <div class="wire"></div>
+                <div class="node end">End</div>
+                <div class="jump">↗ A "Yes" at any check moves the player onto the deposit track</div>
+            </div>
+            <div class="branch">
+                <span class="branch-tag yes">Yes</span>
+                <div class="wire"><span>1 hour after deposit</span></div>
+                <a class="node email" href="ab-first-deposit-confirmed.html"><span class="when">Email 5 · +1h</span><span class="what">Spins first — this is the one that trips people up</span><span class="hook">Spin order, 35× / 30 days, bet cap. Follows the platform receipt</span></a>
+                <div class="wire"><span>Wait 3 days</span></div>
+                <div class="node check">Still exactly 1 deposit?</div>
+                <div class="wire"><span>Yes</span></div>
+                <div class="node email" style="opacity:.6;border-style:dashed;"><span class="when">Email 6 · Day 3 · planned</span><span class="what">What is running this week</span><span class="hook">Thin on Arcanebet — see the promotions note</span></div>
+                <div class="wire"></div>
+                <div class="node end">End</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="warn"><strong>The constraint on this brand is inventory, not CRM.</strong> Arcanebet has two active
+    promotion days a week against CasinoVibes' six. The same CRM calendar cannot be run across both brands, and the
+    post-deposit flow here has materially less to point at — which is why Email 6 is marked planned rather than
+    written. Worth treating as a promotions gap to close rather than something to work around in email copy.</div>
+
+<div class="section-title">📂 Template Library</div>
+<ul class="template-list">
+    <li class="template-item"><a href="ab-welcome-day0.html" class="template-link">1. One code. 100% up to $200. — Day 0<span class="badge">EN</span><div class="template-desc">WinBlitz in a dashed code block, four-step cashier walkthrough, and the spins-before-funds rule stated up front rather than buried in terms.</div></a></li>
+    <li class="template-item"><a href="ab-first-deposit-confirmed.html" class="template-link">5. Spins first — this is the one that trips people up — +1h<span class="badge">EN</span><div class="template-desc">Sent an hour after the platform receipt. Leads on the spin order because it is the rule specific to this brand, then the wagering and bet cap.</div></a></li>
+    <li class="template-item"><span class="template-link upcoming">2. WinBlitz has not been used yet — Day 1<span class="badge soon">Planned</span><div class="template-desc">Mirrors the CasinoVibes Day 1. Straightforward once the no-code alternative on this brand is confirmed.</div></span></li>
+    <li class="template-item"><span class="template-link upcoming">3. How to deposit — Day 3<span class="badge soon">Planned</span><div class="template-desc">Needs the Canadian payment-method list and which methods carry the bonus.</div></span></li>
+    <li class="template-item"><span class="template-link upcoming">4. Last note about the bonus — Day 7<span class="badge soon">Planned</span><div class="template-desc">Needs somewhere to hand the player off to — currently the weakest link on this brand.</div></span></li>
+    <li class="template-item"><span class="template-link upcoming">6. What is running this week — Day 3<span class="badge soon">Planned</span><div class="template-desc">Blocked on promotion inventory rather than on copy or integration.</div></span></li>
+</ul>
+
+<div class="section-title">🍁 Market notes</div>
+<div class="tblwrap">
+<table class="tbl">
+    <tr><th>Item</th><th>Position</th></tr>
+    <tr><td><strong>Welcome offer</strong></td><td>100% up to $200 + 50 free spins on Big Bass Bonanza – Keeping it Reel. Code <strong>WinBlitz</strong>, 35× in 30 days, spins before funds.</td></tr>
+    <tr><td><strong>Recurring</strong></td><td>15% weekend cashback. Little else on a weekly cycle.</td></tr>
+    <tr><td><strong>Crypto</strong></td><td>Not eligible for the welcome offer. Flagged in Day 0 so players do not hit a dead end.</td></tr>
+    <tr><td><strong>Language</strong></td><td>English written. <strong>Quebec French needs confirming</strong> — if it is in scope it roughly doubles the template count, so it is better known now than in January.</td></tr>
+    <tr><td><strong>Age</strong></td><td>Varies by province, so templates say "age restrictions apply by province" rather than naming a number.</td></tr>
+</table>
+</div>
+
+<div class="footer">
+    Arcanebet · Viabella Limited — CRM onboarding flows, draft<br>
+    <a href="index.html">CasinoVibes flows</a> · <a href="launch-plan.html">Launch plan &amp; integration requirements</a><br><br>
+    Prepared by RapidPace · December 2026
+</div>
+
+</div>
+</body>
+</html>
