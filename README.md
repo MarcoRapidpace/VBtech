@@ -15,6 +15,7 @@ migrated platform and the brand designs land.
 | [`arcanebet.html`](arcanebet.html) | Arcanebet — player journey map and template library |
 | [`launch-plan.html`](launch-plan.html) | Launch plan: sequencing, integration requirements, event phasing, open decisions, measurement |
 | [`TEMPLATE-MAP.md`](TEMPLATE-MAP.md) | Template number ↔ file map, for pasting into RapidPace |
+| [`BRAND-NOTES.md`](BRAND-NOTES.md) | Palettes, fonts and voice rules from the stylebooks, what does not match the live sites, what is missing, and what the Figma file contains |
 
 ## The two findings that shaped the flows
 
@@ -43,7 +44,7 @@ included) and can be pasted straight into the RapidPace template builder.
 - `cv-no-deposit-day1.html` — Your code has not been used yet
 - `cv-no-deposit-day3.html` — Depositing takes about forty seconds
 - `cv-no-deposit-day7.html` — We will stop mentioning the bonus after this
-- `cv-first-deposit-confirmed.html` — Three things can void your bonus
+- `cv-first-deposit-confirmed.html` — Three quick things to keep your bonus
 - `cv-second-deposit-nudge.html` — Six promo days a week, no code needed
 
 **CasinoVibes, Finland**

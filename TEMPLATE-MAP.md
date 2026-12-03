@@ -76,10 +76,13 @@ the Spanish-style variation inside the same RapidPace template where multi-varia
 
 ## Brand assets
 
-The email headers currently use a CSS wordmark rather than a logo image, so the files render
-standalone with no missing-image placeholders. To swap in the real logos, drop
-`img/casinovibes-logo.png` and `img/arcanebet-logo.png` into the repo and replace the
-wordmark anchor in each template's header — there is a comment marking the spot in every file.
+Official logos are in place. Email headers load `img/casinovibes-logo.png` and
+`img/arcanebet-logo.png` by absolute URL (`https://marcorapidpace.github.io/VBtech/img/...`) so
+they still load once the HTML is pasted into the RapidPace builder. Originals are in
+`assets/brand/`. Palettes, fonts and voice rules are in `BRAND-NOTES.md`.
+
+CasinoVibes emails are **light** (the logo is navy and orange); Arcanebet emails are **dark
+teal** (the logo is white and gold). This follows each stylebook.
 
 ## Things to confirm before these go into the CRM
 

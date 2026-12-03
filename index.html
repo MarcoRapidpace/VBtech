@@ -10,7 +10,7 @@
 body {
     margin: 0;
     padding: 40px 20px;
-    background: radial-gradient(circle at top, #2B1540 0%, #100818 100%);
+    background: radial-gradient(circle at top, #33365F 0%, #161730 100%);
     font-family: 'Poppins', Arial, sans-serif;
     color: #ffffff;
     display: flex;
@@ -19,142 +19,133 @@ body {
 .container {
     width: 100%;
     max-width: 650px;
-    background: linear-gradient(180deg, #1E1230 0%, #150D22 100%);
-    border: 1px solid rgba(255, 107, 53, 0.25);
+    background: linear-gradient(180deg, #242540 0%, #1C1D38 100%);
+    border: 1px solid rgba(255, 79, 0, 0.25);
     border-radius: 16px;
     padding: 35px;
-    box-shadow: 0 0 25px rgba(255, 107, 53, 0.12);
+    box-shadow: 0 0 25px rgba(255, 79, 0, 0.12);
 }
-.wordmark {
-    display: block;
-    text-align: center;
-    font-size: 27px;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-    text-decoration: none;
-    color: #fff;
-    margin-bottom: 16px;
-}
-.wordmark span { color: #FF6B35; }
+.wordmark { display: block; width: max-content; max-width: 100%; margin: 0 auto 18px; background: #fff; border-radius: 14px; padding: 14px 24px; }
+.wordmark img { display: block; max-width: 100%; height: auto; }
 h1 { font-size: 24px; font-weight: 800; text-align: center; margin: 0 0 6px; }
 .subtitle {
-    font-size: 13px; color: #FF6B35; text-align: center; margin-bottom: 22px;
+    font-size: 13px; color: #FF4F00; text-align: center; margin-bottom: 22px;
     font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
 }
 .switch { display: flex; gap: 8px; justify-content: center; margin-bottom: 26px; flex-wrap: wrap; }
 .switch a {
-    font-size: 12px; font-weight: 600; text-decoration: none; color: #C5B8D4;
-    border: 1px solid #3D2A5C; border-radius: 20px; padding: 7px 16px; transition: .2s;
+    font-size: 12px; font-weight: 600; text-decoration: none; color: #B8BED2;
+    border: 1px solid #454968; border-radius: 20px; padding: 7px 16px; transition: .2s;
 }
-.switch a:hover { border-color: #FF6B35; color: #fff; }
-.switch a.on { background: #FF6B35; border-color: #FF6B35; color: #150D22; }
+.switch a:hover { border-color: #FF4F00; color: #fff; }
+.switch a.on { background: #FF4F00; border-color: #FF4F00; color: #1C1D38; }
 .statusbar {
-    background: rgba(255, 201, 77, 0.08); border: 1px solid rgba(255, 201, 77, 0.3);
+    background: rgba(221, 224, 244, 0.08); border: 1px solid rgba(221, 224, 244, 0.3);
     border-radius: 10px; padding: 13px 16px; font-size: 12.5px; line-height: 20px;
-    color: #E6D9C6; margin-bottom: 30px;
+    color: #E7E9F5; margin-bottom: 30px;
 }
-.statusbar strong { color: #FFC94D; }
+.statusbar strong { color: #DDE0F4; }
 .section-title {
-    font-size: 13px; font-weight: 700; color: #FF6B35; text-transform: uppercase;
-    letter-spacing: 1px; margin: 32px 0 12px; border-bottom: 1px dashed rgba(255, 107, 53, 0.3);
+    font-size: 13px; font-weight: 700; color: #FF4F00; text-transform: uppercase;
+    letter-spacing: 1px; margin: 32px 0 12px; border-bottom: 1px dashed rgba(255, 79, 0, 0.3);
     padding-bottom: 6px;
 }
-.intro { font-size: 13.5px; line-height: 22px; color: #C5B8D4; margin: 0 0 18px; }
+.intro { font-size: 13.5px; line-height: 22px; color: #B8BED2; margin: 0 0 18px; }
 
 /* featured preview */
 .featured { display: flex; gap: 22px; align-items: flex-start; margin-bottom: 8px; }
 .feat-phone {
-    flex: 0 0 185px; min-width: 0; background: #0B0612; border: 1px solid #3D2A5C;
+    flex: 0 0 185px; min-width: 0; background: #161730; border: 1px solid #454968;
     border-radius: 18px; padding: 9px; position: relative;
 }
-.feat-screen { height: 310px; border-radius: 11px; overflow: hidden; background: #120A1C; position: relative; }
+.feat-screen { height: 310px; border-radius: 11px; overflow: hidden; background: #1C1D38; position: relative; }
 /* The email is 600px wide; scale it down so the whole template is legible in the frame. */
 .feat-screen iframe {
     position: absolute; top: 0; left: 0;
     width: 600px; height: 1115px; border: 0; display: block;
     transform: scale(0.278); transform-origin: top left;
 }
-.feat-hint { display: block; text-align: center; font-size: 10px; color: #8C7AA3; margin-top: 7px; }
+.feat-hint { display: block; text-align: center; font-size: 10px; color: #7A889D; margin-top: 7px; }
 .feat-copy { flex: 1; min-width: 0; }
-.feat-eyebrow { font-size: 10.5px; letter-spacing: 1.5px; text-transform: uppercase; color: #FFC94D; font-weight: 700; }
+.feat-eyebrow { font-size: 10.5px; letter-spacing: 1.5px; text-transform: uppercase; color: #DDE0F4; font-weight: 700; }
 .feat-title { font-size: 21px; font-weight: 800; margin: 6px 0 8px; line-height: 27px; }
-.feat-title span { color: #FF6B35; }
-.feat-body { font-size: 13px; line-height: 21px; color: #C5B8D4; margin: 0 0 12px; }
+.feat-title span { color: #FF4F00; }
+.feat-body { font-size: 13px; line-height: 21px; color: #B8BED2; margin: 0 0 12px; }
 .feat-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .feat-chips span {
-    font-size: 10.5px; background: #2A1A42; border: 1px solid #3D2A5C;
-    border-radius: 12px; padding: 4px 10px; color: #D9CDE6;
+    font-size: 10.5px; background: #2E3050; border: 1px solid #454968;
+    border-radius: 12px; padding: 4px 10px; color: #DDE0F4;
 }
 @media (max-width: 620px) { .featured { flex-direction: column; } .feat-phone { flex: 1 1 auto; width: 100%; max-width: 230px; margin: 0 auto; } }
 
 /* journey map */
-.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 11px; color: #A796BA; margin-bottom: 16px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 11px; color: #9AA3BC; margin-bottom: 16px; }
 .legend i { display: inline-block; width: 13px; height: 11px; border-radius: 3px; vertical-align: middle; margin-right: 5px; }
 .map-block { margin-bottom: 28px; }
 .map-label {
-    font-size: 12px; font-weight: 700; color: #fff; background: #2A1A42;
-    border-left: 3px solid #FF6B35; border-radius: 0 6px 6px 0; padding: 8px 12px; margin-bottom: 14px;
+    font-size: 12px; font-weight: 700; color: #fff; background: #2E3050;
+    border-left: 3px solid #FF4F00; border-radius: 0 6px 6px 0; padding: 8px 12px; margin-bottom: 14px;
 }
-.map-label em { color: #A796BA; font-style: normal; font-weight: 500; }
+.map-label em { color: #9AA3BC; font-style: normal; font-weight: 500; }
 .flow { padding-left: 2px; }
 .node {
     display: block; border-radius: 9px; padding: 11px 14px; text-decoration: none;
-    font-size: 13px; line-height: 19px; color: #fff; background: #241539; border: 1px solid #3D2A5C;
+    font-size: 13px; line-height: 19px; color: #fff; background: #2A2C4A; border: 1px solid #454968;
 }
 a.node { transition: .18s; }
-a.node:hover { border-color: #FF6B35; background: #2E1A48; transform: translateX(2px); }
-.node .when { display: block; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #FFC94D; font-weight: 700; margin-bottom: 3px; }
+a.node:hover { border-color: #FF4F00; background: #34375A; transform: translateX(2px); }
+.node .when { display: block; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #DDE0F4; font-weight: 700; margin-bottom: 3px; }
 .node .what { display: block; font-weight: 600; font-size: 13.5px; }
-.node .hook { display: block; font-size: 11.5px; color: #A796BA; line-height: 17px; margin-top: 3px; }
-.node.start { background: rgba(255, 107, 53, .12); border-color: #FF6B35; }
-.node.email { background: rgba(255, 201, 77, .07); border: 1px solid #FFC94D; }
-.node.check { background: transparent; border: 1px dashed #B9A6FF; color: #D9CDE6; font-size: 12px; font-weight: 600; }
+.node .hook { display: block; font-size: 11.5px; color: #9AA3BC; line-height: 17px; margin-top: 3px; }
+.node.start { background: rgba(255, 79, 0, .12); border-color: #FF4F00; }
+.node.email { background: rgba(221, 224, 244, .07); border: 1px solid #DDE0F4; }
+.node.check { background: transparent; border: 1px dashed #9AA3BC; color: #DDE0F4; font-size: 12px; font-weight: 600; }
 .node.end { background: transparent; border: 1px dashed #FF8A8A; color: #FFB9B9; font-size: 11.5px; }
-.wire { height: 18px; position: relative; margin-left: 17px; border-left: 2px solid #3D2A5C; }
+.wire { height: 18px; position: relative; margin-left: 17px; border-left: 2px solid #454968; }
 .wire span {
-    position: absolute; left: 12px; top: 1px; font-size: 10px; color: #8C7AA3;
-    white-space: nowrap; background: #190F28; padding: 0 5px;
+    position: absolute; left: 12px; top: 1px; font-size: 10px; color: #7A889D;
+    white-space: nowrap; background: #202140; padding: 0 5px;
 }
 .branches { display: flex; gap: 12px; margin-top: 4px; }
-.branch { flex: 1 1 0; min-width: 0; border: 1px solid #2E1F45; border-radius: 10px; padding: 11px; background: rgba(255,255,255,.015); }
+.branch { flex: 1 1 0; min-width: 0; border: 1px solid #3A3D5E; border-radius: 10px; padding: 11px; background: rgba(255,255,255,.015); }
 .branch-tag { display: inline-block; font-size: 9.5px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; border-radius: 4px; padding: 2px 7px; margin-bottom: 9px; }
 .branch-tag.no { background: #4A2230; color: #FFB9B9; }
 .branch-tag.yes { background: #1E4034; color: #9CE5C4; }
 .pills { display: flex; gap: 5px; margin-top: 7px; }
 .pills a {
-    font-size: 10px; font-weight: 700; text-decoration: none; color: #150D22;
-    background: #FFC94D; border-radius: 4px; padding: 2px 7px;
+    font-size: 10px; font-weight: 700; text-decoration: none; color: #1C1D38;
+    background: #DDE0F4; border-radius: 4px; padding: 2px 7px;
 }
 .pills a:hover { background: #fff; }
-.jump { font-size: 10.5px; color: #8C7AA3; margin-top: 9px; line-height: 16px; }
+.jump { font-size: 10.5px; color: #7A889D; margin-top: 9px; line-height: 16px; }
 @media (max-width: 560px) { .branches { flex-direction: column; } }
 
 /* template library */
 .template-list { list-style: none; padding: 0; margin: 0; }
 .template-item { margin-bottom: 10px; }
 .template-link {
-    display: block; background: #1B1029; border: 1px solid #4A3568; border-radius: 10px;
+    display: block; background: #212342; border: 1px solid #4F5374; border-radius: 10px;
     padding: 13px 16px; color: #fff; text-decoration: none; font-size: 13.5px; font-weight: 600; transition: .2s;
 }
-.template-link:hover { background: #2A1A42; border-color: #FF6B35; transform: translateY(-2px); }
+.template-link:hover { background: #2E3050; border-color: #FF4F00; transform: translateY(-2px); }
 .template-link.upcoming { border-style: dashed; opacity: .6; cursor: default; }
-.template-link.upcoming:hover { transform: none; background: #1B1029; border-color: #4A3568; }
-.template-desc { font-size: 11.5px; color: #A796BA; margin-top: 4px; font-weight: 400; line-height: 18px; }
+.template-link.upcoming:hover { transform: none; background: #212342; border-color: #4F5374; }
+.template-desc { font-size: 11.5px; color: #9AA3BC; margin-top: 4px; font-weight: 400; line-height: 18px; }
 .badge {
     display: inline-block; font-size: 9.5px; font-weight: 700; letter-spacing: .5px;
-    color: #150D22; background: #FFC94D; border-radius: 4px; padding: 2px 6px;
+    color: #1C1D38; background: #DDE0F4; border-radius: 4px; padding: 2px 6px;
     margin-left: 7px; vertical-align: middle; text-transform: uppercase;
 }
 .badge.fi { background: #7FB3E8; }
-.badge.soon { background: #4A3568; color: #C5B8D4; }
+.badge.soon { background: #4F5374; color: #B8BED2; }
 
 /* tables */
 .tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 8px; }
 .tbl th {
     text-align: left; font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
-    color: #FF6B35; padding: 8px 10px; border-bottom: 1px solid #3D2A5C; font-weight: 700;
+    color: #FF4F00; padding: 8px 10px; border-bottom: 1px solid #454968; font-weight: 700;
 }
-.tbl td { padding: 9px 10px; border-bottom: 1px solid #2A1A42; color: #C5B8D4; line-height: 19px; vertical-align: top; }
+.tbl td { padding: 9px 10px; border-bottom: 1px solid #2E3050; color: #B8BED2; line-height: 19px; vertical-align: top; }
 .tbl td strong { color: #fff; font-weight: 600; }
 .tblwrap { overflow-x: auto; }
 
@@ -165,16 +156,16 @@ a.node:hover { border-color: #FF6B35; background: #2E1A48; transform: translateX
 .note strong { color: #fff; }
 .footer {
     text-align: center; font-size: 11px; color: rgba(197, 184, 212, .55);
-    margin-top: 40px; border-top: 1px solid #2A1A42; padding-top: 20px; line-height: 170%;
+    margin-top: 40px; border-top: 1px solid #2E3050; padding-top: 20px; line-height: 170%;
 }
-.footer a { color: #FF6B35; text-decoration: none; }
+.footer a { color: #FF4F00; text-decoration: none; }
 .footer a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
 <div class="container">
 
-<a href="https://www.casinovibes.com" target="_blank" class="wordmark">Casino<span>Vibes</span></a>
+<a href="https://www.casinovibes.com" target="_blank" class="wordmark"><img src="img/casinovibes-logo.png" alt="CasinoVibes" width="190"></a>
 <h1>CasinoVibes CRM Flow</h1>
 <div class="subtitle">Email Campaign Previews &amp; Player Journey</div>
 
@@ -214,8 +205,8 @@ a.node:hover { border-color: #FF6B35; background: #2E1A48; transform: translateX
     the brand's main market. Everything else is shared.</p>
 
 <div class="legend">
-    <span><i style="background:rgba(255,201,77,.25);border:1px solid #FFC94D"></i>Email</span>
-    <span><i style="border:1px dashed #B9A6FF"></i>CRM check</span>
+    <span><i style="background:rgba(255,201,77,.25);border:1px solid #DDE0F4"></i>Email</span>
+    <span><i style="border:1px dashed #9AA3BC"></i>CRM check</span>
     <span><i style="border:1px dashed #FF8A8A"></i>Flow ends</span>
 </div>
 
@@ -249,7 +240,7 @@ a.node:hover { border-color: #FF6B35; background: #2E1A48; transform: translateX
             <div class="branch">
                 <span class="branch-tag yes">Yes</span>
                 <div class="wire"><span>1 hour after deposit</span></div>
-                <a class="node email" href="cv-first-deposit-confirmed.html"><span class="when">Email 5 · +1h</span><span class="what">Three things can void your bonus</span><span class="hook">35× / 30 days · $5 max bet · spins first. Follows the platform receipt</span></a>
+                <a class="node email" href="cv-first-deposit-confirmed.html"><span class="when">Email 5 · +1h</span><span class="what">Three quick things to keep your bonus</span><span class="hook">35× / 30 days · $5 max bet · spins first. Follows the platform receipt</span></a>
                 <div class="wire"><span>Wait 3 days</span></div>
                 <div class="node check">Still exactly 1 deposit?</div>
                 <div class="wire"><span>Yes</span></div>
@@ -266,7 +257,7 @@ a.node:hover { border-color: #FF6B35; background: #2E1A48; transform: translateX
     <div class="flow">
         <div class="node start"><span class="what">Player registers</span><span class="hook">Country is Finland → the welcome offer does not apply</span></div>
         <div class="wire"><span>Immediately</span></div>
-        <a class="node email" href="cv-fi-welcome-day0.html"><span class="when">Email 1 · Day 0</span><span class="what">No code, no bonus to chase</span><span class="hook">Says so plainly, then leads with 7-Day Vibes Rewards, cashback, Play Together</span><span class="pills"><a href="cv-fi-welcome-day0.html">EN</a><a href="#" onclick="return false" style="background:#4A3568;color:#C5B8D4;">FI planned</a></span></a>
+        <a class="node email" href="cv-fi-welcome-day0.html"><span class="when">Email 1 · Day 0</span><span class="what">No code, no bonus to chase</span><span class="hook">Says so plainly, then leads with 7-Day Vibes Rewards, cashback, Play Together</span><span class="pills"><a href="cv-fi-welcome-day0.html">EN</a><a href="#" onclick="return false" style="background:#4F5374;color:#B8BED2;">FI planned</a></span></a>
         <div class="wire"><span>Wait 1 day</span></div>
         <div class="node check">Deposited yet?</div>
         <div class="wire"><span>No</span></div>
@@ -285,7 +276,7 @@ a.node:hover { border-color: #FF6B35; background: #2E1A48; transform: translateX
     </div>
     <div class="note"><strong>This whole track is conditional.</strong> If a Finland-specific welcome offer is added,
         Flow 1b collapses back into Flow 1 and this copy is wasted. It is the first open question on the
-        <a href="launch-plan.html" style="color:#FF6B35;">launch plan</a>.</div>
+        <a href="launch-plan.html" style="color:#FF4F00;">launch plan</a>.</div>
 </div>
 
 <div class="section-title">📂 Template Library</div>
@@ -308,7 +299,7 @@ a.node:hover { border-color: #FF6B35; background: #2E1A48; transform: translateX
 
 <div class="section-title">💰 Post-deposit</div>
 <ul class="template-list">
-    <li class="template-item"><a href="cv-first-deposit-confirmed.html" class="template-link">5. Three things can void your bonus — +1h<span class="badge">EN</span><div class="template-desc">Sent an hour after the platform's own receipt so it never doubles up. The three rules that actually cost players their bonus, and nothing else.</div></a></li>
+    <li class="template-item"><a href="cv-first-deposit-confirmed.html" class="template-link">5. Three quick things to keep your bonus — +1h<span class="badge">EN</span><div class="template-desc">Sent an hour after the platform's own receipt so it never doubles up. The three rules that actually cost players their bonus, and nothing else.</div></a></li>
     <li class="template-item"><a href="cv-second-deposit-nudge.html" class="template-link">6. Six promo days a week, no code needed — Day 3<span class="badge">EN</span><div class="template-desc">Hand-off from the welcome offer to the recurring calendar. Monday Featured Spins through to the weekend cashback.</div></a></li>
     <li class="template-item"><span class="template-link upcoming">7. Your withdrawal is being reviewed<span class="badge soon">Planned</span><div class="template-desc">Worth building early for a non-CRM reason: withdrawals are manual and support has an overnight gap, so this removes tickets nobody is on shift to answer.</div></span></li>
     <li class="template-item"><span class="template-link upcoming">8. Quiet for three days<span class="badge soon">Planned</span><div class="template-desc">Cheap reactivation before anything is given away. New releases and the cashback only.</div></span></li>
@@ -329,7 +320,7 @@ a.node:hover { border-color: #FF6B35; background: #2E1A48; transform: translateX
 <div class="note"><strong>Everything above runs on eight events and attributes.</strong> Registration, login, deposit,
     withdrawal requested, bonus granted, country, the lifetime deposit and withdrawal counters, and per-channel
     marketing consent. Wagering aggregates and loyalty tier are phase 2 — they only gate the two planned Finland
-    emails. The full phasing is on the <a href="launch-plan.html" style="color:#FF6B35;">launch plan</a>.</div>
+    emails. The full phasing is on the <a href="launch-plan.html" style="color:#FF4F00;">launch plan</a>.</div>
 
 <div class="section-title">📊 What gets measured</div>
 <div class="tblwrap">
