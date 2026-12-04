@@ -15,6 +15,7 @@ migrated platform and the brand designs land.
 | [`arcanebet.html`](arcanebet.html) | Arcanebet — player journey map and template library |
 | [`launch-plan.html`](launch-plan.html) | Launch plan: sequencing, integration requirements, event phasing, open decisions, measurement |
 | [`TEMPLATE-MAP.md`](TEMPLATE-MAP.md) | Template number ↔ file map, for pasting into RapidPace |
+| [`BANNERS.md`](BANNERS.md) | Banner art exported from Figma, naming, and which templates carry a banner slot |
 | [`BRAND-NOTES.md`](BRAND-NOTES.md) | Palettes, fonts and voice rules from the stylebooks, what does not match the live sites, what is missing, and what the Figma file contains |
 
 ## The two findings that shaped the flows
