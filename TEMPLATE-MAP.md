@@ -104,3 +104,24 @@ cap, 20x winnings cap, one bonus at a time, spins before bonus funds), the promo
 responsible-gaming tools. Check that the CTA links (`/deposit`) are replaced with the real cashier
 deep link in the CRM. Payment methods vary by country, so the Day 3 table should be checked against
 the markets VBtech actually sends to.
+
+## CasinoVibes: checked against the live site, 4 December 2026
+
+Welcome offer page, Bonus Rules, FAQ and footer read directly. Confirmed as written in the emails:
+GREATVIBES, 150% up to $150, 50 spins on Zeus vs Typhon (bet value $0.20), $10 minimum, 35x within
+30 days, $5 / $0.50 bet cap, new players only, Finland and crypto excluded.
+
+Changed after the check:
+- **Wagering** also covers the free-spin winnings, not just the bonus amount. Terms and the
+  after-deposit email now say so.
+- **Terms footer** now also states that free spins must be played before the bonus completes, the 20x
+  cap on bonus winnings, and that only one bonus can be active at a time.
+- **Day 3 (3 and 3b)** no longer name Zimpler. The public FAQ lists Card, Rapid Transfer, Skrill,
+  Neteller, MuchBetter, MiFinity, Interac and crypto; Zimpler is not listed. Template 3 is rebuilt
+  from that list with deposit and payout times. Template 3b says "pay by bank" and carries a comment
+  to confirm the Finnish method with VBtech.
+- **Footer** names the operator and licence (TH Gambling N.V., Government of Curaçao OGL/2024/1468/1024)
+  and links to the real responsible-gaming page.
+
+The site is offered in English, French, Finnish, Spanish and Norwegian. Arcanebet: English, French,
+German and Spanish. Useful for the open language question.
