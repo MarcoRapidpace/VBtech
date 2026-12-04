@@ -53,11 +53,11 @@ funds**, no crypto.
 | # | RapidPace template | External ID | GitHub (EN) | Needs |
 |---|---|---|---|---|
 | 1 | Welcome — One Code / 100% (Day 0) | — | `ab-welcome-day0.html` | |
-| 2 | Registered, No Deposit — Day 1 | — | *not written* | no-code alternative on this brand |
-| 3 | How to Deposit — Day 3 | — | *not written* | Canadian payment methods |
-| 4 | Last Reminder — Day 7 | — | *not written* | somewhere to hand off to |
+| 2 | Registered, No Deposit — Day 1 | — | `ab-no-deposit-day1.html` | |
+| 3 | How to Deposit — Day 3 | — | `ab-no-deposit-day3.html` | |
+| 4 | Last Reminder — Day 7 | — | `ab-no-deposit-day7.html` | |
 | 5 | Bonus Mechanics — 1h after deposit #1 | — | `ab-first-deposit-confirmed.html` | |
-| 6 | What's Running This Week — Day 3 | — | *not written* | promotion inventory |
+| 6 | What's Running This Week — Day 3 | — | `ab-second-deposit-nudge.html` | weekly refresh from the promo calendar |
 
 ---
 
@@ -95,3 +95,12 @@ teal** (the logo is white and gold). This follows each stylebook.
 5. Loyalty Club tier thresholds, for the early high-value trigger.
 
 Full detail and the event phasing are on `launch-plan.html`.
+
+## Arcanebet chain: where the facts came from
+
+Written 4 December 2026 from the live Arcanebet site: the FAQ (deposit methods, instant deposits,
+fees covered, withdrawal speeds, ID documents), the Bonus Rules (35x, 30 days, 5 EUR / 0.50 EUR bet
+cap, 20x winnings cap, one bonus at a time, spins before bonus funds), the promotions page and the
+responsible-gaming tools. Check that the CTA links (`/deposit`) are replaced with the real cashier
+deep link in the CRM. Payment methods vary by country, so the Day 3 table should be checked against
+the markets VBtech actually sends to.

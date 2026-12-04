@@ -56,7 +56,11 @@ included) and can be pasted straight into the RapidPace template builder.
 **Arcanebet**
 
 - `ab-welcome-day0.html` — One code. 100% up to $200.
+- `ab-no-deposit-day1.html` — WinBlitz is still waiting
+- `ab-no-deposit-day3.html` — Deposits are instant. We cover the fees.
+- `ab-no-deposit-day7.html` — Last email about the welcome bonus
 - `ab-first-deposit-confirmed.html` — Spins first, this is the one that trips people up
+- `ab-second-deposit-nudge.html` — What is running this week
 
 Templates marked *planned* in the journey maps are mapped but not yet written, mostly because
 they are blocked on something — a reward schedule, a payment-method list, or promotion
@@ -68,7 +72,7 @@ inventory. `TEMPLATE-MAP.md` says which.
 - Is a Finland welcome offer coming, or is the market genuinely bonus-free?
 - Finnish for CasinoVibes, and is Quebec French in scope for Arcanebet?
 - Per-channel marketing consent in the historical import.
-- Arcanebet promotion inventory — two active days a week against CasinoVibes' six.
+- Arcanebet's own weekly promo rhythm (it has the Monday cashback and the provider promos, but no fixed weekday offers like CasinoVibes).
 
 ---
 
