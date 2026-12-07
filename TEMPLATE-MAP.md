@@ -125,3 +125,36 @@ Changed after the check:
 
 The site is offered in English, French, Finnish, Spanish and Norwegian. Arcanebet: English, French,
 German and Spanish. Useful for the open language question.
+
+---
+
+## Added 7 December 2026: reactivation, VIP, weekly plan, withdrawal
+
+Built after Marco was added to the CasinoVibes CRM VIP channel. Offer values come from Ops
+(Bogdan, 7 Dec) and are **December campaign values**: change code, percentage, cap, minimum,
+wagering and end date each cycle. Every file has a comment at the top listing the values used.
+
+| # | RapidPace template | External ID | GitHub | Brand | Needs |
+|---|---|---|---|---|---|
+| 10 | Lapsed Reactivation: offer (DECFUN) | — | `cv-lapsed-reactivation.html`, `ab-lapsed-reactivation.html` | CV, AB | Finland eligibility |
+| 11 | Lapsed Reactivation: Wednesday reminder | — | `cv-lapsed-reminder.html`, `ab-lapsed-reminder.html` | CV, AB | "not claimed" segment |
+| 12 | VIP Reactivation: offer (VIPDECFUN) | — | `cv-vip-reactivation.html`, `ab-vip-reactivation.html` | CV, AB | VIP label, max bet |
+| 13 | VIP Reactivation: Wednesday reminder | — | `cv-vip-reminder.html`, `ab-vip-reminder.html` | CV, AB | "not claimed" segment |
+| 14 | Weekly Plan, standard | — | `cv-weekly-plan-nvip.html` | CV | Weekly refresh from Ops |
+| 15 | Weekly Plan, VIP edition | — | `cv-weekly-plan-vip.html` | CV | **VIP offer block is empty**: fill in before sending |
+| 16 | Withdrawal Approved (service) | — | `cv-withdrawal-approved.html`, `ab-withdrawal-approved.html` | CV, AB | Merge fields `*|AMOUNT|*`, `*|METHOD|*`: confirm names with MJ |
+
+Checked against the live CasinoVibes site on 7 December: Le Gift Grabber (7 to 13 Dec, top 50, 1x),
+Monday Featured Spins, Thursday Spin Drop, Saturday Reload (SATRELOAD, 50% up to 50, 20x, 7 days),
+7-Day Vibes Rewards (EUR 20 a day, up to EUR 20 on Fridays), Loyalty Club (1 point per EUR 45,
+100 coins = EUR 1, VIP by invitation).
+
+**Not verifiable on the public site:** the Hacksaw Weekend Tournament (EUR 1,000, Fri 11 to Sun 13 Dec)
+is in the Ops plan but not on the promotions page. Arcanebet could not be re-read on 7 December
+(the browser extension was refused), so the Arcanebet reactivation copy uses the Ops values and
+the facts verified on 4 December.
+
+**Assumptions to confirm:** Finnish players and reactivation offers; max bet on DECFUN and VIPDECFUN;
+the 20x winnings cap (platform default, applied "unless the offer says otherwise"); send time of the weekly plan.
+
+Journeys, triggers, exits and suppression rules for all of these are on `journeys.html`.
