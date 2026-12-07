@@ -167,7 +167,7 @@ h3.sub{font-size:1.2rem;margin-top:2.6rem}
   <details id="toc">
     <summary>On this page</summary>
     <ul>
-      <li><a href="#findings">Two findings</a></li>
+      <li><a href="#scope">What we are building</a></li>
       <li><a href="#dates">Sequencing</a></li>
       <li><a href="#flow1">Registration to first deposit</a></li>
       <li><a href="#flow1b">The Finland route</a></li>
@@ -175,7 +175,7 @@ h3.sub{font-size:1.2rem;margin-top:2.6rem}
       <li><a href="#lifecycle">Value and lifecycle</a></li>
       <li><a href="#calendar">Weekly calendar</a></li>
       <li><a href="#integration">Integration</a></li>
-      <li><a href="#decisions">Decisions</a></li>
+      <li><a href="#decisions">What we need</a></li>
       <li><a href="#measure">Measurement</a></li>
     </ul>
   </details>
@@ -186,7 +186,7 @@ h3.sub{font-size:1.2rem;margin-top:2.6rem}
 <header class="hero">
   <p class="when">Draft v1 for RapidPace CRM and Viabella Limited, 3 December 2026. Calendar refreshed 7 December.</p>
   <h1>CasinoVibes &amp; Arcanebet onboarding flows</h1>
-  <p class="lede">The player journeys to build for the CRM migration at the end of January, what each one needs from the platform integration, and the decisions that have to land before any of it can be written. The live templates and automated journeys are on the <a href="journeys.html">Journeys</a> page.</p>
+  <p class="lede">The player journeys we are building for the CRM migration at the end of January, what each one needs from the platform integration, and what we need from your side to finish them. The templates and journey maps are on the <a href="journeys.html">journeys page</a>.</p>
 
   <ol class="hero-route" aria-label="The main route: Day 0, 1, 3, 5 and 7">
     <li><b>Day 0</b><span>Welcome and the code</span></li>
@@ -198,26 +198,24 @@ h3.sub{font-size:1.2rem;margin-top:2.6rem}
   <p class="route-key">The main route, run by both brands. <strong class="cv">Orange is CasinoVibes</strong>, <strong class="ab">teal is Arcanebet</strong>. A deposit at any stop ends the route and starts the first-deposit flow. Finland has its own route below.</p>
 </header>
 
-<section id="findings">
-  <h2>Two findings that change the plan</h2>
-  <p class="intro">Both came out of reading the live promotion terms. Each one changes what the onboarding flow can say, so they are worth settling before anything else.</p>
+<section id="scope">
+  <h2>What we are building</h2>
+  <p class="intro">Six journeys across both brands, each one triggered by a player event and exiting on the action it is meant to produce. The templates are written and previewable; the work from here is the integration, the segments and the UAT run.</p>
 
-  <div class="findings">
-    <div>
-      <h3>The main CasinoVibes market has no welcome bonus</h3>
-      <p>The welcome offer terms carry a flat exclusion for Finnish players, while Finland and Northern Europe are the brand's stated target market.</p>
-      <blockquote>&ldquo;The Welcome Bonuses are not valid for players from Finland.&rdquo;</blockquote>
-      <p>A Finnish registration therefore cannot be onboarded against the welcome offer at all. That market needs its own route, built on the mechanics that do apply: the 7-Day Vibes Rewards, the weekend cashback, Play Together and LuckyVibes. It is drawn as the Finland route below.</p>
-    </div>
-    <div>
-      <h3>The welcome offer is gated behind a code typed before depositing</h3>
-      <p>On both brands the bonus is only granted if the player enters a code on the deposit page first. Deposit without it and nothing is credited.</p>
-      <blockquote>CasinoVibes uses GREATVIBES. Arcanebet uses WinBlitz.</blockquote>
-      <p>This is likely a significant leak between registration and a funded, bonused account, and worth sizing against the deposit data. It is also the one thing CRM can fix on day one without any bonus-crediting integration. The Day 0 email has a single job: make the code impossible to miss.</p>
-    </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Journey</th><th>Entry</th><th>Exit</th><th>Brands</th></tr></thead>
+      <tbody>
+        <tr><td>Registration to first deposit</td><td>Registration</td><td>First deposit, or Day 7</td><td>Both. Finland runs a separate track</td></tr>
+        <tr><td>First deposit onward</td><td>First deposit</td><td>Second deposit, or Day 7</td><td>Both</td></tr>
+        <tr><td>Weekly plan</td><td>Scheduled, Mondays</td><td>Standing audience</td><td>CasinoVibes</td></tr>
+        <tr><td>Lapsed reactivation</td><td>30 days inactive</td><td>Deposit, or offer expiry</td><td>Both</td></tr>
+        <tr><td>VIP reactivation</td><td>Inactive VIP</td><td>Deposit, or offer expiry</td><td>Both</td></tr>
+        <tr><td>Service and lifecycle</td><td>Withdrawal, quiet days, first withdrawal</td><td>Single send each</td><td>Both</td></tr>
+      </tbody>
+    </table>
   </div>
-
-  <p class="note">Because the welcome bonus is code-gated and player-initiated, it does <strong>not</strong> depend on the Credit Bonus webhook that is still open on the platform side. The launch onboarding flow can ship while that question is open.</p>
+  <p class="note">Finland runs its own track on CasinoVibes because the welcome offer terms exclude Finnish players, so that sequence is built on the 7-Day Vibes Rewards, the weekend cashback, Play Together and LuckyVibes instead. Every journey, template and segment is detailed on the <a href="journeys.html">journeys page</a>.</p>
 </section>
 
 <section id="dates">
@@ -263,7 +261,7 @@ h3.sub{font-size:1.2rem;margin-top:2.6rem}
       <p>A short reminder with the code and the offer restated once. No new argument. The job is repetition while intent is still high.</p></li>
     <li class="stop"><span class="day">Day 3</span>
       <h4>How to fund the account</h4>
-      <p>Methods by market, minimums, and what to expect on speed. This is where the known payment friction gets addressed head on: Zimpler for Finland, the Swedish and Norwegian card limit of five transactions per 24 hours, and Changelly for fiat to crypto. It carries the warning that the welcome code is void on crypto deposits.</p>
+      <p>Methods by market, minimums and what to expect on speed: Zimpler for Finland, the Swedish and Norwegian card limit of five transactions per 24 hours, and Changelly for fiat to crypto. It carries the note that the welcome code is void on crypto deposits.</p>
       <p class="mark needs">Needs a market or country attribute</p></li>
     <li class="stop"><span class="day">Day 5</span>
       <h4>What people are actually playing</h4>
@@ -279,10 +277,10 @@ h3.sub{font-size:1.2rem;margin-top:2.6rem}
 
 <section id="flow1b">
   <h2>The Finland route</h2>
-  <p class="intro">The same seven days with the welcome offer removed, because Finnish players are excluded from it. Everything here is built on mechanics open to them, and the strongest of those is the one no competitor has.</p>
+  <p class="intro">The same seven days with the welcome offer removed, because the offer terms exclude Finnish players. It is built on the mechanics that are open to them.</p>
 
   <div class="route-head"><h3>Registered in Finland, no deposit</h3><span class="who cv">CasinoVibes</span></div>
-  <p class="route-sub">Play Together is genuinely differentiated and aimed squarely at this market, so it should lead rather than sit in a footer. The 7-Day Vibes Rewards is the other anchor: it pays on wagering, not depositing, which gives a player with no bonus a concrete reason to come back tomorrow.</p>
+  <p class="route-sub">Play Together leads the sequence. The 7-Day Vibes Rewards is the second anchor: it pays on wagering rather than depositing, so it gives a player with no bonus a reason to return the next day.</p>
 
   <ol class="route cv">
     <li class="stop"><span class="day">Day 0</span>
@@ -294,7 +292,7 @@ h3.sub{font-size:1.2rem;margin-top:2.6rem}
       <p>Brought forward from Day 3. With no bonus to carry the message, the practical barrier is the thing to remove first. It notes that withdrawals are reviewed by hand at the moment and what that means for timing.</p></li>
     <li class="stop"><span class="day">Day 3</span>
       <h4>Play Together, explained properly</h4>
-      <p>Joining a streamer's starting balance on Twitch and Kick: who is live, when, and how to join. This is the one email in the Finnish route that a competitor cannot copy.</p>
+      <p>Joining a streamer's starting balance on Twitch and Kick: who is live, when, and how to join.</p>
       <p class="mark needs">Needs the streamer schedule from the brand</p></li>
     <li class="stop"><span class="day">Day 5</span>
       <h4>7-Day Vibes Rewards</h4>
@@ -305,12 +303,12 @@ h3.sub{font-size:1.2rem;margin-top:2.6rem}
       <p>Closes with the daily draws and the Jackpot Frenzy, then hands off to the newsletter.</p></li>
   </ol>
 
-  <p class="note">If a Finland-specific welcome offer is on the roadmap, this whole route collapses back into the main one and the work is wasted. That is the first question under Decisions, and it needs answering before any copy is written.</p>
+  <p class="note">If a Finland-specific welcome offer is added, this route folds back into the main one. Worth confirming before the remaining Finnish copy is commissioned.</p>
 </section>
 
 <section id="flow2">
   <h2>First deposit onward</h2>
-  <p class="intro">There is no multi-tier welcome package on either brand, so there is no deposit ladder to climb. The second deposit is driven by the recurring day-of-week offers, which means the weekly calendar and the early-life flow are the same mechanism.</p>
+  <p class="intro">The second deposit is driven by the recurring day-of-week offers, so the weekly calendar and the early-life flow run on the same mechanism.</p>
 
   <div class="route-head"><h3>Deposited at least once</h3><span class="who">Both brands</span></div>
 
@@ -387,12 +385,12 @@ h3.sub{font-size:1.2rem;margin-top:2.6rem}
       </tbody>
     </table>
   </div>
-  <p class="note">Arcanebet has four empty days against CasinoVibes' six active ones. The same CRM calendar cannot run across both brands, and Arcanebet's early-life flow has materially less to point at. Treat it as a promotions gap to close, not something to work around in email.</p>
+  <p class="note">The two brands run different calendars, so each gets its own CRM schedule rather than a shared one. Arcanebet currently has no weekly plan email; whether to add one is a question for the brand team.</p>
 </section>
 
 <section id="integration">
   <h2>What the integration has to deliver, in priority order</h2>
-  <p class="intro">The stated integration blocker is the number and variety of events. These flows do not need all of them at once. Phase 1 is enough to launch everything above except the two steps marked as needing phase 2 data.</p>
+  <p class="intro">The flows do not need every event at once. Phase 1 is enough to launch everything above except the two steps marked as needing phase 2 data.</p>
 
   <div class="tablewrap">
     <table>
@@ -405,7 +403,7 @@ h3.sub{font-size:1.2rem;margin-top:2.6rem}
         <tr><td>1</td><td><code>bonus granted / claimed</code></td><td>Bonus mechanics email, cost reporting</td><td>Amount field unconfirmed</td></tr>
         <tr><td>1</td><td><code>country / market</code></td><td>Finland routing. Blocks the Finland route entirely</td><td>In player attributes</td></tr>
         <tr><td>1</td><td><code>deposit_count</code>, <code>withdrawal_count</code></td><td>Second deposit nudge, segments</td><td>Agreed as lifetime</td></tr>
-        <tr><td>1</td><td>marketing consent per channel</td><td>Every send</td><td>Not yet discussed</td></tr>
+        <tr><td>1</td><td>marketing consent per channel</td><td>Every send</td><td>To confirm</td></tr>
         <tr><td>2</td><td>daily wager aggregate</td><td>7-Day Vibes Rewards step</td><td>Not started</td></tr>
         <tr><td>2</td><td>bonus wagering progress</td><td>Day 23 expiry warning</td><td>Not started</td></tr>
         <tr><td>2</td><td>loyalty tier change</td><td>Early VIP recognition</td><td>Not started</td></tr>
@@ -430,18 +428,18 @@ h3.sub{font-size:1.2rem;margin-top:2.6rem}
 </section>
 
 <section id="decisions">
-  <h2>Decisions needed before build</h2>
-  <p class="intro">Ranked by how much downstream work each one blocks.</p>
+  <h2>What we need from VBtech</h2>
+  <p class="intro">Ranked by how much downstream work each one unblocks.</p>
 
   <ol class="decisions">
     <li><div>
       <h4>Is there a Finland welcome offer, or is the market genuinely bonus-free?</h4>
-      <p>Determines whether the Finland route gets built at all. Blocks the largest single piece of copy work in the plan.</p>
+      <p>Determines whether the Finland route is needed. It is the largest single piece of copy work in the plan.</p>
       <span class="owner"><span>Owner:</span> Brand and marketing</span>
     </div></li>
     <li><div>
-      <h4>Can a CRM-triggered bonus bypass the code requirement?</h4>
-      <p>If the platform can grant the welcome bonus by ID without the player typing a code, the biggest funnel leak closes on its own and the Day 0 email changes completely.</p>
+      <h4>Can a CRM-triggered bonus be granted by ID?</h4>
+      <p>The welcome bonus is currently claimed by the player entering a code on the deposit page. If the platform can also grant it by ID, the Day 0 email can be written differently. Either way works for launch.</p>
       <span class="owner"><span>Owner:</span> Platform and dev</span>
     </div></li>
     <li><div>
@@ -456,7 +454,7 @@ h3.sub{font-size:1.2rem;margin-top:2.6rem}
     </div></li>
     <li><div>
       <h4>Marketing consent in the historical import</h4>
-      <p>Not yet discussed with the dev team. Without per-channel consent flags the imported base cannot be mailed at all, which would make the end-January date meaningless.</p>
+      <p>Per-channel consent flags need to come across with the import. Without them the imported base cannot be mailed, so this one sits on the critical path for the end-January date.</p>
       <span class="owner"><span>Owner:</span> Platform and compliance</span>
     </div></li>
     <li><div>
@@ -490,14 +488,14 @@ h3.sub{font-size:1.2rem;margin-top:2.6rem}
         <tr><td>First to second deposit</td><td>Share of first depositors depositing again within 7 days</td><td>Is the calendar hand-off working</td></tr>
         <tr><td>Week-2 retention</td><td>Share of first depositors betting on days 7 to 13</td><td>Early-life health</td></tr>
         <tr><td>Finland vs rest</td><td>All of the above, split on the Finnish cohort</td><td>Whether the bonus-free route holds up</td></tr>
-        <tr><td>Bonus cost per retained player</td><td>Bonus and cashback cost divided by players active in month 2</td><td>Are bonuses buying retention or just cost</td></tr>
+        <tr><td>Bonus cost per retained player</td><td>Bonus and cashback cost divided by players active in month 2</td><td>What retention costs in bonus</td></tr>
       </tbody>
     </table>
   </div>
   <p class="note">A 10% holdout on every flow, measured against the treated group, is the only way to show what the CRM added rather than what the players would have done anyway. Judge emails on clicks and on deposits within 48 hours of a click, not opens.</p>
 </section>
 
-<p class="foot">Draft for discussion. Built against the live pre-migration sites on 3 December 2026 and the CasinoVibes calendar re-checked on 7 December. Figures and terms need rechecking once the Figma designs and the migrated platform land.</p>
+<p class="foot">Prepared by RapidPace for Viabella Limited. Built against the live pre-migration sites on 3 December 2026, with the CasinoVibes calendar re-checked on 7 December. Offers and terms will be re-checked once the Figma designs and the migrated platform land.</p>
 
 </main>
 </div>

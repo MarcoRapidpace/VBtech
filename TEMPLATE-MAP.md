@@ -86,8 +86,8 @@ teal** (the logo is white and gold). This follows each stylebook.
 
 ## Things to confirm before these go into the CRM
 
-1. Whether a CRM-triggered bonus can bypass the code requirement. If it can, every Day 0 and
-   Day 1 email changes substantially and the biggest funnel leak closes on its own.
+1. Whether a CRM-triggered bonus can be granted by ID as well as by code. If it can, the Day 0
+   and Day 1 emails can be written differently; either way works for launch.
 2. Whether a Finland welcome offer is coming.
 3. Per-channel marketing consent in the historical import — without it the imported base
    cannot be mailed at all.

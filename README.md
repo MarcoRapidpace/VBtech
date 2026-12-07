@@ -14,25 +14,22 @@ migrated platform and the brand designs land.
 | [`index.html`](index.html) | CasinoVibes — player journey map and template library |
 | [`arcanebet.html`](arcanebet.html) | Arcanebet — player journey map and template library |
 | [`launch-plan.html`](launch-plan.html) | Launch plan: sequencing, integration requirements, event phasing, open decisions, measurement |
-| [`journeys.html`](journeys.html) | Journeys and launch plan, per brand: journey maps, weekly calendar, template library, player segments, sending rules, measurement, open questions |
+| [`journeys.html`](journeys.html) | Journeys and flows, per brand: journey maps, weekly calendar, template library, player segments, sending rules, measurement, open questions |
 | [`TEMPLATE-MAP.md`](TEMPLATE-MAP.md) | Template number ↔ file map, for pasting into RapidPace |
 | [`BANNERS.md`](BANNERS.md) | Banner art exported from Figma, naming, and which templates carry a banner slot |
 | [`BRAND-NOTES.md`](BRAND-NOTES.md) | Palettes, fonts and voice rules from the stylebooks, what does not match the live sites, what is missing, and what the Figma file contains |
 
-## The two findings that shaped the flows
+## Two mechanics the flows are built around
 
-**1. The welcome offer is gated behind a code.** On both brands the bonus only attaches if the
+**1. The welcome bonus is claimed with a code.** On both brands the bonus attaches when the
 player enters a code on the deposit page *before* paying — `GREATVIBES` on CasinoVibes,
-`WinBlitz` on Arcanebet. Deposit without it and nothing is credited, and it cannot be added
-afterwards. This is likely the largest leak between registration and a funded, bonused
-account, and it needs **no bonus-crediting integration to fix** — just a well-built Day 0
-email. Which also means the launch flows do not depend on the Credit Bonus webhook that is
-still open on the platform side.
+`WinBlitz` on Arcanebet. It cannot be added afterwards, so the code carries through every
+email until the player has deposited. It also means the launch flows do not depend on the
+Credit Bonus webhook that is still open on the platform side.
 
-**2. CasinoVibes' main market has no welcome bonus.** The live terms exclude Finnish players
-from the welcome offer, while Finland and Northern Europe are the brand's stated target
-market. So there are two registration tracks, not one. The Finland track is built on the
-7-Day Vibes Rewards, the 15% weekend cashback, Play Together and LuckyVibes instead.
+**2. CasinoVibes runs two registration tracks.** The welcome offer terms exclude Finnish
+players, so Finland has its own sequence built on the 7-Day Vibes Rewards, the 15% weekend
+cashback, Play Together and LuckyVibes.
 
 ## Email templates
 
