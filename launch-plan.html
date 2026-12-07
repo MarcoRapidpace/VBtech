@@ -3,611 +3,523 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VBtech Launch Flows — CasinoVibes &amp; Arcanebet</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<title>VBtech Launch Flows: CasinoVibes &amp; Arcanebet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600&display=swap">
 <style>
-/* Layout: single measured column; flows drawn as day-chip rails, reference material as tables. */
+/* One idea: every sequence on this page is a route. Stops, exits, two brand rails. Everything else stays quiet. */
 :root{
-  --bg:#F4F5F3; --surface:#FFFFFF; --surface-2:#ECEEEA;
-  --fg:#16191A; --muted:#596064; --line:#DCDFDB;
-  --accent:#0F6E63; --accent-soft:#DCEDE9;
-  --cv:#D94300; --cv-soft:#FFE6DA;
-  --ab:#07424C; --ab-soft:#D9EFEF;
-  --warn:#A8381F; --warn-soft:#FAE3DD;
-  --ok:#2F6F4A;
-  --font-display:"Archivo","Helvetica Neue",Arial,sans-serif;
-  --font-body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --bg:#F2F4F8; --ink:#161B2E; --muted:#525B70; --line:#D5DAE4; --soft:#E7EBF2;
+  --cv:#D9440A; --cv-text:#B13A08; --ab:#0B5560; --warn:#A6361A; --ok:#2B6B47;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Instrument Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --code:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#121514; --surface:#1A1E1D; --surface-2:#222726;
-    --fg:#EDEFEC; --muted:#99A19D; --line:#2D3331;
-    --accent:#48B9A8; --accent-soft:#163530;
-    --cv:#FF7A3D; --cv-soft:#3A2016;
-    --ab:#1CE2DB; --ab-soft:#0B3A40;
-    --warn:#F08A6B; --warn-soft:#3A1E17;
-    --ok:#6FC392;
+    --bg:#121729; --ink:#ECEFF7; --muted:#A0A9BF; --line:#2B3350; --soft:#1B2240;
+    --cv:#FF7A3D; --cv-text:#FF9460; --ab:#2CD3CC; --warn:#F39274; --ok:#7CCB9B;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#121514; --surface:#1A1E1D; --surface-2:#222726;
-  --fg:#EDEFEC; --muted:#99A19D; --line:#2D3331;
-  --accent:#48B9A8; --accent-soft:#163530;
-  --cv:#FF7A3D; --cv-soft:#3A2016;
-  --ab:#1CE2DB; --ab-soft:#0B3A40;
-  --warn:#F08A6B; --warn-soft:#3A1E17;
-  --ok:#6FC392;
+  --bg:#121729; --ink:#ECEFF7; --muted:#A0A9BF; --line:#2B3350; --soft:#1B2240;
+  --cv:#FF7A3D; --cv-text:#FF9460; --ab:#2CD3CC; --warn:#F39274; --ok:#7CCB9B;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.6;margin:0}
-.wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 4rem}
-h1,h2,h3,h4{font-family:var(--font-display);text-wrap:balance;margin:0}
-h1{font-size:clamp(1.9rem,5vw,2.9rem);font-weight:700;letter-spacing:-.02em;line-height:1.08}
-h2{font-size:clamp(1.3rem,3.2vw,1.65rem);font-weight:700;letter-spacing:-.015em}
-h3{font-size:1.06rem;font-weight:600;letter-spacing:-.008em}
-h4{font-size:.95rem;font-weight:600}
+html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--ab);outline-offset:3px;border-radius:2px}
+h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.02em;margin:0;text-wrap:balance}
 p{margin:0}
-a{color:var(--accent)}
-code,.mono{font-family:var(--font-mono);font-size:.86em}
-code{background:var(--surface-2);padding:.1em .38em;border-radius:3px}
+code{font-family:var(--code);font-size:.85em;background:var(--soft);padding:.08em .35em;border-radius:3px}
+.cv{color:var(--cv-text)} .ab{color:var(--ab)}
+
+/* top bar */
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  max-width:72rem;margin:0 auto;padding:1.1rem max(16px,env(safe-area-inset-right,0px)) 1.1rem max(16px,env(safe-area-inset-left,0px));
+  border-bottom:1px solid var(--line)}
+.top .mark{font-family:var(--display);font-weight:700;letter-spacing:-.01em;text-decoration:none}
+.top nav{display:flex;gap:1.4rem;flex-wrap:wrap;font-size:.92rem}
+.top nav a{color:var(--muted);text-decoration:none;padding-bottom:2px;border-bottom:2px solid transparent}
+.top nav a:hover{color:var(--ink)}
+.top nav a[aria-current]{color:var(--ink);border-bottom-color:var(--ink)}
+
+/* page grid: contents rail + main column */
+.page{max-width:72rem;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:0 4rem;
+  padding:0 max(16px,env(safe-area-inset-right,0px)) 5rem max(16px,env(safe-area-inset-left,0px))}
+@media(min-width:1000px){.page{grid-template-columns:13rem minmax(0,46rem)}}
+.rail{padding-top:2rem}
+@media(min-width:1000px){.rail{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding-top:3.2rem}}
+.rail summary{cursor:pointer;font-weight:600;font-size:.92rem;list-style:none;padding:.4rem 0}
+.rail summary::-webkit-details-marker{display:none}
+.rail summary::after{content:" \25BE";color:var(--muted)}
+@media(min-width:1000px){.rail summary{display:none}}
+.rail ul{list-style:none;margin:.4rem 0 0;padding:0;font-size:.9rem;line-height:1.35}
+.rail li a{display:block;padding:.38rem 0 .38rem .9rem;color:var(--muted);text-decoration:none;border-left:2px solid var(--line)}
+.rail li a:hover{color:var(--ink)}
+.rail li a[aria-current="true"]{color:var(--ink);font-weight:600;border-left-color:var(--ink)}
+main{min-width:0}
 
 /* hero */
-.hero{margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3.2rem);padding-bottom:2.4rem;border-bottom:1px solid var(--line)}
-.eyebrow{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
-.hero p.lede{margin-top:1rem;font-size:1.06rem;color:var(--muted);max-width:62ch}
-.brandrow{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
-.chip{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.04em;padding:.3rem .62rem;border-radius:3px;border:1px solid var(--line);color:var(--muted);background:var(--surface)}
-.chip.cv{color:var(--cv);background:var(--cv-soft);border-color:transparent}
-.chip.ab{color:var(--ab);background:var(--ab-soft);border-color:transparent}
-.chip.both{color:var(--accent);background:var(--accent-soft);border-color:transparent}
+.hero{padding:3rem 0 2.6rem}
+.hero .when{color:var(--muted);font-size:.92rem;margin-bottom:1.1rem}
+h1{font-size:clamp(2.4rem,7vw,3.9rem);line-height:1.02;letter-spacing:-.035em;font-weight:800}
+.lede{font-size:1.14rem;line-height:1.55;color:var(--muted);max-width:40rem;margin-top:1.3rem}
+.lede a{color:var(--ink)}
 
-section{padding-block:2.6rem;border-bottom:1px solid var(--line)}
-section:last-of-type{border-bottom:0}
-.sec-head{display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap;margin-bottom:.5rem}
-.sec-num{font-family:var(--font-mono);font-size:.78rem;color:var(--accent);letter-spacing:.08em}
-.sec-intro{color:var(--muted);max-width:66ch;margin-top:.55rem}
+/* the hero route: two rails sharing stops, because both brands run this journey */
+.hero-route{list-style:none;margin:2.8rem 0 .9rem;padding:2.1rem 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.3rem;position:relative}
+.hero-route::before{content:"";position:absolute;left:0;right:0;top:.62rem;height:9px;border-radius:5px;
+  background:linear-gradient(var(--cv),var(--cv)) 0 0/100% 3px no-repeat,linear-gradient(var(--ab),var(--ab)) 0 6px/100% 3px no-repeat}
+.hero-route li{position:relative;min-width:0}
+.hero-route li::before{content:"";position:absolute;left:0;top:-2.1rem;margin-top:.31rem;width:18px;height:18px;border-radius:50%;
+  background:var(--bg);border:3px solid var(--ink)}
+.hero-route b{display:block;font-family:var(--display);font-size:1.12rem;letter-spacing:-.01em}
+.hero-route span{display:block;font-size:.84rem;line-height:1.35;color:var(--muted);margin-top:.1rem;padding-right:.3rem}
+.route-key{font-size:.9rem;color:var(--muted);max-width:40rem}
+.route-key strong{font-weight:600}
 
-/* alerts */
-.alerts{display:grid;gap:1rem;margin-top:1.6rem}
-@media(min-width:720px){.alerts{grid-template-columns:1fr 1fr}}
-.alert{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:4px;padding:1.1rem 1.2rem;min-width:0}
-.alert h3{color:var(--warn);margin-bottom:.45rem}
-.alert p{font-size:.92rem;color:var(--muted)}
-.alert p + p{margin-top:.6rem}
-.quote{font-family:var(--font-mono);font-size:.8rem;color:var(--fg);background:var(--surface-2);padding:.55rem .7rem;border-radius:3px;margin-top:.7rem;display:block;overflow-wrap:anywhere}
+/* sections */
+section{padding:2.8rem 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.55rem,4vw,2.15rem);line-height:1.1}
+.intro{color:var(--muted);max-width:38rem;margin-top:.8rem}
+.note{color:var(--muted);font-size:.94rem;max-width:38rem;margin-top:1.6rem}
+.note strong{color:var(--ink)}
 
-/* phases */
-.phases{display:grid;gap:0;margin-top:1.6rem;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--surface)}
-.phase{display:grid;grid-template-columns:auto 1fr;gap:1rem;padding:1rem 1.15rem;border-bottom:1px solid var(--line);align-items:start}
-.phase:last-child{border-bottom:0}
-.phase-date{font-family:var(--font-mono);font-size:.78rem;color:var(--accent);white-space:nowrap;padding-top:.15rem;min-width:7.5rem}
-.phase-body h4{margin-bottom:.2rem}
-.phase-body p{font-size:.9rem;color:var(--muted)}
-@media(max-width:560px){.phase{grid-template-columns:1fr;gap:.3rem}}
+/* findings: plain columns, no boxes */
+.findings{display:grid;gap:2.2rem 2.6rem;margin-top:2rem}
+@media(min-width:760px){.findings{grid-template-columns:1fr 1fr}}
+.findings h3{font-size:1.32rem;line-height:1.18;margin-bottom:.7rem}
+.findings p + p,.findings blockquote{margin-top:.8rem}
+.findings p,.findings blockquote{font-size:.97rem;color:var(--muted)}
+blockquote{margin:0;padding:0;font-family:var(--display);font-size:1.05rem!important;font-weight:500;color:var(--ink)!important;line-height:1.35}
 
-/* flows */
-.flow{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:1.3rem;margin-top:1.5rem;min-width:0}
-.flow-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem;margin-bottom:.3rem}
-.flow-sub{font-size:.9rem;color:var(--muted);margin-bottom:1.2rem;max-width:64ch}
-.steps{display:grid;gap:0}
-.step{display:grid;grid-template-columns:5.6rem 1fr;gap:1rem;padding-bottom:1.1rem;position:relative;min-width:0}
-.step:not(:last-child)::before{content:"";position:absolute;left:2.1rem;top:1.55rem;bottom:.1rem;width:1px;background:var(--line)}
-.day{font-family:var(--font-mono);font-size:.73rem;letter-spacing:.03em;color:var(--fg);background:var(--surface-2);border-radius:3px;padding:.26rem .4rem;text-align:center;height:fit-content;white-space:nowrap}
-.day.gate{background:var(--accent-soft);color:var(--accent)}
-.step-body{min-width:0}
-.step-body h4{margin-bottom:.22rem}
-.step-body p{font-size:.9rem;color:var(--muted)}
-.tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.5rem}
-.tag{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:2px;padding:.16rem .4rem}
-.tag.need{color:var(--warn);border-color:var(--warn)}
-.tag.live{color:var(--ok);border-color:var(--ok)}
+/* routes: the page's one device */
+.route{list-style:none;margin:2rem 0 0;padding:0;--rail:var(--ink)}
+.route.cv{--rail:var(--cv)} .route.ab{--rail:var(--ab)}
+.stop{position:relative;padding:0 0 1.7rem calc(5.4rem + 2rem);min-width:0}
+.stop::before{content:"";position:absolute;left:calc(5.4rem + .72rem);top:.6rem;bottom:-.45rem;width:3px;background:var(--rail);opacity:.9}
+.stop:last-child::before{display:none}
+.stop::after{content:"";position:absolute;left:calc(5.4rem + .72rem - 6px);top:.42rem;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--rail)}
+.stop.gate::after{background:var(--rail);border-radius:3px;transform:rotate(45deg);width:13px;height:13px;left:calc(5.4rem + .72rem - 5px);top:.48rem}
+.stop .day{position:absolute;left:0;top:0;width:5.4rem;text-align:right;font-family:var(--display);font-weight:700;font-size:1.02rem;letter-spacing:-.01em;line-height:1.5}
+.stop h4{font-size:1.08rem;line-height:1.3;letter-spacing:-.01em}
+.stop p{color:var(--muted);font-size:.95rem;margin-top:.3rem;max-width:36rem}
+.stop p.mark{margin-top:.45rem;font-size:.86rem}
+.needs{color:var(--warn)} .ok{color:var(--ok)}
+.needs::before,.ok::before{content:"";display:inline-block;width:.5rem;height:.5rem;margin-right:.45rem;border-radius:1px;background:currentColor;vertical-align:.02em}
+.exit{margin:.2rem 0 0 calc(5.4rem + 2rem);font-size:.9rem;color:var(--muted);max-width:34rem}
 @media(max-width:560px){
-  .step{grid-template-columns:1fr;gap:.35rem}
-  .step::before{display:none!important}
-  .day{justify-self:start}
+  .stop{padding-left:1.9rem}
+  .stop::before{left:.42rem} .stop::after{left:-.03rem} .stop.gate::after{left:.0rem}
+  .stop .day{position:static;width:auto;text-align:left;margin-bottom:.1rem;color:var(--muted);font-size:.9rem}
+  .exit{margin-left:1.9rem}
 }
+.route-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1rem;margin-top:2.2rem}
+.route-head h3{font-size:1.25rem}
+.route-head .who{font-size:.92rem;font-weight:600}
+.route-sub{color:var(--muted);font-size:.95rem;max-width:38rem;margin-top:.5rem}
 
 /* tables */
-.tablewrap{overflow-x:auto;margin-top:1.4rem;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
-table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:540px}
-th,td{text-align:left;padding:.64rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-family:var(--font-display);font-weight:600;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--surface-2);position:sticky;top:0}
+.tablewrap{overflow-x:auto;margin-top:1.8rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:34rem}
+th{text-align:left;font-weight:600;color:var(--muted);padding:.55rem .8rem .55rem 0;border-bottom:2px solid var(--ink);white-space:nowrap}
+td{padding:.75rem .8rem .75rem 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted)}
+td:first-child{color:var(--ink);font-weight:600}
+td strong{color:var(--ink)}
 tbody tr:last-child td{border-bottom:0}
-td.mono,th.mono{font-family:var(--font-mono);font-size:.8rem}
-.num{font-variant-numeric:tabular-nums}
+h3.sub{font-size:1.2rem;margin-top:2.6rem}
 
-/* decisions */
-.decisions{display:grid;gap:.7rem;margin-top:1.5rem;counter-reset:d}
-.decision{display:grid;grid-template-columns:auto 1fr;gap:.9rem;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:.9rem 1.05rem;min-width:0}
-.decision::before{counter-increment:d;content:counter(d,decimal-leading-zero);font-family:var(--font-mono);font-size:.76rem;color:var(--accent);padding-top:.12rem}
-.decision h4{margin-bottom:.18rem}
-.decision p{font-size:.88rem;color:var(--muted)}
-.owner{font-family:var(--font-mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);margin-top:.4rem;display:block}
+/* decisions: ranked, so numbered */
+.decisions{list-style:none;margin:2rem 0 0;padding:0;counter-reset:d}
+.decisions li{display:grid;grid-template-columns:3rem minmax(0,1fr);padding:1.2rem 0;border-bottom:1px solid var(--line)}
+.decisions li:first-child{border-top:2px solid var(--ink)}
+.decisions li::before{counter-increment:d;content:counter(d);font-family:var(--display);font-weight:700;font-size:1.5rem;line-height:1.2;color:var(--muted)}
+.decisions h4{font-size:1.08rem;line-height:1.3}
+.decisions p{color:var(--muted);font-size:.95rem;margin-top:.3rem;max-width:36rem}
+.decisions .owner{display:block;margin-top:.5rem;font-size:.86rem;color:var(--ink)}
+.decisions .owner span{color:var(--muted)}
 
-.note{font-size:.86rem;color:var(--muted);margin-top:1.1rem;max-width:66ch}
-.foot{padding-block:2rem;color:var(--muted);font-size:.82rem}
+.foot{border-top:1px solid var(--line);padding:2rem 0 0;color:var(--muted);font-size:.9rem;max-width:38rem}
 </style>
-
-<style>
-/* Repo navigation, added for the GitHub Pages version. */
-.repo-nav{max-width:52rem;margin:0 auto 1.6rem;padding:0 max(16px,env(safe-area-inset-left,0px));
-  display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
-.repo-nav a{font-family:var(--font-display);font-size:.8rem;font-weight:600;text-decoration:none;
-  color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:.45rem 1rem;
-  background:var(--surface);transition:.15s}
-.repo-nav a:hover{border-color:var(--accent);color:var(--accent)}
-.repo-nav a.on{background:var(--accent);border-color:var(--accent);color:#fff}
-body{padding-top:1.6rem}
-</style>
-
 </head>
 <body>
 
-<nav class="repo-nav">
-  <a href="index.html">CasinoVibes flows</a>
-  <a href="arcanebet.html">Arcanebet flows</a>
-  <a class="on" href="launch-plan.html">Launch plan</a>
-</nav>
-
-<div class="wrap">
-
-<header class="hero">
-  <div class="eyebrow">RapidPace CRM · Viabella Limited · Draft v1 · 3 Dec 2026</div>
-  <h1>CasinoVibes &amp; Arcanebet onboarding flows</h1>
-  <p class="lede">The player journeys to build for the CRM migration at the end of January, what each one needs from the platform integration, and the decisions that have to land before any of it can be written.</p>
-  <div class="brandrow">
-    <span class="chip cv">CasinoVibes · Finland &amp; Northern Europe</span>
-    <span class="chip ab">Arcanebet · Canada</span>
-    <span class="chip">Built against the live pre-migration site</span>
-  </div>
+<header class="top">
+  <a class="mark" href="index.html">VBtech CRM</a>
+  <nav aria-label="Pages">
+    <a href="index.html">CasinoVibes</a>
+    <a href="arcanebet.html">Arcanebet</a>
+    <a href="journeys.html">Journeys</a>
+    <a href="launch-plan.html" aria-current="page">Launch plan</a>
+  </nav>
 </header>
 
-<section>
-  <div class="sec-head"><span class="sec-num">01</span><h2>Two findings that reshape the plan</h2></div>
-  <p class="sec-intro">Both came out of reading the live promotion terms. Each one changes what the onboarding flow can actually say, so they are worth settling before anything else.</p>
+<div class="page">
 
-  <div class="alerts">
-    <div class="alert">
+<aside class="rail">
+  <details id="toc">
+    <summary>On this page</summary>
+    <ul>
+      <li><a href="#findings">Two findings</a></li>
+      <li><a href="#dates">Sequencing</a></li>
+      <li><a href="#flow1">Registration to first deposit</a></li>
+      <li><a href="#flow1b">The Finland route</a></li>
+      <li><a href="#flow2">First deposit onward</a></li>
+      <li><a href="#lifecycle">Value and lifecycle</a></li>
+      <li><a href="#calendar">Weekly calendar</a></li>
+      <li><a href="#integration">Integration</a></li>
+      <li><a href="#decisions">Decisions</a></li>
+      <li><a href="#measure">Measurement</a></li>
+    </ul>
+  </details>
+</aside>
+
+<main>
+
+<header class="hero">
+  <p class="when">Draft v1 for RapidPace CRM and Viabella Limited, 3 December 2026. Calendar refreshed 7 December.</p>
+  <h1>CasinoVibes &amp; Arcanebet onboarding flows</h1>
+  <p class="lede">The player journeys to build for the CRM migration at the end of January, what each one needs from the platform integration, and the decisions that have to land before any of it can be written. The live templates and automated journeys are on the <a href="journeys.html">Journeys</a> page.</p>
+
+  <ol class="hero-route" aria-label="The main route: Day 0, 1, 3, 5 and 7">
+    <li><b>Day 0</b><span>Welcome and the code</span></li>
+    <li><b>Day 1</b><span>Reminder</span></li>
+    <li><b>Day 3</b><span>How to fund</span></li>
+    <li><b>Day 5</b><span>Game picks</span></li>
+    <li><b>Day 7</b><span>Last reminder</span></li>
+  </ol>
+  <p class="route-key">The main route, run by both brands. <strong class="cv">Orange is CasinoVibes</strong>, <strong class="ab">teal is Arcanebet</strong>. A deposit at any stop ends the route and starts the first-deposit flow. Finland has its own route below.</p>
+</header>
+
+<section id="findings">
+  <h2>Two findings that change the plan</h2>
+  <p class="intro">Both came out of reading the live promotion terms. Each one changes what the onboarding flow can say, so they are worth settling before anything else.</p>
+
+  <div class="findings">
+    <div>
       <h3>The main CasinoVibes market has no welcome bonus</h3>
       <p>The welcome offer terms carry a flat exclusion for Finnish players, while Finland and Northern Europe are the brand's stated target market.</p>
-      <span class="quote">"The Welcome Bonuses are not valid for players from Finland."</span>
-      <p>A Finnish registration therefore cannot be onboarded against the welcome offer at all. That market needs its own track built on the mechanics that do apply to it: the 7-Day Vibes Rewards, the weekend cashback, Play Together and LuckyVibes. It is drawn as Flow 1b below.</p>
+      <blockquote>&ldquo;The Welcome Bonuses are not valid for players from Finland.&rdquo;</blockquote>
+      <p>A Finnish registration therefore cannot be onboarded against the welcome offer at all. That market needs its own route, built on the mechanics that do apply: the 7-Day Vibes Rewards, the weekend cashback, Play Together and LuckyVibes. It is drawn as the Finland route below.</p>
     </div>
-    <div class="alert">
+    <div>
       <h3>The welcome offer is gated behind a code typed before depositing</h3>
       <p>On both brands the bonus is only granted if the player enters a code on the deposit page first. Deposit without it and nothing is credited.</p>
-      <span class="quote">CasinoVibes → GREATVIBES · Arcanebet → WinBlitz</span>
-      <p>This is likely to be a significant leak between registration and a funded, bonused account, and worth sizing against the deposit data, and it is the one thing CRM can fix on day one without any bonus-crediting integration at all. The Day 0 email's single job is to make the code impossible to miss.</p>
+      <blockquote>CasinoVibes uses GREATVIBES. Arcanebet uses WinBlitz.</blockquote>
+      <p>This is likely a significant leak between registration and a funded, bonused account, and worth sizing against the deposit data. It is also the one thing CRM can fix on day one without any bonus-crediting integration. The Day 0 email has a single job: make the code impossible to miss.</p>
     </div>
   </div>
 
-  <p class="note">A useful consequence: because the welcome bonus is code-gated and player-initiated, it does <strong>not</strong> depend on the Credit Bonus webhook that is still open on the platform side. The launch onboarding flow can ship while that question is still open.</p>
+  <p class="note">Because the welcome bonus is code-gated and player-initiated, it does <strong>not</strong> depend on the Credit Bonus webhook that is still open on the platform side. The launch onboarding flow can ship while that question is open.</p>
 </section>
 
-<section>
-  <div class="sec-head"><span class="sec-num">02</span><h2>Sequencing against the live dates</h2></div>
-  <p class="sec-intro">CRM is not on the Monday critical path. CRM runs in parallel, so the event integration work does not affect the CS and RFP go-live.</p>
+<section id="dates">
+  <h2>Sequencing against the live dates</h2>
+  <p class="intro">CRM is not on the Monday critical path. It runs in parallel, so the event integration work does not affect the CS and RFP go-live.</p>
 
-  <div class="phases">
-    <div class="phase">
-      <div class="phase-date">Mon 7 Dec</div>
-      <div class="phase-body">
-        <h4>CS and RFP first shift goes live</h4>
-        <p>No CRM dependency. Flows here are limited to agreeing which transactional messages the platform already sends, so CRM never duplicates them later.</p>
-      </div>
-    </div>
-    <div class="phase">
-      <div class="phase-date">Dec</div>
-      <div class="phase-body">
-        <h4>Event and attribute integration, phase 1</h4>
-        <p>Registration, login, deposit, withdrawal and bonus events flowing to UAT with the exact iGaming spec naming. Verified in Analyse → Live Events. Player Details webhook is already built and returning <code>profile_id</code>.</p>
-      </div>
-    </div>
-    <div class="phase">
-      <div class="phase-date">Dec – Jan</div>
-      <div class="phase-body">
-        <h4>Historical import and segmentation</h4>
-        <p>Player attributes for all players, twelve months of deposits and withdrawals with original timestamps, plus lifetime <code>deposit_count</code> and <code>withdrawal_count</code>. Segments built and validated against the imported base before any send.</p>
-      </div>
-    </div>
-    <div class="phase">
-      <div class="phase-date">Jan</div>
-      <div class="phase-body">
-        <h4>Flow build and UAT</h4>
-        <p>Templates per brand and language, flows wired, test cohort run end to end in UAT. Production credentials issued once UAT passes.</p>
-      </div>
-    </div>
-    <div class="phase">
-      <div class="phase-date">End Jan</div>
-      <div class="phase-body">
-        <h4>CRM migration and first live sends</h4>
-        <p>Onboarding and reactivation first, with a 10% holdout. Weekly promotional calendar switched on only once the flows are stable.</p>
-      </div>
-    </div>
-  </div>
+  <ol class="route">
+    <li class="stop"><span class="day">Mon 7 Dec</span>
+      <h4>CS and RFP first shift goes live</h4>
+      <p>No CRM dependency. Flows here are limited to agreeing which transactional messages the platform already sends, so CRM never duplicates them later.</p></li>
+    <li class="stop"><span class="day">December</span>
+      <h4>Event and attribute integration, phase 1</h4>
+      <p>Registration, login, deposit, withdrawal and bonus events flowing to UAT with the exact iGaming spec naming, verified in Analyse &rarr; Live Events. The Player Details webhook is already built and returning <code>profile_id</code>.</p></li>
+    <li class="stop"><span class="day">Dec to Jan</span>
+      <h4>Historical import and segmentation</h4>
+      <p>Player attributes for all players, twelve months of deposits and withdrawals with original timestamps, plus lifetime <code>deposit_count</code> and <code>withdrawal_count</code>. Segments built and validated against the imported base before any send.</p></li>
+    <li class="stop"><span class="day">January</span>
+      <h4>Flow build and UAT</h4>
+      <p>Templates per brand and language, flows wired, a test cohort run end to end in UAT. Production credentials issued once UAT passes.</p></li>
+    <li class="stop"><span class="day">End Jan</span>
+      <h4>CRM migration and first live sends</h4>
+      <p>Onboarding and reactivation first, with a 10% holdout. The weekly promotional calendar is switched on only once the flows are stable.</p></li>
+  </ol>
 </section>
 
-<section>
-  <div class="sec-head"><span class="sec-num">03</span><h2>Flow 1 · Registration to first deposit</h2></div>
-  <p class="sec-intro">The bonus-eligible track. Applies to Arcanebet in Canada and to CasinoVibes everywhere except Finland. Each step exits the moment the player deposits.</p>
+<section id="flow1">
+  <h2>Registration to first deposit</h2>
+  <p class="intro">The bonus-eligible route. It applies to Arcanebet in Canada and to CasinoVibes everywhere except Finland.</p>
 
-  <div class="flow">
-    <div class="flow-head"><h3>Registered, no deposit</h3><span class="chip ab">Arcanebet</span><span class="chip cv">CasinoVibes, non-FI</span></div>
-    <p class="flow-sub">The code is the spine of this sequence. It appears in every message until the player has deposited, because a deposit made without it cannot be recovered.</p>
-    <div class="steps">
+  <div class="route-head"><h3>Registered, no deposit</h3><span class="who"><span class="ab">Arcanebet</span> and <span class="cv">CasinoVibes outside Finland</span></span></div>
+  <p class="route-sub">The code is the spine of this sequence. It appears in every message until the player has deposited, because a deposit made without it cannot be recovered.</p>
 
-      <div class="step">
-        <div class="day">Day 0</div>
-        <div class="step-body">
-          <h4>Welcome, and the code goes in first</h4>
-          <p>One instruction above everything else: enter the code on the deposit page before paying. Then the offer. Arcanebet, 100% to $200 plus 50 spins on Big Bass Bonanza – Keeping it Reel. CasinoVibes, 150% to $150 plus 50 spins on Zeus vs Typhon. Both: $10 minimum, 35× the bonus balance, 30 days.</p>
-          <div class="tags"><span class="tag">Email</span><span class="tag need">needs: registration event</span></div>
-        </div>
-      </div>
-
-      <div class="step">
-        <div class="day gate">Deposited?</div>
-        <div class="step-body">
-          <h4>Checked before every step from here</h4>
-          <p>A deposit at any point exits this flow and enters Flow 2. Checked on the deposit event rather than on a nightly attribute, so the welcome sequence stops the same day.</p>
-        </div>
-      </div>
-
-      <div class="step">
-        <div class="day">Day 1</div>
-        <div class="step-body">
-          <h4>Still waiting on you</h4>
-          <p>Short reminder, the code restated, the offer restated once. No new argument — the job is repetition while intent is still high.</p>
-          <div class="tags"><span class="tag">Email</span></div>
-        </div>
-      </div>
-
-      <div class="step">
-        <div class="day">Day 3</div>
-        <div class="step-body">
-          <h4>How to fund the account</h4>
-          <p>Methods by market, minimums, and what to expect on speed. This is where the known payment friction gets addressed head on: Zimpler for Finland, the Swedish and Norwegian card limit of five transactions per 24 hours, and Changelly for fiat to crypto. Carries the warning that the welcome code is void on crypto deposits.</p>
-          <div class="tags"><span class="tag">Email</span><span class="tag need">needs: market / country attribute</span></div>
-        </div>
-      </div>
-
-      <div class="step">
-        <div class="day">Day 5</div>
-        <div class="step-body">
-          <h4>What people are actually playing</h4>
-          <p>Six game tiles drawn from the same set as the weekly newsletter, plus the offer underneath. Swapped each week so this never goes stale.</p>
-          <div class="tags"><span class="tag">Email</span></div>
-        </div>
-      </div>
-
-      <div class="step">
-        <div class="day">Day 7</div>
-        <div class="step-body">
-          <h4>Last reminder</h4>
-          <p>Honest close. The welcome offer has no published deadline, so no invented one. Fixes for the common deposit failures, then the player hands off to the weekly newsletter and stops receiving onboarding mail.</p>
-          <div class="tags"><span class="tag">Email</span></div>
-        </div>
-      </div>
-
-      <div class="step">
-        <div class="day">End</div>
-        <div class="step-body">
-          <h4>Moves to the newsletter audience</h4>
-          <p>No further onboarding contact. Picked up again by reactivation if they never deposit.</p>
-        </div>
-      </div>
-
-    </div>
-  </div>
+  <ol class="route">
+    <li class="stop"><span class="day">Day 0</span>
+      <h4>Welcome, and the code goes in first</h4>
+      <p>One instruction above everything else: enter the code on the deposit page before paying. Then the offer. Arcanebet: 100% to $200 plus 50 spins on Big Bass Bonanza &ndash; Keeping it Reel. CasinoVibes: 150% to $150 plus 50 spins on Zeus vs Typhon. Both: $10 minimum, 35&times; the bonus balance, 30 days.</p>
+      <p class="mark needs">Needs the registration event</p></li>
+    <li class="stop gate"><span class="day">Deposited?</span>
+      <h4>Checked before every step from here</h4>
+      <p>A deposit at any point exits this route and enters first-deposit onward. It is checked on the deposit event rather than a nightly attribute, so the welcome sequence stops the same day.</p></li>
+    <li class="stop"><span class="day">Day 1</span>
+      <h4>Still waiting on you</h4>
+      <p>A short reminder with the code and the offer restated once. No new argument. The job is repetition while intent is still high.</p></li>
+    <li class="stop"><span class="day">Day 3</span>
+      <h4>How to fund the account</h4>
+      <p>Methods by market, minimums, and what to expect on speed. This is where the known payment friction gets addressed head on: Zimpler for Finland, the Swedish and Norwegian card limit of five transactions per 24 hours, and Changelly for fiat to crypto. It carries the warning that the welcome code is void on crypto deposits.</p>
+      <p class="mark needs">Needs a market or country attribute</p></li>
+    <li class="stop"><span class="day">Day 5</span>
+      <h4>What people are actually playing</h4>
+      <p>Six game tiles drawn from the same set as the weekly newsletter, with the offer underneath. Swapped each week so it never goes stale.</p></li>
+    <li class="stop"><span class="day">Day 7</span>
+      <h4>Last reminder</h4>
+      <p>An honest close. The welcome offer has no published deadline, so none is invented. It covers the fixes for the common deposit failures, then the player moves to the weekly newsletter and stops receiving onboarding mail.</p></li>
+    <li class="stop"><span class="day">After</span>
+      <h4>Moves to the newsletter audience</h4>
+      <p>No further onboarding contact. Reactivation picks them up if they never deposit.</p></li>
+  </ol>
 </section>
 
-<section>
-  <div class="sec-head"><span class="sec-num">04</span><h2>Flow 1b · Registration to first deposit, Finland</h2></div>
-  <p class="sec-intro">The same seven days with the welcome offer removed, because Finnish players are excluded from it. Everything here is built on mechanics that are open to them, and the strongest of those is the one no competitor has.</p>
+<section id="flow1b">
+  <h2>The Finland route</h2>
+  <p class="intro">The same seven days with the welcome offer removed, because Finnish players are excluded from it. Everything here is built on mechanics open to them, and the strongest of those is the one no competitor has.</p>
 
-  <div class="flow">
-    <div class="flow-head"><h3>Registered in Finland, no deposit</h3><span class="chip cv">CasinoVibes</span></div>
-    <p class="flow-sub">Play Together is genuinely differentiated and aimed squarely at this market. It should lead, not sit in a footer. The 7-Day Vibes Rewards is the other anchor: it pays on wagering rather than depositing, so it gives a non-bonused player a concrete reason to come back tomorrow.</p>
-    <div class="steps">
+  <div class="route-head"><h3>Registered in Finland, no deposit</h3><span class="who cv">CasinoVibes</span></div>
+  <p class="route-sub">Play Together is genuinely differentiated and aimed squarely at this market, so it should lead rather than sit in a footer. The 7-Day Vibes Rewards is the other anchor: it pays on wagering, not depositing, which gives a player with no bonus a concrete reason to come back tomorrow.</p>
 
-      <div class="step">
-        <div class="day">Day 0</div>
-        <div class="step-body">
-          <h4>Welcome, built on what Finland can have</h4>
-          <p>No bonus claim anywhere in this email. Leads with Play Together, then the 15% weekend cashback and the Loyalty Club as the standing reasons to stay.</p>
-          <div class="tags"><span class="tag">Email</span><span class="tag need">needs: country attribute at registration</span></div>
-        </div>
-      </div>
+  <ol class="route cv">
+    <li class="stop"><span class="day">Day 0</span>
+      <h4>Welcome, built on what Finland can have</h4>
+      <p>No bonus claim anywhere in this email. It leads with Play Together, then the 15% weekend cashback and the Loyalty Club as the standing reasons to stay.</p>
+      <p class="mark needs">Needs the country attribute at registration</p></li>
+    <li class="stop"><span class="day">Day 1</span>
+      <h4>Depositing with Zimpler</h4>
+      <p>Brought forward from Day 3. With no bonus to carry the message, the practical barrier is the thing to remove first. It notes that withdrawals are reviewed by hand at the moment and what that means for timing.</p></li>
+    <li class="stop"><span class="day">Day 3</span>
+      <h4>Play Together, explained properly</h4>
+      <p>Joining a streamer's starting balance on Twitch and Kick: who is live, when, and how to join. This is the one email in the Finnish route that a competitor cannot copy.</p>
+      <p class="mark needs">Needs the streamer schedule from the brand</p></li>
+    <li class="stop"><span class="day">Day 5</span>
+      <h4>7-Day Vibes Rewards</h4>
+      <p>&euro;20 wagered on a slot in a day makes it a qualifying day, no deposit needed, and the reward pays every Friday on a sliding scale from &euro;2. Timed so the player still has days left in the current Friday-to-Thursday window.</p>
+      <p class="mark needs">Needs a daily wager aggregate</p></li>
+    <li class="stop"><span class="day">Day 7</span>
+      <h4>Last reminder, plus LuckyVibes</h4>
+      <p>Closes with the daily draws and the Jackpot Frenzy, then hands off to the newsletter.</p></li>
+  </ol>
 
-      <div class="step">
-        <div class="day">Day 1</div>
-        <div class="step-body">
-          <h4>Depositing with Zimpler</h4>
-          <p>Brought forward from Day 3, because with no bonus to carry the message, the practical barrier is the thing worth removing first. Notes that withdrawals are reviewed by hand at the moment and what that means for timing.</p>
-          <div class="tags"><span class="tag">Email</span></div>
-        </div>
-      </div>
-
-      <div class="step">
-        <div class="day">Day 3</div>
-        <div class="step-body">
-          <h4>Play Together, explained properly</h4>
-          <p>Joining a streamer's starting balance on Twitch and Kick. Who is live, when, and how to join. This is the one email in the Finnish track that a competitor cannot copy.</p>
-          <div class="tags"><span class="tag">Email</span><span class="tag need">needs: streamer schedule from the brand</span></div>
-        </div>
-      </div>
-
-      <div class="step">
-        <div class="day">Day 5</div>
-        <div class="step-body">
-          <h4>7-Day Vibes Rewards</h4>
-          <p>€20 wagered on a slot in a day makes it a qualifying day, no deposit needed, and the reward pays every Friday on a sliding scale from €2. Timed so the player still has days left in the current Friday-to-Thursday window.</p>
-          <div class="tags"><span class="tag">Email</span><span class="tag need">needs: daily wager aggregate</span></div>
-        </div>
-      </div>
-
-      <div class="step">
-        <div class="day">Day 7</div>
-        <div class="step-body">
-          <h4>Last reminder, plus LuckyVibes</h4>
-          <p>Closes with the daily draws and the Jackpot Frenzy, then hands off to the newsletter.</p>
-          <div class="tags"><span class="tag">Email</span></div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <p class="note">If a Finland-specific welcome offer is on the roadmap, this whole track collapses back into Flow 1 and the work is wasted. That is the first question in section 09, and it needs answering before any copy is written.</p>
+  <p class="note">If a Finland-specific welcome offer is on the roadmap, this whole route collapses back into the main one and the work is wasted. That is the first question under Decisions, and it needs answering before any copy is written.</p>
 </section>
 
-<section>
-  <div class="sec-head"><span class="sec-num">05</span><h2>Flow 2 · First deposit onward</h2></div>
-  <p class="sec-intro">There is no multi-tier welcome package on either brand, so there is no deposit ladder to climb. The second deposit is driven by the recurring day-of-week offers instead, which means the weekly calendar and the early-life flow are the same mechanism.</p>
+<section id="flow2">
+  <h2>First deposit onward</h2>
+  <p class="intro">There is no multi-tier welcome package on either brand, so there is no deposit ladder to climb. The second deposit is driven by the recurring day-of-week offers, which means the weekly calendar and the early-life flow are the same mechanism.</p>
 
-  <div class="flow">
-    <div class="flow-head"><h3>Deposited at least once</h3><span class="chip both">Both brands</span></div>
-    <div class="steps">
+  <div class="route-head"><h3>Deposited at least once</h3><span class="who">Both brands</span></div>
 
-      <div class="step">
-        <div class="day">+1 hour</div>
-        <div class="step-body">
-          <h4>Making the bonus work for you</h4>
-          <p>Sent an hour after the platform's own receipt so it never doubles up. Covers the three rules that cost players their bonus: 35× the bonus balance within 30 days, a maximum bet of $5 a spin and $0.50 a line while wagering, and on Arcanebet the requirement that free spins are played before anything else or the spin bonus can be voided.</p>
-          <div class="tags"><span class="tag">Email</span><span class="tag need">needs: deposit + bonus granted events</span></div>
-        </div>
-      </div>
-
-      <div class="step">
-        <div class="day">Day 2</div>
-        <div class="step-body">
-          <h4>The next offer on the calendar</h4>
-          <p>Points at whichever recurring promotion lands next for that brand rather than inventing a reload. CasinoVibes has one most days; Arcanebet has noticeably fewer, which is flagged in section 09.</p>
-          <div class="tags"><span class="tag">Email</span><span class="tag live">uses existing promos</span></div>
-        </div>
-      </div>
-
-      <div class="step">
-        <div class="day">Day 5</div>
-        <div class="step-body">
-          <h4>Second deposit nudge</h4>
-          <p>Only if the player still has exactly one deposit. Leads on the nearest deposit-triggered offer and the weekend cashback.</p>
-          <div class="tags"><span class="tag">Email</span><span class="tag need">needs: lifetime deposit_count</span></div>
-        </div>
-      </div>
-
-      <div class="step">
-        <div class="day">Day 23</div>
-        <div class="step-body">
-          <h4>Wagering window closing</h4>
-          <p>A week before the 30-day wagering deadline, for players with bonus funds still unwagered. Shows how much is left to turn over. Genuinely useful rather than promotional, and it protects the player from losing the balance to expiry.</p>
-          <div class="tags"><span class="tag">Email</span><span class="tag need">needs: bonus wagering progress</span></div>
-        </div>
-      </div>
-
-    </div>
-  </div>
+  <ol class="route">
+    <li class="stop"><span class="day">+1 hour</span>
+      <h4>Making the bonus work for you</h4>
+      <p>Sent an hour after the platform's own receipt so it never doubles up. It covers the three rules that cost players their bonus: 35&times; the bonus balance within 30 days, a maximum bet of $5 a spin and $0.50 a line while wagering, and on Arcanebet the requirement to play free spins before anything else or the spin bonus can be voided.</p>
+      <p class="mark needs">Needs the deposit and bonus-granted events</p></li>
+    <li class="stop"><span class="day">Day 2</span>
+      <h4>The next offer on the calendar</h4>
+      <p>Points at whichever recurring promotion lands next for that brand instead of inventing a reload. CasinoVibes has one most days. Arcanebet has noticeably fewer, which is flagged under Decisions.</p>
+      <p class="mark ok">Uses existing promotions</p></li>
+    <li class="stop"><span class="day">Day 5</span>
+      <h4>Second deposit nudge</h4>
+      <p>Only if the player still has exactly one deposit. It leads on the nearest deposit-triggered offer and the weekend cashback.</p>
+      <p class="mark needs">Needs lifetime <code>deposit_count</code></p></li>
+    <li class="stop"><span class="day">Day 23</span>
+      <h4>Wagering window closing</h4>
+      <p>A week before the 30-day wagering deadline, for players with bonus funds still unwagered. It shows how much is left to turn over. Useful rather than promotional, and it protects the player from losing the balance to expiry.</p>
+      <p class="mark needs">Needs bonus wagering progress</p></li>
+  </ol>
 </section>
 
-<section>
-  <div class="sec-head"><span class="sec-num">06</span><h2>Flows 3 and 4 · Value and lifecycle</h2></div>
+<section id="lifecycle">
+  <h2>Value and lifecycle</h2>
 
-  <div class="flow">
-    <div class="flow-head"><h3>Early high-value recognition</h3><span class="chip both">Both brands</span></div>
-    <p class="flow-sub">Both brands run a Loyalty Club and promise a VIP experience, but the tier thresholds are not public. The flow is drawn here and the numbers are an open question.</p>
-    <div class="steps">
-      <div class="step">
-        <div class="day gate">Trigger</div>
-        <div class="step-body">
-          <h4>High deposit volume in the first seven days</h4>
-          <p>Threshold to be set from the imported twelve months of deposits rather than guessed, ideally aligned to the entry tier of the existing Loyalty Club.</p>
-          <div class="tags"><span class="tag need">needs: loyalty tier thresholds</span></div>
-        </div>
-      </div>
-      <div class="step">
-        <div class="day">Same day</div>
-        <div class="step-body">
-          <h4>Loyalty Club welcome, and a human follow-up</h4>
-          <p>Introduces the ladder and the benefits, and flags the account to the VIP side. Recognition before bonuses — these players are the ones where a personal contact outperforms an offer.</p>
-          <div class="tags"><span class="tag">Email</span><span class="tag">CRM flag</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <div class="route-head"><h3>Early high-value recognition</h3><span class="who">Both brands</span></div>
+  <p class="route-sub">Both brands run a Loyalty Club and promise a VIP experience, but the tier thresholds are not public. The flow is drawn here and the numbers are an open question.</p>
+  <ol class="route">
+    <li class="stop gate"><span class="day">Trigger</span>
+      <h4>High deposit volume in the first seven days</h4>
+      <p>The threshold is set from the imported twelve months of deposits rather than guessed, ideally aligned to the entry tier of the existing Loyalty Club.</p>
+      <p class="mark needs">Needs the loyalty tier thresholds</p></li>
+    <li class="stop"><span class="day">Same day</span>
+      <h4>Loyalty Club welcome, and a human follow-up</h4>
+      <p>Introduces the ladder and the benefits, and flags the account to the VIP side. Recognition comes before bonuses: for these players a personal contact outperforms an offer.</p></li>
+  </ol>
 
-  <div class="flow">
-    <div class="flow-head"><h3>Lifecycle triggers</h3><span class="chip both">Both brands</span></div>
-    <div class="steps">
-      <div class="step">
-        <div class="day">+24h</div>
-        <div class="step-body">
-          <h4>First withdrawal requested</h4>
-          <p>Worth building early for a reason that is not CRM. Withdrawals are processed manually until automation lands, and support has a six-hour gap overnight. An email that sets expectations on timing and the ID check removes tickets that would otherwise arrive while nobody is on shift.</p>
-          <div class="tags"><span class="tag">Email</span><span class="tag need">needs: withdrawal requested event</span></div>
-        </div>
-      </div>
-      <div class="step">
-        <div class="day">3 days quiet</div>
-        <div class="step-body">
-          <h4>Early warning, no bonus</h4>
-          <p>For a previously active player. New releases and the cashback, nothing given away. Sits ahead of the seven-day reactivation so the cheap intervention gets the first attempt.</p>
-          <div class="tags"><span class="tag">Email</span></div>
-        </div>
-      </div>
-      <div class="step">
-        <div class="day">7+ days</div>
-        <div class="step-body">
-          <h4>Free spin drop</h4>
-          <p>The only reactivation offer that can be credited from CRM today, because free spins are the one bonus type preconfigured on the VBtech side and the one that needs no amount field.</p>
-          <div class="tags"><span class="tag">Email</span><span class="tag live">works with today's integration</span></div>
-        </div>
-      </div>
-      <div class="step">
-        <div class="day">30+ days</div>
-        <div class="step-body">
-          <h4>Dormant win-back</h4>
-          <p>One send a month, strongest available offer, then the player drops out of the promotional calendar entirely.</p>
-          <div class="tags"><span class="tag">Email</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <div class="route-head" style="margin-top:3rem"><h3>Lifecycle triggers</h3><span class="who">Both brands</span></div>
+  <ol class="route">
+    <li class="stop"><span class="day">+24 hours</span>
+      <h4>First withdrawal requested</h4>
+      <p>Worth building early for a reason that is not CRM. Withdrawals are processed manually until automation lands, and support has a six-hour gap overnight. An email that sets expectations on timing and the ID check removes tickets that would otherwise arrive while nobody is on shift.</p>
+      <p class="mark needs">Needs the withdrawal requested event</p></li>
+    <li class="stop"><span class="day">3 days quiet</span>
+      <h4>Early warning, no bonus</h4>
+      <p>For a previously active player: new releases and the cashback, nothing given away. It sits ahead of the seven-day reactivation so the cheap intervention gets the first attempt.</p></li>
+    <li class="stop"><span class="day">7+ days</span>
+      <h4>Free spin drop</h4>
+      <p>The only reactivation offer that can be credited from CRM today, because free spins are the one bonus type preconfigured on the VBtech side and the one that needs no amount field.</p>
+      <p class="mark ok">Works with today's integration</p></li>
+    <li class="stop"><span class="day">30+ days</span>
+      <h4>Dormant win-back</h4>
+      <p>One send a month with the strongest available offer, then the player drops out of the promotional calendar entirely.</p></li>
+  </ol>
 </section>
 
-<section>
-  <div class="sec-head"><span class="sec-num">07</span><h2>The recurring calendar these flows hand off to</h2></div>
-  <p class="sec-intro">Taken from what is live on both sites today. Onboarding emails sit on top of this and do not count against the weekly cap.</p>
+<section id="calendar">
+  <h2>The recurring calendar these flows hand off to</h2>
+  <p class="intro">Taken from what is live on both sites. Onboarding emails sit on top of this and do not count against the weekly cap.</p>
 
   <div class="tablewrap">
     <table>
       <thead><tr><th>Day</th><th>CasinoVibes</th><th>Arcanebet</th><th>Trigger</th></tr></thead>
       <tbody>
-        <tr><td class="mono">Mon</td><td>Monday Featured Spins — €25 deposit, 25 spins on Angel vs Sinner</td><td>Weekend Cashback Booster paid out, 15%</td><td>Deposit / cashback credit</td></tr>
-        <tr><td class="mono">Tue</td><td>—</td><td>—</td><td>Open slot both brands</td></tr>
-        <tr><td class="mono">Wed</td><td>Game of the Week leaderboard</td><td>Game of the Week leaderboard</td><td>Editorial</td></tr>
-        <tr><td class="mono">Thu</td><td>Thursday Spin Drop — €20 deposit, 20 spins on Big Bass Bonanza 1000</td><td>—</td><td>Deposit</td></tr>
-        <tr><td class="mono">Fri</td><td>7-Day Vibes Rewards paid; new Fri–Thu window opens</td><td>—</td><td>Wager aggregate</td></tr>
-        <tr><td class="mono">Sat</td><td>Saturday Reload — €25 deposit, 50% up to €50</td><td>—</td><td>Deposit</td></tr>
-        <tr><td class="mono">Sun</td><td>Weekend cashback window closes</td><td>Weekend cashback window closes</td><td>Net loss calculation</td></tr>
-        <tr><td class="mono">Always</td><td>LuckyVibes daily draws, Jackpot Frenzy, Championship (€2,500 / 2 weeks), Play Together, Loyalty Club</td><td>Arcanebet Arena points, Jackpot Frenzy, Drops &amp; Wins, Loyalty System</td><td>Standing</td></tr>
+        <tr><td>Mon</td><td>Monday Featured Spins: &euro;25 deposit, 25 spins on Sugar Supreme Powernudge</td><td>Weekend Cashback Booster: 15% every Monday</td><td>Deposit, cashback credit</td></tr>
+        <tr><td>Tue</td><td>None</td><td>None</td><td>Open slot on both brands</td></tr>
+        <tr><td>Wed</td><td>Game of the Week leaderboard</td><td>Game of the Week leaderboard</td><td>Editorial</td></tr>
+        <tr><td>Thu</td><td>Thursday Spin Drop: &euro;20 deposit, 20 spins on Big Bass Bonanza 1000</td><td>None</td><td>Deposit</td></tr>
+        <tr><td>Fri</td><td>7-Day Vibes Rewards paid, new Friday-to-Thursday window opens</td><td>None</td><td>Wager aggregate</td></tr>
+        <tr><td>Sat</td><td>Saturday Reload: &euro;25 deposit, 50% up to &euro;50</td><td>None</td><td>Deposit</td></tr>
+        <tr><td>Sun</td><td>Weekend cashback window closes</td><td>Weekend cashback window closes</td><td>Net loss calculation</td></tr>
+        <tr><td>Always</td><td>LuckyVibes daily draws, Jackpot Frenzy, Championship (&euro;2,500 every two weeks), Play Together, Loyalty Club</td><td>Arcanebet Arena points, Jackpot Frenzy, Drops &amp; Wins, Loyalty System</td><td>Standing</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="note">Arcanebet has four empty days against CasinoVibes' six active ones. The same CRM calendar cannot be run across both brands, and Arcanebet's early-life flow has materially less to point at. Worth treating as a promotions gap to close rather than something to work around in email.</p>
+  <p class="note">Arcanebet has four empty days against CasinoVibes' six active ones. The same CRM calendar cannot run across both brands, and Arcanebet's early-life flow has materially less to point at. Treat it as a promotions gap to close, not something to work around in email.</p>
 </section>
 
-<section>
-  <div class="sec-head"><span class="sec-num">08</span><h2>What the integration has to deliver, in priority order</h2></div>
-  <p class="sec-intro">The stated integration blocker is the number and variety of events. These flows do not need all of them at once. Phase 1 is enough to launch everything above except the two steps marked, which can follow.</p>
+<section id="integration">
+  <h2>What the integration has to deliver, in priority order</h2>
+  <p class="intro">The stated integration blocker is the number and variety of events. These flows do not need all of them at once. Phase 1 is enough to launch everything above except the two steps marked as needing phase 2 data.</p>
 
   <div class="tablewrap">
     <table>
-      <thead><tr><th>Phase</th><th class="mono">Event or attribute</th><th>Flows that need it</th><th>Status</th></tr></thead>
+      <thead><tr><th>Phase</th><th>Event or attribute</th><th>Flows that need it</th><th>Status</th></tr></thead>
       <tbody>
-        <tr><td class="mono">1</td><td class="mono">registration</td><td>1, 1b entry</td><td>Not started</td></tr>
-        <tr><td class="mono">1</td><td class="mono">login</td><td>Quiet / dormant detection</td><td>Not started</td></tr>
-        <tr><td class="mono">1</td><td class="mono">deposit</td><td>Flow 1 exit, Flow 2 entry, all day promos</td><td>Not started</td></tr>
-        <tr><td class="mono">1</td><td class="mono">withdrawal requested</td><td>First withdrawal</td><td>Not started</td></tr>
-        <tr><td class="mono">1</td><td class="mono">bonus granted / claimed</td><td>Bonus mechanics email, cost reporting</td><td>Amount field unconfirmed</td></tr>
-        <tr><td class="mono">1</td><td class="mono">country / market</td><td>Finland routing — blocks Flow 1b entirely</td><td>In player attributes</td></tr>
-        <tr><td class="mono">1</td><td class="mono">deposit_count, withdrawal_count</td><td>Second deposit nudge, segments</td><td>Agreed as lifetime</td></tr>
-        <tr><td class="mono">1</td><td class="mono">marketing consent per channel</td><td>Every send</td><td>Not yet discussed</td></tr>
-        <tr><td class="mono">2</td><td class="mono">daily wager aggregate</td><td>7-Day Vibes Rewards step</td><td>Not started</td></tr>
-        <tr><td class="mono">2</td><td class="mono">bonus wagering progress</td><td>Day 23 expiry warning</td><td>Not started</td></tr>
-        <tr><td class="mono">2</td><td class="mono">loyalty tier change</td><td>Early VIP recognition</td><td>Not started</td></tr>
-        <tr><td class="mono">3</td><td class="mono">game rounds, sportsbook bets</td><td>Product segmentation, not launch</td><td>Explicitly out of the import</td></tr>
-        <tr><td class="mono">3</td><td class="mono">Play Together, LuckyVibes participation</td><td>Later personalisation</td><td>Not started</td></tr>
+        <tr><td>1</td><td><code>registration</code></td><td>Entry to the main and Finland routes</td><td>Not started</td></tr>
+        <tr><td>1</td><td><code>login</code></td><td>Quiet and dormant detection</td><td>Not started</td></tr>
+        <tr><td>1</td><td><code>deposit</code></td><td>Main route exit, first-deposit entry, all day promotions</td><td>Not started</td></tr>
+        <tr><td>1</td><td><code>withdrawal requested</code></td><td>First withdrawal</td><td>Not started</td></tr>
+        <tr><td>1</td><td><code>bonus granted / claimed</code></td><td>Bonus mechanics email, cost reporting</td><td>Amount field unconfirmed</td></tr>
+        <tr><td>1</td><td><code>country / market</code></td><td>Finland routing. Blocks the Finland route entirely</td><td>In player attributes</td></tr>
+        <tr><td>1</td><td><code>deposit_count</code>, <code>withdrawal_count</code></td><td>Second deposit nudge, segments</td><td>Agreed as lifetime</td></tr>
+        <tr><td>1</td><td>marketing consent per channel</td><td>Every send</td><td>Not yet discussed</td></tr>
+        <tr><td>2</td><td>daily wager aggregate</td><td>7-Day Vibes Rewards step</td><td>Not started</td></tr>
+        <tr><td>2</td><td>bonus wagering progress</td><td>Day 23 expiry warning</td><td>Not started</td></tr>
+        <tr><td>2</td><td>loyalty tier change</td><td>Early VIP recognition</td><td>Not started</td></tr>
+        <tr><td>3</td><td>game rounds, sportsbook bets</td><td>Product segmentation, not launch</td><td>Explicitly out of the import</td></tr>
+        <tr><td>3</td><td>Play Together and LuckyVibes participation</td><td>Later personalisation</td><td>Not started</td></tr>
       </tbody>
     </table>
   </div>
 
-  <h3 style="margin-top:2rem">Bonus IDs needed from the platform</h3>
+  <h3 class="sub">Bonus IDs needed from the platform</h3>
   <div class="tablewrap">
     <table>
       <thead><tr><th>Bonus type</th><th>Preconfigured?</th><th>Used by</th></tr></thead>
       <tbody>
         <tr><td>Free spins, several sizes</td><td>Yes, available today</td><td>Reactivation drop, goodwill, VIP gifts</td></tr>
-        <tr><td>Percentage reload templates, e.g. 50% max €50</td><td>No — needs creating on the VBtech engine</td><td>Second deposit, win-back</td></tr>
-        <tr><td>Cashback as cash to wallet</td><td>No — requires an amount, currently unsupported</td><td>Weekend cashback, manual VIP gestures</td></tr>
+        <tr><td>Percentage reload templates, such as 50% max &euro;50</td><td>No. Needs creating on the VBtech engine</td><td>Second deposit, win-back</td></tr>
+        <tr><td>Cashback as cash to wallet</td><td>No. Requires an amount, currently unsupported</td><td>Weekend cashback, manual VIP gestures</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="note">None of the launch flows above depend on the cashback case. The recommendation stands: rule-based bonus IDs defined on the platform, with the CRM triggering by ID only, and the amount question deferred to the roadmap rather than the launch.</p>
+  <p class="note">None of the launch flows depend on the cashback case. The recommendation stands: rule-based bonus IDs defined on the platform, with the CRM triggering by ID only, and the amount question deferred to the roadmap rather than the launch.</p>
 </section>
 
-<section>
-  <div class="sec-head"><span class="sec-num">09</span><h2>Decisions needed before build</h2></div>
-  <p class="sec-intro">Ordered by how much downstream work each one blocks.</p>
+<section id="decisions">
+  <h2>Decisions needed before build</h2>
+  <p class="intro">Ranked by how much downstream work each one blocks.</p>
 
-  <div class="decisions">
-    <div class="decision"><div>
+  <ol class="decisions">
+    <li><div>
       <h4>Is there a Finland welcome offer, or is the market genuinely bonus-free?</h4>
-      <p>Determines whether Flow 1b gets built at all. Blocks the largest single piece of copy work in the plan.</p>
-      <span class="owner">Brand &amp; marketing</span>
-    </div></div>
-    <div class="decision"><div>
+      <p>Determines whether the Finland route gets built at all. Blocks the largest single piece of copy work in the plan.</p>
+      <span class="owner"><span>Owner:</span> Brand and marketing</span>
+    </div></li>
+    <li><div>
       <h4>Can a CRM-triggered bonus bypass the code requirement?</h4>
       <p>If the platform can grant the welcome bonus by ID without the player typing a code, the biggest funnel leak closes on its own and the Day 0 email changes completely.</p>
-      <span class="owner">Platform / dev</span>
-    </div></div>
-    <div class="decision"><div>
+      <span class="owner"><span>Owner:</span> Platform and dev</span>
+    </div></li>
+    <li><div>
       <h4>Does the bonus granted event carry the amount?</h4>
       <p>Needed for bonus cost reporting even though the crediting call does not take an amount. Already raised, still open.</p>
-      <span class="owner">RapidPace CRM</span>
-    </div></div>
-    <div class="decision"><div>
+      <span class="owner"><span>Owner:</span> RapidPace CRM</span>
+    </div></li>
+    <li><div>
       <h4>Which languages per brand?</h4>
-      <p>Finnish for CasinoVibes is the obvious one. For Arcanebet in Canada, French is worth confirming early given Quebec language requirements — it roughly doubles the template count if it is in scope.</p>
-      <span class="owner">Brand &amp; marketing</span>
-    </div></div>
-    <div class="decision"><div>
+      <p>Finnish for CasinoVibes is the obvious one. For Arcanebet in Canada, French is worth confirming early given Quebec language requirements. It roughly doubles the template count if it is in scope.</p>
+      <span class="owner"><span>Owner:</span> Brand and marketing</span>
+    </div></li>
+    <li><div>
       <h4>Marketing consent in the historical import</h4>
       <p>Not yet discussed with the dev team. Without per-channel consent flags the imported base cannot be mailed at all, which would make the end-January date meaningless.</p>
-      <span class="owner">Platform &amp; compliance</span>
-    </div></div>
-    <div class="decision"><div>
+      <span class="owner"><span>Owner:</span> Platform and compliance</span>
+    </div></li>
+    <li><div>
       <h4>Sending domain and transactional boundary</h4>
-      <p>Which messages the platform already sends — deposit receipts, withdrawal confirmations, verification — so CRM sits alongside them rather than duplicating. Ties into the brand email address work already assigned.</p>
-      <span class="owner">Brand &amp; email infrastructure</span>
-    </div></div>
-    <div class="decision"><div>
+      <p>Which messages the platform already sends, such as deposit receipts, withdrawal confirmations and verification, so CRM sits alongside them instead of duplicating them. Ties into the brand email address work already assigned.</p>
+      <span class="owner"><span>Owner:</span> Brand and email infrastructure</span>
+    </div></li>
+    <li><div>
       <h4>Loyalty Club tier thresholds</h4>
       <p>Needed to set the early high-value trigger against the existing ladder rather than inventing a parallel one.</p>
-      <span class="owner">Brand &amp; marketing</span>
-    </div></div>
-    <div class="decision"><div>
+      <span class="owner"><span>Owner:</span> Brand and marketing</span>
+    </div></li>
+    <li><div>
       <h4>Send windows against the support rota</h4>
       <p>Support runs eighteen hours across three shifts with a gap from 02:00 to 08:00. Sends should land inside staffed hours so the replies they generate reach someone.</p>
-      <span class="owner">CRM &amp; support ops</span>
-    </div></div>
-  </div>
+      <span class="owner"><span>Owner:</span> CRM and support ops</span>
+    </div></li>
+  </ol>
 </section>
 
-<section>
-  <div class="sec-head"><span class="sec-num">10</span><h2>How this gets measured</h2></div>
-  <p class="sec-intro">Baseline for four weeks from the imported history before setting any target, then review monthly per brand and per segment.</p>
+<section id="measure">
+  <h2>How this gets measured</h2>
+  <p class="intro">Baseline for four weeks from the imported history before setting any target, then review monthly per brand and per segment.</p>
 
   <div class="tablewrap">
     <table>
       <thead><tr><th>Metric</th><th>Definition</th><th>Answers</th></tr></thead>
       <tbody>
-        <tr><td>Registration to first deposit</td><td>Share of registrations funding within 7 days</td><td>Is the Day 0–7 flow working</td></tr>
+        <tr><td>Registration to first deposit</td><td>Share of registrations funding within 7 days</td><td>Is the Day 0 to 7 route working</td></tr>
         <tr><td>Bonus attach rate</td><td>Share of first deposits that carried the welcome code</td><td>The headline number for this plan</td></tr>
         <tr><td>First to second deposit</td><td>Share of first depositors depositing again within 7 days</td><td>Is the calendar hand-off working</td></tr>
-        <tr><td>Week-2 retention</td><td>Share of first depositors betting on days 7–13</td><td>Early-life health</td></tr>
-        <tr><td>Finland vs rest</td><td>All of the above, split on the Finnish cohort</td><td>Whether the bonus-free track holds up</td></tr>
-        <tr><td>Bonus cost per retained player</td><td>Bonus and cashback cost ÷ players active in month 2</td><td>Are bonuses buying retention or just cost</td></tr>
+        <tr><td>Week-2 retention</td><td>Share of first depositors betting on days 7 to 13</td><td>Early-life health</td></tr>
+        <tr><td>Finland vs rest</td><td>All of the above, split on the Finnish cohort</td><td>Whether the bonus-free route holds up</td></tr>
+        <tr><td>Bonus cost per retained player</td><td>Bonus and cashback cost divided by players active in month 2</td><td>Are bonuses buying retention or just cost</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="note">A 10% holdout on every flow, measured against the treated group, is the only way to show what the CRM actually added rather than what the players would have done anyway. Judge emails on clicks and deposits within 48 hours of a click, not opens.</p>
+  <p class="note">A 10% holdout on every flow, measured against the treated group, is the only way to show what the CRM added rather than what the players would have done anyway. Judge emails on clicks and on deposits within 48 hours of a click, not opens.</p>
 </section>
 
-<div class="foot">Draft for discussion. Built against the live pre-migration sites on 3 December 2026; figures and terms will need rechecking once the Figma designs and the migrated platform land.</div>
+<p class="foot">Draft for discussion. Built against the live pre-migration sites on 3 December 2026 and the CasinoVibes calendar re-checked on 7 December. Figures and terms need rechecking once the Figma designs and the migrated platform land.</p>
 
+</main>
 </div>
+
+<script>
+(function(){
+  var toc=document.getElementById('toc'), mq=window.matchMedia('(min-width:1000px)');
+  function sync(){ toc.open = mq.matches; }
+  sync(); if(mq.addEventListener) mq.addEventListener('change',sync);
+  var links=[].slice.call(document.querySelectorAll('.rail a')), map={};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
+  if(!('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(a){ a.removeAttribute('aria-current'); });
+        var a=map[e.target.id]; if(a) a.setAttribute('aria-current','true');
+      }
+    });
+  },{rootMargin:'-20% 0px -70% 0px'});
+  document.querySelectorAll('main section[id]').forEach(function(s){ io.observe(s); });
+})();
+</script>
 </body>
 </html>
