@@ -14,7 +14,7 @@ migrated platform and the brand designs land.
 | [`index.html`](index.html) | CasinoVibes — player journey map and template library |
 | [`arcanebet.html`](arcanebet.html) | Arcanebet — player journey map and template library |
 | [`launch-plan.html`](launch-plan.html) | Launch plan: sequencing, integration requirements, event phasing, open decisions, measurement |
-| [`journeys.html`](journeys.html) | Journeys and flows: triggers, audiences, timing, exits, suppression, events needed |
+| [`journeys.html`](journeys.html) | Journeys and launch plan, per brand: journey maps, weekly calendar, template library, player segments, sending rules, measurement, open questions |
 | [`TEMPLATE-MAP.md`](TEMPLATE-MAP.md) | Template number ↔ file map, for pasting into RapidPace |
 | [`BANNERS.md`](BANNERS.md) | Banner art exported from Figma, naming, and which templates carry a banner slot |
 | [`BRAND-NOTES.md`](BRAND-NOTES.md) | Palettes, fonts and voice rules from the stylebooks, what does not match the live sites, what is missing, and what the Figma file contains |
