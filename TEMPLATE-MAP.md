@@ -150,9 +150,11 @@ Monday Featured Spins, Thursday Spin Drop, Saturday Reload (SATRELOAD, 50% up to
 100 coins = EUR 1, VIP by invitation).
 
 **Not verifiable on the public site:** the Hacksaw Weekend Tournament (EUR 1,000, Fri 11 to Sun 13 Dec)
-is in the Ops plan but not on the promotions page. Arcanebet could not be re-read on 7 December
-(the browser extension was refused), so the Arcanebet reactivation copy uses the Ops values and
-the facts verified on 4 December.
+is in the Ops plan but not on the promotions page. Arcanebet was re-checked on 7 December by screenshot
+only (the extension blocks page text on that domain): welcome offer still 100% up to $200 + 50 spins,
+Game of the Week is now Money Train 5, Weekend Cashback Booster (15% every Monday), Drops & Wins,
+Jackpot Frenzy, Arena, YGG-mas Dice and Holiday Prize Express are live. The Arcanebet reactivation
+copy uses the Ops values; its terms still need Ops to confirm.
 
 **Assumptions to confirm:** Finnish players and reactivation offers; max bet on DECFUN and VIPDECFUN;
 the 20x winnings cap (platform default, applied "unless the offer says otherwise"); send time of the weekly plan.
