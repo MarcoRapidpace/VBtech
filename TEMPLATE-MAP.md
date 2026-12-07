@@ -160,3 +160,22 @@ copy uses the Ops values; its terms still need Ops to confirm.
 the 20x winnings cap (platform default, applied "unless the offer says otherwise"); send time of the weekly plan.
 
 Journeys, triggers, exits and suppression rules for all of these are on `journeys.html`.
+
+## Added 7 December 2026: lifecycle
+
+| # | RapidPace template | External ID | GitHub | Brand | Needs |
+|---|---|---|---|---|---|
+| 17 | First Withdrawal Requested (+24h) | — | `cv-first-withdrawal.html`, `ab-first-withdrawal.html` | CV, AB | Withdrawal requested event; confirm the manual review SLA |
+| 18 | Quiet for Three Days | — | `cv-quiet-3-days.html`, `ab-quiet-3-days.html` | CV, AB | Login event |
+
+Both carry no offer by design. The quiet-days email is the cheap intervention that runs
+before any reactivation bonus, and the first-withdrawal email exists to remove support
+tickets raised during the overnight gap rather than to sell anything.
+
+Facts used: ID documents (passport, ID card, driving licence or residence document, plus
+proof of address dated within 3 months), CasinoVibes verification within two hours of upload
+during support hours, payout speeds by method, 7-Day Vibes Rewards, Game of the Week,
+Weekend Cashback 15%, Loyalty Club and Loyalty System, Arcanebet Arena. All checked on the
+live sites.
+
+Journeys, segments, sending rules and measurement are on `journeys.html`.
