@@ -168,7 +168,6 @@ h3.sub{font-size:1.2rem;margin-top:2.6rem}
     <summary>On this page</summary>
     <ul>
       <li><a href="#scope">What we are building</a></li>
-      <li><a href="#dates">Sequencing</a></li>
       <li><a href="#flow1">Registration to first deposit</a></li>
       <li><a href="#flow1b">The Finland route</a></li>
       <li><a href="#flow2">First deposit onward</a></li>
@@ -216,29 +215,6 @@ h3.sub{font-size:1.2rem;margin-top:2.6rem}
     </table>
   </div>
   <p class="note">Finland runs its own track on CasinoVibes because the welcome offer terms exclude Finnish players, so that sequence is built on the 7-Day Vibes Rewards, the weekend cashback, Play Together and LuckyVibes instead. Every journey, template and segment is detailed on the <a href="journeys.html">journeys page</a>.</p>
-</section>
-
-<section id="dates">
-  <h2>Sequencing against the live dates</h2>
-  <p class="intro">CRM is not on the Monday critical path. It runs in parallel, so the event integration work does not affect the CS and RFP go-live.</p>
-
-  <ol class="route">
-    <li class="stop"><span class="day">Mon 7 Dec</span>
-      <h4>CS and RFP first shift goes live</h4>
-      <p>No CRM dependency. Flows here are limited to agreeing which transactional messages the platform already sends, so CRM never duplicates them later.</p></li>
-    <li class="stop"><span class="day">December</span>
-      <h4>Event and attribute integration, phase 1</h4>
-      <p>Registration, login, deposit, withdrawal and bonus events flowing to UAT with the exact iGaming spec naming, verified in Analyse &rarr; Live Events. The Player Details webhook is already built and returning <code>profile_id</code>.</p></li>
-    <li class="stop"><span class="day">Dec to Jan</span>
-      <h4>Historical import and segmentation</h4>
-      <p>Player attributes for all players, twelve months of deposits and withdrawals with original timestamps, plus lifetime <code>deposit_count</code> and <code>withdrawal_count</code>. Segments built and validated against the imported base before any send.</p></li>
-    <li class="stop"><span class="day">January</span>
-      <h4>Flow build and UAT</h4>
-      <p>Templates per brand and language, flows wired, a test cohort run end to end in UAT. Production credentials issued once UAT passes.</p></li>
-    <li class="stop"><span class="day">End Jan</span>
-      <h4>CRM migration and first live sends</h4>
-      <p>Onboarding and reactivation first, with a 10% holdout. The weekly promotional calendar is switched on only once the flows are stable.</p></li>
-  </ol>
 </section>
 
 <section id="flow1">
@@ -438,41 +414,21 @@ h3.sub{font-size:1.2rem;margin-top:2.6rem}
       <span class="owner"><span>Owner:</span> Brand and marketing</span>
     </div></li>
     <li><div>
-      <h4>Can a CRM-triggered bonus be granted by ID?</h4>
-      <p>The welcome bonus is currently claimed by the player entering a code on the deposit page. If the platform can also grant it by ID, the Day 0 email can be written differently. Either way works for launch.</p>
-      <span class="owner"><span>Owner:</span> Platform and dev</span>
-    </div></li>
-    <li><div>
-      <h4>Does the bonus granted event carry the amount?</h4>
-      <p>Needed for bonus cost reporting even though the crediting call does not take an amount. Already raised, still open.</p>
-      <span class="owner"><span>Owner:</span> RapidPace CRM</span>
-    </div></li>
-    <li><div>
       <h4>Which languages per brand?</h4>
       <p>Finnish for CasinoVibes is the obvious one. For Arcanebet in Canada, French is worth confirming early given Quebec language requirements. It roughly doubles the template count if it is in scope.</p>
       <span class="owner"><span>Owner:</span> Brand and marketing</span>
     </div></li>
     <li><div>
       <h4>Marketing consent in the historical import</h4>
-      <p>Per-channel consent flags need to come across with the import. Without them the imported base cannot be mailed, so this one sits on the critical path for the end-January date.</p>
+      <p>Per-channel consent flags need to come across with the import. Without them the imported base cannot be mailed, so this one needs settling early.</p>
       <span class="owner"><span>Owner:</span> Platform and compliance</span>
-    </div></li>
-    <li><div>
-      <h4>Sending domain and transactional boundary</h4>
-      <p>Which messages the platform already sends, such as deposit receipts, withdrawal confirmations and verification, so CRM sits alongside them instead of duplicating them. Ties into the brand email address work already assigned.</p>
-      <span class="owner"><span>Owner:</span> Brand and email infrastructure</span>
     </div></li>
     <li><div>
       <h4>Loyalty Club tier thresholds</h4>
       <p>Needed to set the early high-value trigger against the existing ladder rather than inventing a parallel one.</p>
       <span class="owner"><span>Owner:</span> Brand and marketing</span>
     </div></li>
-    <li><div>
-      <h4>Send windows against the support rota</h4>
-      <p>Support runs eighteen hours across three shifts with a gap from 02:00 to 08:00. Sends should land inside staffed hours so the replies they generate reach someone.</p>
-      <span class="owner"><span>Owner:</span> CRM and support ops</span>
-    </div></li>
-  </ol>
+</ol>
 </section>
 
 <section id="measure">
