@@ -3,7 +3,7 @@
 Reference for pasting HTML into RapidPace. Always quote the template number when handing
 over a file, not just the GitHub filename.
 
-Nothing here is in the CRM yet — the migration lands end of January 2026/27 cycle, so the
+Nothing here is in the CRM yet — the migration has not happened yet, so the
 **External ID** column is empty by design. Fill it in as each template is created in the
 platform, the same way the BetterWin map works.
 
