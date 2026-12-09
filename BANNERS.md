@@ -17,16 +17,18 @@ new-drops-and-wins; plus `cv-luckyvibes-rolex`).
 
 ## Where they are used
 
-A full-width banner slot (`BANNER SLOT` in the HTML) is in:
+Every marketing email has a full-width hero banner directly under the logo, marked `HERO BANNER` in the
+HTML. The two withdrawal service emails have none. To change a week, swap the image file name and the link.
+The text is part of each image, so new copy means regenerating it. Which banner runs when is the open
+question until the promo calendar arrives.
 
-- `cv-second-deposit-nudge.html`, `cv-lapsed-reactivation.html`, `cv-vip-reactivation.html`: Drops & Wins
-- `cv-weekly-plan-nvip.html`, `cv-weekly-plan-vip.html`: CasinoVibes Jackpot Frenzy
-- `cv-fi-welcome-day0.html`: LuckyVibes Daily Draws
-- `ab-first-deposit-confirmed.html`, `ab-second-deposit-nudge.html`: Drops & Wins
-- `ab-lapsed-reactivation.html`, `ab-vip-reactivation.html`, `ab-quiet-3-days.html`: YGG-mas Dice
-
-To change a week, swap the image file name and the link. The text is part of each image, so new copy means
-regenerating it. Which banner runs when is the open question until the promo calendar arrives.
+| Banner | CasinoVibes emails | Arcanebet emails |
+|---|---|---|
+| Drops & Wins | no-deposit day 3, day 7; first-deposit-confirmed; second-deposit-nudge; lapsed and VIP reactivation and reminders | no-deposit day 3; first-deposit-confirmed; second-deposit-nudge |
+| Jackpot Frenzy | welcome day 0; no-deposit day 1; weekly plans (non-VIP, VIP) | welcome day 0; no-deposit day 1 |
+| LuckyVibes Daily Draws | Finland welcome and no-deposit day 3; quiet-3-days | n/a |
+| YGG-mas Dice | n/a | lapsed and VIP reactivation and reminders; quiet-3-days |
+| Holiday Prize Express: Slots | n/a | no-deposit day 7 |
 
 ## Banner status (promotions pages checked 9 December 2026)
 
