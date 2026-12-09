@@ -8,7 +8,7 @@ Exported 4 December 2026 from the Figma promo-banner library, `-announce` frames
 | `assets/banners-full/` | Full 2x frames (1080×578), untouched. **Each still carries "Lorem ipsum" and a placeholder button**, so do not send these as they are |
 | `img/banners/` | Art-only crops (240×289 JPG), placeholder text removed. Emails load these by absolute URL |
 
-| `img/banners-wide/` | Full-width 1200×600 banners built here as a stand-in: brand panel, Figma art on the right, real text and a button as a flat image. Five carry copy checked against the live promotions pages on 4 Dec 2026: CasinoVibes Drops & Wins, Jackpot Frenzy and LuckyVibes; Arcanebet Drops & Wins and Jackpot Frenzy. All the others are placeholders (promo name + "Details on the promotions page"); several of those Figma promos (Halloween, Maxxi Lab, Doctor Dust etc.) are no longer on either live site, and this week's Game of the Week (Snoop Dogg Dollars on CasinoVibes, Chonky Kong on Arcanebet) has no banner |
+| `img/banners-wide/` | Full-width email banners, 1200 x 244, built from the Figma `promo+casino` frames: brand panel on the left with the promo name and a button, Figma art on the right. Rebuilt on 9 December from the new export. The text is the promo name only, so no terms are stated in the image. See "Banner status" below |
 
 Naming: `<brand>-<promo>` — `cv-` CasinoVibes, `ab-` Arcanebet. Same promo slugs on both brands
 (vibe-of-the-week / game-of-the-week, maxxi-lab-tournament, holy-halloween, origami-banner-set,
@@ -17,15 +17,32 @@ new-drops-and-wins; plus `cv-luckyvibes-rolex`).
 
 ## Where they are used
 
-A full-width banner slot is in:
+A full-width banner slot (`BANNER SLOT` in the HTML) is in:
 
-- `cv-second-deposit-nudge.html` — Drops & Wins
-- `cv-fi-welcome-day0.html` — LuckyVibes Daily Draws
-- `ab-first-deposit-confirmed.html` — Drops & Wins
+- `cv-second-deposit-nudge.html`, `cv-lapsed-reactivation.html`, `cv-vip-reactivation.html`: Drops & Wins
+- `cv-weekly-plan-nvip.html`, `cv-weekly-plan-vip.html`: CasinoVibes Jackpot Frenzy
+- `cv-fi-welcome-day0.html`: LuckyVibes Daily Draws
+- `ab-first-deposit-confirmed.html`, `ab-second-deposit-nudge.html`: Drops & Wins
+- `ab-lapsed-reactivation.html`, `ab-vip-reactivation.html`, `ab-quiet-3-days.html`: YGG-mas Dice
 
-The slot is marked `BANNER SLOT` in the HTML. To change a week, swap the image file name and the
-link. The text is part of each image, so new copy means regenerating it. Which banner runs when is
-the open question until the promo calendar arrives.
+To change a week, swap the image file name and the link. The text is part of each image, so new copy means
+regenerating it. Which banner runs when is the open question until the promo calendar arrives.
+
+## Banner status (promotions pages checked 9 December 2026)
+
+| Brand | Live on the site, banner built | Not on the site yet, banner built |
+|---|---|---|
+| CasinoVibes | Drops & Wins, Jackpot Frenzy, LuckyVibes | YGG-mas Dice, Holiday Prize Express (Live Casino, Slots), EUR 1M Winter Drops, GotW Raptor 2 DoubleMax, GotW Mad Ducks, Sugar MegaRush, Fruit Party, Weekend Races, Nolimit City Tournament, Wicked Wins Tournament |
+| Arcanebet | Drops & Wins, Jackpot Frenzy, YGG-mas Dice, Holiday Prize Express (Live Casino, Slots) | GotW Raptor 2 DoubleMax, GotW Mad Ducks, Sugar MegaRush, Fruit Party, Weekend Races |
+
+Live but with no banner art yet. CasinoVibes: Christmas Draw, Saturday Reload, Thursday Spin Drop, Monday
+Featured Spins, 7-Day Vibes Rewards, Game of the Week (Le Gift Grabber), Championship, Weekend Cashback.
+Arcanebet: Arena, Game of the Week (Money Train 5), Weekend Cashback Booster, Loyalty System.
+
+Verified wording on Arcanebet (9 Dec): YGG-mas Dice, "win your share of EUR 100,000 in cash prizes"; Holiday
+Prize Express Slots, "over EUR 5,000,000 in prizes"; Live Casino, "over EUR 2,000,000 in prizes". The same
+promos are not on the CasinoVibes page yet, so their terms there are unconfirmed. Do not copy the Arcanebet
+figures across.
 
 Not exported: the `-list` and `-promo+casino` sizes.
 
