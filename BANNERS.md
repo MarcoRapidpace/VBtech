@@ -28,3 +28,17 @@ link. The text is part of each image, so new copy means regenerating it. Which b
 the open question until the promo calendar arrives.
 
 Not exported: the `-list` and `-promo+casino` sizes.
+
+## Figma exports, 9 December 2026
+
+`assets/figma-exports/` holds the `promo+casino` frames exported from the Figma file on 9 December:
+22 for CasinoVibes and 18 for Arcanebet, saved as full-size JPG (3738 x 760, the 2x export, quality 92).
+Names are cleaned up (`+` became `-plus-`, euro sign became `eur`); a trailing `-1` or `-v2` is a second
+version of the same frame in Figma. These are the source art for the full-width banners. Like the earlier
+export they carry no text, only the artwork on the right and a blank panel on the left.
+
+New in this export, not in the 4 December one: YGG-mas Dice, Pragmatic Play's Holiday Prize Express (Live
+Casino and Slots), GotW Raptor 2 DoubleMax, Sugar MegaRush, Fruit Party, Weekend Races, Mad Ducks GotW,
+and on CasinoVibes the EUR 1m Winter Drops (Evolution), the GTA 4 Nolimit City tournament and the Wicked
+Wins tournament. Which of them are live, and when, is still to be checked against the live sites and the
+promo calendar.
