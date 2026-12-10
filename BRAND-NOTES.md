@@ -69,7 +69,7 @@ Worth settling before anything goes into the CRM.
 3. **Arcanebet is a v0.1 draft.** Its own footer says the colour values were sampled from the
    live product and are to be confirmed against the design source files, and the font should be
    confirmed with the dev team. Treat the teal palette as provisional.
-4. **Both brands sit "in the EZY Gaming portfolio".** Check whether that name belongs in email
+4. **Both brands sit "in the EZY Gaming portfolio".** Both live sites (read 10 December) show the same footer: TH Gambling N.V. (146982), 6 Telamonstraat, Willemstad, Curaçao, licence OGL/2024/1468/1024 from the Government of Curaçao; the EZY Gaming name does not appear. Support is support@casinovibes.com and contact@arcanebet.com. Check whether that name belongs in email
    footers or legal text, and what the licensed entity and address lines should say.
 
 ## What is missing from the pack
