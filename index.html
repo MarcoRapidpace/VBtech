@@ -97,6 +97,9 @@ a.node:hover { border-color: #FF4F00; background: #34375A; transform: translateX
 .node .when { display: block; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #DDE0F4; font-weight: 700; margin-bottom: 3px; }
 .node .what { display: block; font-weight: 600; font-size: 13.5px; }
 .node .hook { display: block; font-size: 11.5px; color: #9AA3BC; line-height: 17px; margin-top: 3px; }
+.node .pills { display: flex; gap: 6px; margin-top: 8px; }
+.node .pills span { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .5px; padding: 2px 8px; border-radius: 3px; background: #DDE0F4; color: #242540; }
+.node .pills span.planned { background: #4F5374; color: #B8BED2; }
 .node.start { background: rgba(255, 79, 0, .12); border-color: #FF4F00; }
 .node.email { background: rgba(221, 224, 244, .07); border: 1px solid #DDE0F4; }
 .node.check { background: transparent; border: 1px dashed #9AA3BC; color: #DDE0F4; font-size: 12px; font-weight: 600; }
@@ -258,7 +261,7 @@ a.node:hover { border-color: #FF4F00; background: #34375A; transform: translateX
     <div class="flow">
         <div class="node start"><span class="what">Player registers</span><span class="hook">Country is Finland → the welcome offer does not apply</span></div>
         <div class="wire"><span>Immediately</span></div>
-        <a class="node email" href="cv-fi-welcome-day0.html"><span class="when">Email 1 · Day 0</span><span class="what">No code, no bonus to chase</span><span class="hook">Says so plainly, then leads with 7-Day Vibes Rewards, cashback, Play Together</span><span class="pills"><a href="cv-fi-welcome-day0.html">EN</a><a href="#" onclick="return false" style="background:#4F5374;color:#B8BED2;">FI planned</a></span></a>
+        <a class="node email" href="cv-fi-welcome-day0.html"><span class="when">Email 1 · Day 0</span><span class="what">No code, no bonus to chase</span><span class="hook">Says so plainly, then leads with 7-Day Vibes Rewards, cashback, Play Together</span><span class="pills"><span>EN</span><span class="planned">FI planned</span></span></a>
         <div class="wire"><span>Wait 1 day</span></div>
         <div class="node check">Deposited yet?</div>
         <div class="wire"><span>No</span></div>
