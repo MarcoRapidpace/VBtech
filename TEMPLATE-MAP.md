@@ -183,21 +183,26 @@ Journeys, segments, sending rules and measurement are on `journeys.html`.
 
 ---
 
-## Added 10 December 2026 — from the CRM Hub calendar and SendGrid
+## Weekly programmes taken over from SendGrid (built 10 December 2026)
 
-Not written yet. Terms for each come from the live pages or from Ops, not from the Hub.
+Built from the live SendGrid sends (see `SENDGRID-INVENTORY.md`), the CRM Hub plan and the live promotions pages.
+Offer values are the week of 8–13 December and are swapped every cycle.
 
-| Template | Brand | Needs |
-|---|---|---|
-| Weekend tournament (one layout, banner per tournament) | Both | name, prize pool, dates, link; Hacksaw 11 Dec, Penguin King 18 Dec, Pragmatic Play 25 Dec (AB) |
-| First-deposit help — Finland (Pay N Play) | CasinoVibes | confirm the live pay-by-bank method |
-| First-deposit help — Canada (Interac) | Arcanebet | Interac steps and limits |
-| Your first week, new depositors | Both | none beyond the existing bonus rules |
-| Weekly deposit boost (high/mid value, VIP) | Both | the week's offer from Ops |
-| New Games Newsletter (NVIP, VIP) | Both | game list per send |
-| Christmas VIP free spins / Christmas and New Year VIP offer | Both / CasinoVibes | offers from Ops |
-| Christmas Draw, last day for tickets | CasinoVibes | banner, draw terms from the live page |
+| Programme | When | CasinoVibes | Arcanebet | Before each send |
+|---|---|---|---|---|
+| Weekly deposit boost (high/mid, NVIP) | Tue | `cv-weekly-boost.html` | `ab-weekly-boost.html` | code, amounts, end date |
+| VIP weekly deposit | Tue 11:00 | `cv-vip-weekly-boost.html` | `ab-vip-weekly-boost.html` | code, amounts, end date |
+| New Games Newsletter | CV Thu / AB Wed 18:00 | `cv-new-games.html` | `ab-new-games.html` | four game tiles |
+| VIP Newsletter + free bonus | CV Thu / AB Wed 18:00 | `cv-new-games-vip.html` | `ab-new-games-vip.html` | tiles, €10/€20 per player, wagering |
+| This weekend (tournament) | Fri 16:30 (AB CA 17:00, NZ 21:00) | `cv-weekend.html` | `ab-weekend.html` | tournament only once live in the engine |
+| Weekend cashback reminder | Fri | `cv-cashback-reminder.html` | `ab-cashback-reminder.html` | check page terms |
+| Your first week | Wed | `cv-first-week.html` | `ab-first-week.html` | none |
+| First-deposit help | daily trigger | `cv-first-deposit-help.html` (Pay N Play, FI) | `ab-first-deposit-help.html` (Interac, CA) | confirm cashier steps once |
+| Play Together | Sat | `cv-play-together.html` | — | the three streams |
+| Conversion boost (FIRSTDEC) | campaign | `cv-conversion-boost.html` | — | confirm code and full terms |
 
-SendGrid already has, and CRM does not duplicate: Email Verification, Bonus Added (merge fields `{{username}}`,
-`{{bonusName}}`, `{{bonusAmount}}`, `{{bonusCurrencyCode}}`) and the Finland no-deposit mails NDP Mail 1 (15% rakeback)
-and NDP Mail 2 (€2,500 championship). NDP Mail 3 has no content.
+Still to come: Christmas VIP free spins (21 Dec), Christmas & New Year VIP offer (22 Dec), Christmas Draw last-day
+reminder (23 Dec). They reuse the VIP and reminder layouts once the VIP Manager sets the offers.
+
+SendGrid platform templates that stay there: Email Verification, Bonus Added (`{{username}}`, `{{bonusName}}`,
+`{{bonusAmount}}`, `{{bonusCurrencyCode}}`). Finland NDP Mail 1 and 2 move into the Finland track.
