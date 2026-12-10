@@ -179,3 +179,25 @@ Weekend Cashback 15%, Loyalty Club and Loyalty System, Arcanebet Arena. All chec
 live sites.
 
 Journeys, segments, sending rules and measurement are on `journeys.html`.
+
+
+---
+
+## Added 10 December 2026 — from the CRM Hub calendar and SendGrid
+
+Not written yet. Terms for each come from the live pages or from Ops, not from the Hub.
+
+| Template | Brand | Needs |
+|---|---|---|
+| Weekend tournament (one layout, banner per tournament) | Both | name, prize pool, dates, link; Hacksaw 11 Dec, Penguin King 18 Dec, Pragmatic Play 25 Dec (AB) |
+| First-deposit help — Finland (Pay N Play) | CasinoVibes | confirm the live pay-by-bank method |
+| First-deposit help — Canada (Interac) | Arcanebet | Interac steps and limits |
+| Your first week, new depositors | Both | none beyond the existing bonus rules |
+| Weekly deposit boost (high/mid value, VIP) | Both | the week's offer from Ops |
+| New Games Newsletter (NVIP, VIP) | Both | game list per send |
+| Christmas VIP free spins / Christmas and New Year VIP offer | Both / CasinoVibes | offers from Ops |
+| Christmas Draw, last day for tickets | CasinoVibes | banner, draw terms from the live page |
+
+SendGrid already has, and CRM does not duplicate: Email Verification, Bonus Added (merge fields `{{username}}`,
+`{{bonusName}}`, `{{bonusAmount}}`, `{{bonusCurrencyCode}}`) and the Finland no-deposit mails NDP Mail 1 (15% rakeback)
+and NDP Mail 2 (€2,500 championship). NDP Mail 3 has no content.
