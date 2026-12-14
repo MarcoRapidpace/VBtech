@@ -38,10 +38,10 @@ In RapidPace, each segment below carries the "not in a higher gate" conditions e
 |---|---|---|---|
 | v4 Excluded – suppression | Label in: bonus abuse, bonus jail, Bonus Exclude*, fraud, multi-accounting, duplicate, under investigation, master exclude, self-excluded, gambling addiction, cooling off, test, streamer | Excluded from every promotional send | Top |
 | v4 Non-purchaser | `deposit_count` = 0 | First-deposit campaigns | 3 |
-| v4 Dormant – Top 1% | Dormant, lifetime net ≥ €2,829 | Monthly win-back | 7 |
-| v4 Dormant – Top 5% | Dormant, lifetime net €897–2,829 | Monthly win-back | 7 |
-| v4 Dormant – Top 10% | Dormant, lifetime net €434–897 | Monthly win-back | 7 |
-| v4 Dormant – Top 25% | Dormant, lifetime net €135–434 | Monthly win-back, lower priority | 7 |
+| v4 Dormant – Top 1% | Dormant, lifetime net ≥ €2,829 | Lapsed 90+ valuable: 50% up to €50 (Hub plan, Tue) | 7 |
+| v4 Dormant – Top 5% | Dormant, lifetime net €897–2,829 | Lapsed 90+ valuable | 7 |
+| v4 Dormant – Top 10% | Dormant, lifetime net €434–897 | Lapsed 90+ valuable | 7 |
+| v4 Dormant – Top 25% | Dormant, lifetime net €135–434 | Lapsed 90+ valuable if "valuable" includes it (to confirm) | 7 |
 | v4 Dormant – Rest | Dormant, lifetime net > €0 and < €135 | Not in win-back by default | 7 |
 | v4 Dormant – No net value | Dormant, lifetime net ≤ €0 | Not targeted | — |
 | v4 Potential VIP – review | 30-day net ≥ €500, 90-day net < €1k | Monday VIP review list | 4 |
@@ -79,8 +79,9 @@ RapidPace or a flag sent from Metabase; check what the segment builder supports 
 | Deposited, No Play | Deposited, no bet in 48 hours | Support flag | — |
 | VIP – active | VIP label, bet in the last 7 days | Weekly plan VIP | 4 |
 | Active players | Bet in the last 7 days | Weekly plan standard | 5 |
-| Inactive 1 (soft churn) | No session 14–30 days, 1+ deposit | Quiet-days email | 6 |
-| Inactive 2 – lapsed | No session 30+ days, net deposits €100+ (Ops December audience) | Lapsed reactivation | 6 |
+| Lapsed 14–30 days | Last deposit or wager 14–30 days ago, 1+ deposit, not VIP | 10 free spins (Hub plan, Tue) | 6 |
+| Lapsed 30–60 days – Medium + HOT | Last deposit or wager 30–60 days ago, v4 Medium or HOT, not VIP | 40% up to €50 (Hub plan, Tue) | 6 |
+| Lapsed 60–90 days – Medium + HOT | Last deposit or wager 60–90 days ago, v4 Medium or HOT, not VIP | 30% up to €30 (Hub plan, Tue) | 6 |
 | Inactive VIP | VIP label or net €1,500+, no session 30+ days (Ops December audience; v4 Bronze is €1,000, open) | VIP reactivation | 5 |
 | Reactivation – not claimed | Got the offer, no deposit with the code | Wednesday reminder | 6 |
 | Reactivated | Churned, returned in the last 7 days | Measurement | — |
@@ -99,8 +100,8 @@ RapidPace or a flag sent from Metabase; check what the segment builder supports 
 
 ## Count
 
-35 segment definitions as listed here (RND split into three days, the four VIP tiers built
-separately as well as together). That is about 67 segments across CasinoVibes and Arcanebet, counting the
-three single-brand ones once; the journeys page groups the VIP tiers and shows about 57. Check member counts against
+36 segment definitions as listed here (RND split into three days, the four VIP tiers built
+separately as well as together). That is about 69 segments across CasinoVibes and Arcanebet, counting the
+three single-brand ones once; the journeys page groups the VIP tiers and shows about 59. Check member counts against
 Metabase question 615 (CV snapshot 24 Nov: VIP 311, Non-VIP 2,698, Early life 240, Dormant 5,257,
 Non-purchasers 37,894, Excluded 1,347) before the first send.

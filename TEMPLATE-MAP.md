@@ -16,6 +16,11 @@ Drafted 3 December 2026 against the live pre-migration sites.
 Welcome offer: **150% up to $150 + 50 free spins on Zeus vs Typhon**, code `GREATVIBES`,
 $10 minimum, 35× in 30 days, max bet $5 per spin / $0.50 per line, no crypto.
 
+**EUR wallets** get the same offer under code `GOODVIBES`: up to €150, €10 minimum, €5 / €0.50 max bet
+(live page `welcome-bonus-eur`, checked 14 Dec 2026). Templates 1–5 have an `-eur.html` version each
+(`cv-welcome-day0-eur.html` and so on): paste it as the EUR variation of the same RapidPace template,
+split on wallet currency.
+
 | # | RapidPace template | External ID | GitHub (EN) | Needs |
 |---|---|---|---|---|
 | 1 | Welcome — One Code / 150% (Day 0) | — | `cv-welcome-day0.html` | |
