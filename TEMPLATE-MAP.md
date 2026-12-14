@@ -92,7 +92,7 @@ teal** (the logo is white and gold). This follows each stylebook.
 3. Per-channel marketing consent in the historical import — without it the imported base
    cannot be mailed at all.
 4. Which transactional messages the platform already sends, so these never duplicate them.
-5. Loyalty Club tier thresholds, for the early high-value trigger.
+5. ~~Loyalty Club tier thresholds~~: CasinoVibes thresholds now come from Player Value Segmentation v4 (see `SEGMENTS.md`). Arcanebet thresholds still to confirm.
 
 Full detail and the event phasing are on `launch-plan.html`.
 

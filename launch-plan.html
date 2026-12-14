@@ -312,12 +312,12 @@ h3.sub{font-size:1.2rem;margin-top:2.6rem}
   <h2>Value and lifecycle</h2>
 
   <div class="route-head"><h3>Early high-value recognition</h3><span class="who">Both brands</span></div>
-  <p class="route-sub">Both brands run a Loyalty Club and promise a VIP experience, but the tier thresholds are not public. The flow is drawn here and the numbers are an open question.</p>
+  <p class="route-sub">Driven by the v4 early-life VIP watch: a player in their first 30 days whose net deposits run-rate to &euro;1k over 90 days, or who opens with a first-deposit day of &euro;250+, is flagged to the VIP team. Thresholds are CasinoVibes v4; Arcanebet&rsquo;s are being confirmed.</p>
   <ol class="route">
     <li class="stop gate"><span class="day">Trigger</span>
-      <h4>High deposit volume in the first seven days</h4>
-      <p>The threshold is set from the imported twelve months of deposits rather than guessed, ideally aligned to the entry tier of the existing Loyalty Club.</p>
-      <p class="mark needs">Needs the loyalty tier thresholds</p></li>
+      <h4>Early life &ndash; VIP watch</h4>
+      <p>Run-rated net deposits of &euro;1k (Bronze pace), or a first-deposit day of &euro;250+ with net still positive. At &euro;500 net inside 30 days the player moves straight to Potential VIP and the Monday review.</p>
+      <p class="mark needs">Needs the run-rate as a RapidPace field or a Metabase flag</p></li>
     <li class="stop"><span class="day">Same day</span>
       <h4>Loyalty Club welcome, and a human follow-up</h4>
       <p>Introduces the ladder and the benefits, and flags the account to the VIP side. Recognition comes before bonuses: for these players a personal contact outperforms an offer.</p></li>
@@ -336,9 +336,9 @@ h3.sub{font-size:1.2rem;margin-top:2.6rem}
       <h4>Free spin drop</h4>
       <p>The only reactivation offer that can be credited from CRM today, because free spins are the one bonus type preconfigured on the VBtech side and the one that needs no amount field.</p>
       <p class="mark ok">Works with today's integration</p></li>
-    <li class="stop"><span class="day">30+ days</span>
+    <li class="stop"><span class="day">90+ days</span>
       <h4>Dormant win-back</h4>
-      <p>One send a month with the strongest available offer, then the player drops out of the promotional calendar entirely.</p></li>
+      <p>v4 Dormant: no deposit and no wager for 90 days. One send a month, Top 1% to Top 10% of lifetime net deposits first; players with no net value are not targeted.</p></li>
   </ol>
 </section>
 
@@ -424,8 +424,8 @@ h3.sub{font-size:1.2rem;margin-top:2.6rem}
       <span class="owner"><span>Owner:</span> Platform and compliance</span>
     </div></li>
     <li><div>
-      <h4>Loyalty Club tier thresholds</h4>
-      <p>Needed to set the early high-value trigger against the existing ladder rather than inventing a parallel one.</p>
+      <h4>Arcanebet value thresholds</h4>
+      <p>CasinoVibes thresholds come from Player Value Segmentation v4 (Bronze &euro;1k, Silver &euro;5k, Gold &euro;10k, Platinum &euro;20k on 90-day net deposits). Arcanebet to confirm: same EUR bands, and how CAD and NZD convert.</p>
       <span class="owner"><span>Owner:</span> Brand and marketing</span>
     </div></li>
 </ol>

@@ -1,0 +1,106 @@
+# RapidPace segment build list — VBtech
+
+Source for the value segments: VBtech's **Player Value Segmentation v4** (CasinoVibes, Metabase
+question 615, snapshot 24 November 2026). Lifecycle segments come from `journeys.html`.
+Build every segment once per brand with a `CV –` or `AB –` prefix.
+
+**Arcanebet:** thresholds below are the CasinoVibes v4 values. Same bands on Arcanebet, and how
+CAD and NZD deposits convert to EUR, is being confirmed with VBtech. Build AB with these values
+and adjust once confirmed.
+
+## Definitions used in every rule
+
+- **Net deposits** = succeeded deposits − succeeded withdrawals, in EUR, fiat wallets only.
+  Crypto counts as activity, never as money.
+- **90-day net** / **30-day net** = net deposits over the last 90 / 30 days.
+- **Active** = a day with a deposit or a wager.
+- Tiers refresh daily. VIP status, VIP label and account manager change once a week at the
+  Monday VIP review (onboard, offboard, review, keep).
+
+## v4 gates — checked in this order, first match wins
+
+| # | Gate | Result |
+|---|---|---|
+| 1 | Carries an exclusion label | Excluded |
+| 2 | No successful deposit on record | −1 Non-purchaser |
+| 3 | No deposit and no wager in 90 days | 0 Dormant, banded |
+| 4 | 90-day net €1k+, or 30-day net €500+ (any player age) | VIP, levels 4–8 |
+| 5 | First deposit less than 30 days ago | Early life (tier or VIP watch) |
+| 6 | Everyone else | Non-VIP, levels 1–3 + HOT |
+
+In RapidPace, each segment below carries the "not in a higher gate" conditions explicitly
+(for example, Medium = not excluded, has deposited, active in 90 days, not VIP, not early life,
+90-day net €50–500).
+
+## Value segments (v4)
+
+| Segment | Rule | Feeds | Priority |
+|---|---|---|---|
+| v4 Excluded – suppression | Label in: bonus abuse, bonus jail, Bonus Exclude*, fraud, multi-accounting, duplicate, under investigation, master exclude, self-excluded, gambling addiction, cooling off, test, streamer | Excluded from every promotional send | Top |
+| v4 Non-purchaser | `deposit_count` = 0 | First-deposit campaigns | 3 |
+| v4 Dormant – Top 1% | Dormant, lifetime net ≥ €2,829 | Monthly win-back | 7 |
+| v4 Dormant – Top 5% | Dormant, lifetime net €897–2,829 | Monthly win-back | 7 |
+| v4 Dormant – Top 10% | Dormant, lifetime net €434–897 | Monthly win-back | 7 |
+| v4 Dormant – Top 25% | Dormant, lifetime net €135–434 | Monthly win-back, lower priority | 7 |
+| v4 Dormant – Rest | Dormant, lifetime net > €0 and < €135 | Not in win-back by default | 7 |
+| v4 Dormant – No net value | Dormant, lifetime net ≤ €0 | Not targeted | — |
+| v4 Potential VIP – review | 30-day net ≥ €500, 90-day net < €1k | Monday VIP review list | 4 |
+| v4 Bronze | 90-day net €1k–5k | VIP programme | 4 |
+| v4 Silver | 90-day net €5k–10k | VIP programme | 4 |
+| v4 Gold | 90-day net €10k–20k | VIP programme | 4 |
+| v4 Platinum | 90-day net ≥ €20k | VIP programme | 4 |
+| v4 VIP tiers (all) | Union of Potential VIP to Platinum | Tuesday VIP deposit, VIP Newsletter, Christmas VIP emails | 4 |
+| v4 Early life – VIP watch | First deposit < 30 days ago, and run-rate ≥ €1k or first-deposit-day deposits ≥ €250 with net > 0 | VIP team list, AM introduction, no automated promo | 2 |
+| v4 Early life – first week | First deposit in the last 7 days, consent, not VIP watch | "Your first week" email | 2 |
+| v4 Medium + HOT – NVIP | 90-day net €50–500, active in the last 30 days, not VIP, not early life | Tuesday deposit boost, weekend email v1 | 4 |
+| v4 Very Low + Low – NVIP | 90-day net ≤ €50, active in the last 30 days, not VIP, not early life | Weekend email v2 | 5 |
+
+\* Bonus Exclude: v4 excludes it, which also removes some real depositors from the VIP view. Same rule
+in CRM is an open question for VBtech.
+
+**Percentiles.** HOT (top 10% of Medium, floor €361 on 24 Nov) and the dormant bands are percentile
+rules. If RapidPace filters cannot rank, use the fixed floors above and refresh them from Metabase
+question 615 on the first Monday of each month.
+
+**Run-rate** = net so far ÷ max(days since first deposit, 7) × 90. Either a calculated field in
+RapidPace or a flag sent from Metabase; to agree with MJ.
+
+## Lifecycle segments
+
+| Segment | Rule | Feeds | Priority |
+|---|---|---|---|
+| New Registrations – Onboarding | `registered` in the last 24 hours | Flow 1 entry | 1 |
+| RND – Day 1 / Day 3 / Day 7 | Registered 1 / 3 / 7 days ago, `deposit_count` = 0 | No-deposit emails | 1 |
+| First deposit help – Finland (CV only) | `deposit_count` = 0, country FI, daily | Pay N Play help | 1 |
+| First deposit help – Canada (AB only) | `deposit_count` = 0, country CA, daily | Interac help | 1 |
+| Registered Finland, not deposited (CV only) | As above, country FI | Flow 1b | 1 |
+| 1st Deposit made – Hour After | `deposit` with `is_first_deposit` | Bonus mechanics email | 2 |
+| First Time Depositors, No 2nd Deposit | `deposit_count` = 1 for 3+ days | Second deposit nudge | 3 |
+| Deposited, No Play | Deposited, no bet in 48 hours | Support flag | — |
+| VIP – active | VIP label, bet in the last 7 days | Weekly plan VIP | 4 |
+| Active players | Bet in the last 7 days | Weekly plan standard | 5 |
+| Inactive 1 (soft churn) | No session 14–30 days, 1+ deposit | Quiet-days email | 6 |
+| Inactive 2 – lapsed | No session 30+ days, net deposits €100+ (Ops December audience) | Lapsed reactivation | 6 |
+| Inactive VIP | VIP label or net €1,500+, no session 30+ days (Ops December audience; v4 Bronze is €1,000, open) | VIP reactivation | 5 |
+| Reactivation – not claimed | Got the offer, no deposit with the code | Wednesday reminder | 6 |
+| Reactivated | Churned, returned in the last 7 days | Measurement | — |
+
+## Fields the event feed must carry (for Olek)
+
+| Needed for | Field |
+|---|---|
+| Net deposits, every value tier | `deposit` and `withdrawal` events with amount, currency, EUR value, status (succeeded only), wallet type fiat/crypto |
+| Active / dormant | `wager` (or daily wager aggregate) with date; deposit date |
+| Early life, first-day rule | first deposit timestamp; deposits summed on the first-deposit day |
+| Excluded | back-office labels as attributes (list above) |
+| VIP review, VIP – active | labels Bronze VIP, Silver VIP, Gold VIP, Platinum VIP; `AM – <name>` |
+| Lapsed and dormant | last login / session date |
+| All promo sends | per-channel marketing consent |
+
+## Count
+
+35 segment definitions as listed here (RND split into three days, the four VIP tiers built
+separately as well as together). That is about 67 segments across CasinoVibes and Arcanebet, counting the
+three single-brand ones once; the journeys page groups the VIP tiers and shows about 57. Check member counts against
+Metabase question 615 (CV snapshot 24 Nov: VIP 311, Non-VIP 2,698, Early life 240, Dormant 5,257,
+Non-purchasers 37,894, Excluded 1,347) before the first send.
