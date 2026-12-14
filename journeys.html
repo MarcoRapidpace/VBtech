@@ -256,7 +256,7 @@ h1{font-size:25px;font-weight:800;text-align:center;margin:0 0 6px}
       <div class="day"><b>Sat</b><a class="chip" href="https://www.casinovibes.com/en/promotions/casino/saturday-reload">Reload · €25 deposit, 50% up to €50</a></div>
       <div class="day"><b>Sun</b><a class="chip">Weekend cashback window closes · 15%</a></div>
     </div>
-    <p class="map-note">Standing, every day: LuckyVibes daily draws, Jackpot Frenzy, Championship, Drops &amp; Wins, Christmas Draw, Loyalty Club. <strong>The Hacksaw Weekend Tournament is from the Ops plan and is not on the public promotions page</strong>, so confirm its link and prize split before it goes in an email.</p>
+    <p class="map-note">Standing, every day: LuckyVibes daily draws, Jackpot Frenzy, Championship, Drops &amp; Wins, Christmas Draw, Loyalty Club. Weekend tournaments go into the Friday email once they are live on the promotions page, with their link and prize split confirmed.</p>
   </div>
 
   <div class="map-block">
@@ -446,7 +446,7 @@ h1{font-size:25px;font-weight:800;text-align:center;margin:0 0 6px}
 
     <div class="section-title">Service</div>
     <ul class="template-list">
-      <li class="template-card"><a href="cv-withdrawal-approved.html">16 · Withdrawal approved<span class="badge new">New</span></a><div class="template-desc">Payout times by method. Merge field names to confirm with MJ.</div></li>
+      <li class="template-card"><a href="cv-withdrawal-approved.html">16 · Withdrawal approved<span class="badge new">New</span></a><div class="template-desc">Payout times by method. Merge field names to confirm in RapidPace.</div></li>
       <li class="template-card"><a href="cv-first-withdrawal.html">17 · First withdrawal, with our team<span class="badge new">New</span></a><div class="template-desc">Sent 24 hours after the first withdrawal request. Review, timing and the ID checklist.</div></li>
       <li class="template-card"><a href="cv-quiet-3-days.html">18 · Still plenty on this week<span class="badge new">New</span></a><div class="template-desc">Three quiet days, no offer attached. The cheap intervention before any reactivation bonus.</div></li>
     </ul>
@@ -483,7 +483,7 @@ h1{font-size:25px;font-weight:800;text-align:center;margin:0 0 6px}
 
     <div class="section-title">Service</div>
     <ul class="template-list">
-      <li class="template-card"><a href="ab-withdrawal-approved.html">14 · Withdrawal approved<span class="badge new">New</span></a><div class="template-desc">Payout times by method. Merge field names to confirm with MJ.</div></li>
+      <li class="template-card"><a href="ab-withdrawal-approved.html">14 · Withdrawal approved<span class="badge new">New</span></a><div class="template-desc">Payout times by method. Merge field names to confirm in RapidPace.</div></li>
       <li class="template-card"><a href="ab-first-withdrawal.html">15 · First withdrawal, with our team<span class="badge new">New</span></a><div class="template-desc">Sent 24 hours after the first withdrawal request. Review, timing and the ID checklist.</div></li>
       <li class="template-card"><a href="ab-quiet-3-days.html">16 · Still plenty on this week<span class="badge new">New</span></a><div class="template-desc">Three quiet days, no offer attached. Arena, Game of the Week and the cashback.</div></li>
     </ul>
@@ -614,7 +614,7 @@ h1{font-size:25px;font-weight:800;text-align:center;margin:0 0 6px}
 </div>
 
 <div class="section-title" id="segments">Player segments</div>
-<p class="intro">Two layers. <strong>Lifecycle segments</strong> drive the flows above: a player enters one, gets the flow, and leaves. <strong>Value segments</strong> follow VBtech&rsquo;s Player Value Segmentation v4 (Metabase question 615), so the same players get the same emails on day one in RapidPace. Flow emails sit on top and do not count towards the cap, the same arrangement that runs on BetterWin today.</p>
+<p class="intro">Two layers. <strong>Lifecycle segments</strong> drive the flows above: a player enters one, gets the flow, and leaves. <strong>Value segments</strong> follow VBtech&rsquo;s Player Value Segmentation v4 (Metabase question 615), so the same players get the same emails on day one in RapidPace. Flow emails sit on top and do not count towards the cap.</p>
 
 <div class="section-title">Value segments: the v4 ladder</div>
 <p class="intro">One ladder on a single axis. Every player is checked daily against six gates and the first match wins: excluded, non-purchaser, dormant, VIP, early life, then everyone else by net deposits. Net deposits are succeeded deposits minus withdrawals, in EUR, fiat wallets only (crypto counts as activity, never as money). Thresholds below are CasinoVibes v4; Arcanebet&rsquo;s are being confirmed with VBtech.</p>
@@ -643,7 +643,7 @@ h1{font-size:25px;font-weight:800;text-align:center;margin:0 0 6px}
 <p class="map-note" style="text-align:left;max-width:none">Tiers refresh daily; VIP status, account manager and back-office label change once a week at the Monday review (onboard, offboard, review, keep), so short swings do not churn players between programmes. Caps are what players receive today and get reviewed after four weeks. Recognition before bonuses for high-value players: a personal contact outperforms an offer. Run-rate = net so far &divide; days since first deposit (at least 7) &times; 90.</p>
 
 <div class="section-title">Segments to create in RapidPace</div>
-<p class="intro">Named to match the convention already in use on Clutch, so anyone moving between brands recognises them. Priority decides which segment wins when a player qualifies for more than one on the same day. The full build list, with the fields each rule needs, is in <code>SEGMENTS.md</code> on GitHub.</p>
+<p class="intro">Named to the RapidPace convention, so the same names work across both brands. Priority decides which segment wins when a player qualifies for more than one on the same day. The full build list, with the fields each rule needs, is in <code>SEGMENTS.md</code> on GitHub.</p>
 
 <div class="table-scroll">
 <table class="strat-table">
@@ -715,7 +715,7 @@ h1{font-size:25px;font-weight:800;text-align:center;margin:0 0 6px}
     <tr><td>Week-2 retention</td><td>Share of first depositors betting on days 7 to 13</td><td>Early-life health</td></tr>
     <tr><td>Reactivation rate</td><td>Share of a lapsed send that deposits before the offer expires</td><td>Whether the December offer level is right</td></tr>
     <tr><td>Finland vs rest</td><td>All of the above, split on the Finnish cohort</td><td>Whether the bonus-free track holds up</td></tr>
-    <tr><td>Bonus cost per retained player</td><td>Bonus and cashback cost divided by players active in month 2</td><td>Are bonuses buying retention or just cost</td></tr>
+    <tr><td>Bonus cost per retained player</td><td>Bonus and cashback cost divided by players active in month 2</td><td>What retention costs in bonus</td></tr>
     <tr><td>Email performance</td><td>Clicks, deposits within 48 hours of a click, unsubscribes, per email</td><td>Which emails earn their place in the flow</td></tr>
   </tbody>
 </table>
@@ -745,7 +745,7 @@ h1{font-size:25px;font-weight:800;text-align:center;margin:0 0 6px}
   </div></div>
   <div><div>
     <h4>Which pay-by-bank method serves Finland?</h4>
-    <p>The public FAQ lists Rapid Transfer, our notes say Zimpler, and the Hub&rsquo;s Finland first-deposit email is named Pay N Play. The Day 3 Finland template carries a placeholder until we know which is live for that market.</p>
+    <p>The public FAQ lists Rapid Transfer and the current Finland first-deposit email is named Pay N Play. Which method should the Finland Day 3 email name? It carries a neutral &ldquo;pay by bank&rdquo; until confirmed.</p>
     <span class="who">Payments</span>
   </div></div>
   <div><div>
