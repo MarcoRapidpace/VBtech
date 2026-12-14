@@ -643,40 +643,40 @@ h1{font-size:25px;font-weight:800;text-align:center;margin:0 0 6px}
 <p class="map-note" style="text-align:left;max-width:none">Tiers refresh daily; VIP status, account manager and back-office label change once a week at the Monday review (onboard, offboard, review, keep), so short swings do not churn players between programmes. Caps are what players receive today and get reviewed after four weeks. Recognition before bonuses for high-value players: a personal contact outperforms an offer. Run-rate = net so far &divide; days since first deposit (at least 7) &times; 90.</p>
 
 <div class="section-title">Segments to create in RapidPace</div>
-<p class="intro">Named to the RapidPace convention, so the same names work across both brands. Priority decides which segment wins when a player qualifies for more than one on the same day. The full build list, with the fields each rule needs, is in <code>SEGMENTS.md</code> on GitHub.</p>
+<p class="intro">Named to the RapidPace convention, so the same names work across both brands. Priority decides which segment wins when a player qualifies for more than one on the same day. <strong>Use</strong>: <em>Automated</em> fires a flow on an event; <em>Scheduled</em> feeds a recurring send on a fixed day; <em>Ad hoc</em> is ready to pick for a one-off campaign or a team list; <em>Always on</em> applies to every send; <em>Reporting</em> is for measurement only. The full build list, with the fields each rule needs, is in <code>SEGMENTS.md</code> on GitHub.</p>
 
 <div class="table-scroll">
 <table class="strat-table">
-  <thead><tr><th>Segment</th><th>Definition</th><th>Feeds</th><th>Priority</th></tr></thead>
+  <thead><tr><th>Segment</th><th>Use</th><th>Definition</th><th>Feeds</th><th>Priority</th></tr></thead>
   <tbody>
-    <tr><td>v4 Excluded &ndash; suppression</td><td>Any v4 exclusion label: fraud, multi-accounting, bonus abuse or jail, investigation, self-excluded or RG, cooling off, test, streamer</td><td>Excluded from every promotional send</td><td class="num">Top</td></tr>
-    <tr><td>New Registrations &ndash; Onboarding</td><td><code>registered</code> in the last 24 hours</td><td>Flow 1 entry</td><td class="num">1</td></tr>
-    <tr><td>Registered, not deposited (RND) &ndash; Day 1</td><td>Registered 1 day ago, <code>deposit_count</code> = 0</td><td>Day 1 email</td><td class="num">1</td></tr>
-    <tr><td>Registered, not deposited (RND) &ndash; Day 3</td><td>Registered 3 days ago, <code>deposit_count</code> = 0</td><td>Day 3 email</td><td class="num">1</td></tr>
-    <tr><td>Registered, not deposited (RND) &ndash; Day 7</td><td>Registered 7 days ago, <code>deposit_count</code> = 0</td><td>Day 7 email, then exit</td><td class="num">1</td></tr>
-    <tr><td>First deposit help &ndash; Finland (Pay N Play)</td><td>Registered, <code>deposit_count</code> = 0, <code>country</code> = FI, checked daily</td><td>First-deposit help email. CasinoVibes only</td><td class="num">1</td></tr>
-    <tr><td>First deposit help &ndash; Canada (Interac)</td><td>Registered, <code>deposit_count</code> = 0, <code>country</code> = CA, checked daily</td><td>First-deposit help email. Arcanebet only</td><td class="num">1</td></tr>
-    <tr><td>Registered Finland, not deposited</td><td>As above with <code>country</code> = FI</td><td>Flow 1b. CasinoVibes only</td><td class="num">1</td></tr>
-    <tr><td>v4 Non-purchaser</td><td>No successful deposit on record, any registration date</td><td>First-deposit campaigns (conversion boost)</td><td class="num">3</td></tr>
-    <tr><td>1st Deposit made &ndash; Hour After</td><td><code>deposit</code> with <code>is_first_deposit</code></td><td>Bonus mechanics email</td><td class="num">2</td></tr>
-    <tr><td>v4 Early life &ndash; first week</td><td>First deposit in the last 7 days, consent, not on VIP watch</td><td>&ldquo;Your first week&rdquo; email, sent weekly</td><td class="num">2</td></tr>
-    <tr><td>v4 Early life &ndash; VIP watch</td><td>First deposit under 30 days ago; run-rated net &euro;1k+ or first-day deposits &euro;250+ with positive net</td><td>VIP team list, account manager introduction. No automated promo</td><td class="num">2</td></tr>
-    <tr><td>First Time Depositors, No 2nd Deposit</td><td><code>deposit_count</code> = 1 for 3+ days</td><td>Second deposit nudge</td><td class="num">3</td></tr>
-    <tr><td>Deposited, No Play</td><td>Deposited, no bet in 48 hours</td><td>Flag for support, no email yet</td><td class="num">&mdash;</td></tr>
-    <tr><td>v4 Potential VIP &ndash; review</td><td>30-day net deposits &euro;500+, not Bronze or above</td><td>Monday VIP review list</td><td class="num">4</td></tr>
-    <tr><td>v4 VIP tiers</td><td>Potential VIP to Platinum: Bronze &euro;1k&ndash;5k, Silver &euro;5k&ndash;10k, Gold &euro;10k&ndash;20k, Platinum &euro;20k+ on 90-day net deposits</td><td>Tuesday VIP deposit, VIP Newsletter, Christmas VIP emails</td><td class="num">4</td></tr>
-    <tr><td>VIP &ndash; active</td><td>Carries a VIP label (Bronze VIP to Platinum VIP), bet in the last 7 days</td><td>Weekly plan, VIP edition</td><td class="num">4</td></tr>
-    <tr><td>v4 Medium + HOT &ndash; NVIP</td><td>90-day net deposits &euro;50&ndash;500 (HOT = top 10% of Medium), active in the last 30 days, no VIP tier</td><td>Tuesday deposit boost, weekend email version 1</td><td class="num">4</td></tr>
-    <tr><td>v4 Very Low + Low &ndash; NVIP</td><td>90-day net deposits &euro;50 or less, active in the last 30 days, no VIP tier</td><td>Weekend email version 2</td><td class="num">5</td></tr>
-    <tr><td>Active players</td><td>Bet in the last 7 days</td><td>Weekly plan, standard edition</td><td class="num">5</td></tr>
-    <tr><td>Lapsed 14&ndash;30 days</td><td>Last deposit or wager 14 to 30 days ago, 1+ deposit, not VIP</td><td>Reactivation: 10 free spins (Hub plan, Tuesdays)</td><td class="num">6</td></tr>
-    <tr><td>Lapsed 30&ndash;60 days &ndash; Medium + HOT</td><td>Last deposit or wager 30 to 60 days ago, v4 Medium or HOT, not VIP</td><td>Reactivation: 40% up to &euro;50 (Hub plan, Tuesdays)</td><td class="num">6</td></tr>
-    <tr><td>Lapsed 60&ndash;90 days &ndash; Medium + HOT</td><td>Last deposit or wager 60 to 90 days ago, v4 Medium or HOT, not VIP</td><td>Reactivation: 30% up to &euro;30 (Hub plan, Tuesdays)</td><td class="num">6</td></tr>
-    <tr><td>Inactive VIP</td><td>VIP label or net deposits &euro;1,500+, no session 30+ days (December campaign audience from Ops; v4 Bronze starts at &euro;1,000)</td><td>VIP reactivation</td><td class="num">5</td></tr>
-    <tr><td>Reactivation &ndash; not claimed</td><td>Received the offer, has not deposited with the code</td><td>Wednesday reminder</td><td class="num">6</td></tr>
-    <tr><td>v4 Dormant &ndash; Top 1%, 5%, 10%, 25%, Rest</td><td>No deposit and no wager in 90 days, banded on lifetime net deposits (five segments; entry floors at the 24 Nov snapshot: &euro;2,829, &euro;897, &euro;434, &euro;135, above &euro;0)</td><td>Lapsed 90+ days, valuable: 50% up to &euro;50 deposit offer (Hub plan, Tuesdays). &ldquo;Valuable&rdquo; = top bands, to confirm</td><td class="num">7</td></tr>
-    <tr><td>v4 Dormant &ndash; No net value</td><td>Dormant, lifetime withdrawals at or above deposits</td><td>Not targeted for win-back</td><td class="num">&mdash;</td></tr>
-    <tr><td>Reactivated</td><td>Churned, then returned in the last 7 days</td><td>Measurement only</td><td class="num">&mdash;</td></tr>
+    <tr><td>v4 Excluded &ndash; suppression</td><td>Always on</td><td>Any v4 exclusion label: fraud, multi-accounting, bonus abuse or jail, investigation, self-excluded or RG, cooling off, test, streamer</td><td>Excluded from every promotional send</td><td class="num">Top</td></tr>
+    <tr><td>New Registrations &ndash; Onboarding</td><td>Automated</td><td><code>registered</code> in the last 24 hours</td><td>Flow 1 entry</td><td class="num">1</td></tr>
+    <tr><td>Registered, not deposited (RND) &ndash; Day 1</td><td>Automated</td><td>Registered 1 day ago, <code>deposit_count</code> = 0</td><td>Day 1 email</td><td class="num">1</td></tr>
+    <tr><td>Registered, not deposited (RND) &ndash; Day 3</td><td>Automated</td><td>Registered 3 days ago, <code>deposit_count</code> = 0</td><td>Day 3 email</td><td class="num">1</td></tr>
+    <tr><td>Registered, not deposited (RND) &ndash; Day 7</td><td>Automated</td><td>Registered 7 days ago, <code>deposit_count</code> = 0</td><td>Day 7 email, then exit</td><td class="num">1</td></tr>
+    <tr><td>First deposit help &ndash; Finland (Pay N Play)</td><td>Automated</td><td>Registered, <code>deposit_count</code> = 0, <code>country</code> = FI, checked daily</td><td>First-deposit help email. CasinoVibes only</td><td class="num">1</td></tr>
+    <tr><td>First deposit help &ndash; Canada (Interac)</td><td>Automated</td><td>Registered, <code>deposit_count</code> = 0, <code>country</code> = CA, checked daily</td><td>First-deposit help email. Arcanebet only</td><td class="num">1</td></tr>
+    <tr><td>Registered Finland, not deposited</td><td>Automated</td><td>As above with <code>country</code> = FI</td><td>Flow 1b. CasinoVibes only</td><td class="num">1</td></tr>
+    <tr><td>v4 Non-purchaser</td><td>Ad hoc</td><td>No successful deposit on record, any registration date</td><td>First-deposit campaigns (conversion boost)</td><td class="num">3</td></tr>
+    <tr><td>1st Deposit made &ndash; Hour After</td><td>Automated</td><td><code>deposit</code> with <code>is_first_deposit</code></td><td>Bonus mechanics email</td><td class="num">2</td></tr>
+    <tr><td>v4 Early life &ndash; first week</td><td>Scheduled</td><td>First deposit in the last 7 days, consent, not on VIP watch</td><td>&ldquo;Your first week&rdquo; email, sent weekly</td><td class="num">2</td></tr>
+    <tr><td>v4 Early life &ndash; VIP watch</td><td>Ad hoc</td><td>First deposit under 30 days ago; run-rated net &euro;1k+ or first-day deposits &euro;250+ with positive net</td><td>VIP team list, account manager introduction. No automated promo</td><td class="num">2</td></tr>
+    <tr><td>First Time Depositors, No 2nd Deposit</td><td>Automated</td><td><code>deposit_count</code> = 1 for 3+ days</td><td>Second deposit nudge</td><td class="num">3</td></tr>
+    <tr><td>Deposited, No Play</td><td>Automated</td><td>Deposited, no bet in 48 hours</td><td>Flag for support, no email yet</td><td class="num">&mdash;</td></tr>
+    <tr><td>v4 Potential VIP &ndash; review</td><td>Ad hoc</td><td>30-day net deposits &euro;500+, not Bronze or above</td><td>Monday VIP review list</td><td class="num">4</td></tr>
+    <tr><td>v4 VIP tiers</td><td>Scheduled + ad hoc</td><td>Potential VIP to Platinum: Bronze &euro;1k&ndash;5k, Silver &euro;5k&ndash;10k, Gold &euro;10k&ndash;20k, Platinum &euro;20k+ on 90-day net deposits</td><td>Tuesday VIP deposit, VIP Newsletter, Christmas VIP emails</td><td class="num">4</td></tr>
+    <tr><td>VIP &ndash; active</td><td>Scheduled</td><td>Carries a VIP label (Bronze VIP to Platinum VIP), bet in the last 7 days</td><td>Weekly plan, VIP edition</td><td class="num">4</td></tr>
+    <tr><td>v4 Medium + HOT &ndash; NVIP</td><td>Scheduled + ad hoc</td><td>90-day net deposits &euro;50&ndash;500 (HOT = top 10% of Medium), active in the last 30 days, no VIP tier</td><td>Tuesday deposit boost, weekend email version 1</td><td class="num">4</td></tr>
+    <tr><td>v4 Very Low + Low &ndash; NVIP</td><td>Scheduled + ad hoc</td><td>90-day net deposits &euro;50 or less, active in the last 30 days, no VIP tier</td><td>Weekend email version 2</td><td class="num">5</td></tr>
+    <tr><td>Active players</td><td>Scheduled</td><td>Bet in the last 7 days</td><td>Weekly plan, standard edition</td><td class="num">5</td></tr>
+    <tr><td>Lapsed 14&ndash;30 days</td><td>Scheduled</td><td>Last deposit or wager 14 to 30 days ago, 1+ deposit, not VIP</td><td>Reactivation: 10 free spins (Hub plan, Tuesdays)</td><td class="num">6</td></tr>
+    <tr><td>Lapsed 30&ndash;60 days &ndash; Medium + HOT</td><td>Scheduled</td><td>Last deposit or wager 30 to 60 days ago, v4 Medium or HOT, not VIP</td><td>Reactivation: 40% up to &euro;50 (Hub plan, Tuesdays)</td><td class="num">6</td></tr>
+    <tr><td>Lapsed 60&ndash;90 days &ndash; Medium + HOT</td><td>Scheduled</td><td>Last deposit or wager 60 to 90 days ago, v4 Medium or HOT, not VIP</td><td>Reactivation: 30% up to &euro;30 (Hub plan, Tuesdays)</td><td class="num">6</td></tr>
+    <tr><td>Inactive VIP</td><td>Ad hoc</td><td>VIP label or net deposits &euro;1,500+, no session 30+ days (December campaign audience from Ops; v4 Bronze starts at &euro;1,000)</td><td>VIP reactivation</td><td class="num">5</td></tr>
+    <tr><td>Reactivation &ndash; not claimed</td><td>Automated</td><td>Received the offer, has not deposited with the code</td><td>Wednesday reminder</td><td class="num">6</td></tr>
+    <tr><td>v4 Dormant &ndash; Top 1%, 5%, 10%, 25%, Rest</td><td>Scheduled + ad hoc</td><td>No deposit and no wager in 90 days, banded on lifetime net deposits (five segments; entry floors at the 24 Nov snapshot: &euro;2,829, &euro;897, &euro;434, &euro;135, above &euro;0)</td><td>Lapsed 90+ days, valuable: 50% up to &euro;50 deposit offer (Hub plan, Tuesdays). &ldquo;Valuable&rdquo; = top bands, to confirm</td><td class="num">7</td></tr>
+    <tr><td>v4 Dormant &ndash; No net value</td><td>Reporting</td><td>Dormant, lifetime withdrawals at or above deposits</td><td>Not targeted for win-back</td><td class="num">&mdash;</td></tr>
+    <tr><td>Reactivated</td><td>Reporting</td><td>Churned, then returned in the last 7 days</td><td>Measurement only</td><td class="num">&mdash;</td></tr>
   </tbody>
 </table>
 </div>
