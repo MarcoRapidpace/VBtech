@@ -2,7 +2,7 @@
 
 Source for the value segments: VBtech's **Player Value Segmentation v4** (CasinoVibes, Metabase
 question 615, snapshot 24 November 2026). Lifecycle segments come from `journeys.html`.
-Build every segment once per brand with a `CV –` or `AB –` prefix.
+Built by Marco in the RapidPace BO, once per brand with a `CV –` or `AB –` prefix.
 
 **Arcanebet:** thresholds below are the CasinoVibes v4 values. Same bands on Arcanebet, and how
 CAD and NZD deposits convert to EUR, is being confirmed with VBtech. Build AB with these values
@@ -63,7 +63,7 @@ rules. If RapidPace filters cannot rank, use the fixed floors above and refresh 
 question 615 on the first Monday of each month.
 
 **Run-rate** = net so far ÷ max(days since first deposit, 7) × 90. Either a calculated field in
-RapidPace or a flag sent from Metabase; to agree with MJ.
+RapidPace or a flag sent from Metabase; check what the segment builder supports when building.
 
 ## Lifecycle segments
 

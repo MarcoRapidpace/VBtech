@@ -24,9 +24,9 @@ $10 minimum, 35× in 30 days, max bet $5 per spin / $0.50 per line, no crypto.
 | 4 | Last Reminder — Day 7 | — | `cv-no-deposit-day7.html` | |
 | 5 | Bonus Mechanics — 1h after deposit #1 | — | `cv-first-deposit-confirmed.html` | |
 | 6 | Promo Calendar Hand-off — Day 3 | — | `cv-second-deposit-nudge.html` | |
-| 7 | First Withdrawal — review + timing | — | *not written* | manual-withdrawal SLA |
-| 8 | Quiet 3 Days | — | *not written* | login event |
-| 9 | Weekly Newsletter | — | *not written* | game-tile refresh process |
+| 7 | First Withdrawal — review + timing | — | see #17, `cv-first-withdrawal.html` | manual-withdrawal SLA |
+| 8 | Quiet 3 Days | — | see #18, `cv-quiet-3-days.html` | login event |
+| 9 | Weekly Newsletter | — | `cv-new-games.html` (New Games Newsletter, weekly programmes below) | game-tile refresh process |
 
 ## CasinoVibes — Finland
 
