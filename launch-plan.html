@@ -303,8 +303,8 @@ h3.sub{font-size:1.2rem;margin-top:2.6rem}
       <p class="mark needs">Needs lifetime <code>deposit_count</code></p></li>
     <li class="stop"><span class="day">Day 23</span>
       <h4>Wagering window closing</h4>
-      <p>A week before the 30-day wagering deadline, for players with bonus funds still unwagered. It shows how much is left to turn over. Useful rather than promotional, and it protects the player from losing the balance to expiry.</p>
-      <p class="mark needs">Needs bonus wagering progress</p></li>
+      <p>Sent 23 days after the first deposit to players still holding a bonus balance. The 30 days runs from the bonus grant, which the feed does not carry, so the deposit date is the anchor instead: the grant can only be at or after the deposit, so the email always lands with at least a week to spare rather than after the balance has gone. Useful rather than promotional.</p>
+      <p class="mark ok">Runs on the deposit date and the bonus balance attribute</p></li>
   </ol>
 </section>
 
@@ -381,7 +381,7 @@ h3.sub{font-size:1.2rem;margin-top:2.6rem}
         <tr><td>1</td><td><code>deposit_count</code>, <code>withdrawal_count</code></td><td>Second deposit nudge, segments</td><td>Agreed as lifetime</td></tr>
         <tr><td>1</td><td>marketing consent per channel</td><td>Every send</td><td>To confirm</td></tr>
         <tr><td>2</td><td>daily wager aggregate</td><td>7-Day Vibes Rewards step</td><td>Not started</td></tr>
-        <tr><td>2</td><td>bonus wagering progress</td><td>Day 23 expiry warning</td><td>Not started</td></tr>
+        <tr><td>2</td><td><code>bonus_balance</code> on the profile</td><td>Day 23 expiry warning</td><td>Arriving today</td></tr>
         <tr><td>2</td><td>loyalty tier change</td><td>Early VIP recognition</td><td>Not started</td></tr>
         <tr><td>3</td><td>game rounds, sportsbook bets</td><td>Product segmentation, not launch</td><td>Explicitly out of the import</td></tr>
         <tr><td>3</td><td>Play Together and LuckyVibes participation</td><td>Later personalisation</td><td>Not started</td></tr>

@@ -76,6 +76,7 @@ RapidPace or a flag sent from Metabase; check what the segment builder supports 
 | Registered Finland, not deposited (CV only) | As above, country FI | Flow 1b | 1 |
 | 1st Deposit made – Hour After | `deposit` with `is_first_deposit` | Bonus mechanics email | 2 |
 | First Time Depositors, No 2nd Deposit | `deposit_count` = 1 for 3+ days | Second deposit nudge | 3 |
+| Bonus window closing | First deposit 23 days ago, `bonus_balance` > 0 | Day 23 expiry nudge. Anchored on the deposit because the feed carries no bonus grant date; the grant is never earlier, so the email is never late | 3 |
 | Deposited, No Play | Deposited, no bet in 48 hours | Support flag | — |
 | VIP – active | VIP label, bet in the last 7 days | Weekly plan VIP | 4 |
 | Active players | Bet in the last 7 days | Weekly plan standard | 5 |
@@ -93,6 +94,7 @@ RapidPace or a flag sent from Metabase; check what the segment builder supports 
 | Net deposits, every value tier | `deposit` and `withdrawal` events with amount, currency, EUR value, status (succeeded only), wallet type fiat/crypto |
 | Active / dormant | `wager` (or daily wager aggregate) with date; deposit date |
 | Early life, first-day rule | first deposit timestamp; deposits summed on the first-deposit day |
+| Day 23 bonus window | `bonus_balance` on the profile (already arriving). A bonus grant date would make it exact, but is not required |
 | Excluded | back-office labels as attributes (list above) |
 | VIP review, VIP – active | labels Bronze VIP, Silver VIP, Gold VIP, Platinum VIP; `AM – <name>` |
 | Lapsed and dormant | last login / session date |
