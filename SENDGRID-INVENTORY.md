@@ -30,7 +30,7 @@ Monday Featured Spins eligible / Monday Gift VIP credited (CV), Vibe of the Week
 
 ## Facts used in the RapidPace templates
 
-- Deposit deep link: CV `https://www.casinovibes.com/casino?deposit=true&bonus=CODE`,
+- Deposit deep link: CV `https://www.casinovibes.com/en/casino?deposit=true&bonus=CODE`,
   AB `https://www.arcanebet.com/en/casino?deposit=true&bonus=CODE`.
 - Senders: CV `support@promo.casinovibes.com` (VIP `vip@support.casinovibes.com`), AB `info@info.arcanebet.com`.
 - Merge fields in SendGrid: `{{ insert username 'default=there' }}`, `{{first_name}}`. Platform templates:
