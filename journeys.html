@@ -196,7 +196,7 @@ h1{font-size:25px;font-weight:800;text-align:center;margin:0 0 6px}
 
   <div class="section-title" id="journey">Player journey</div>
   <p class="intro" data-set="cv">Every automated send for CasinoVibes, with its trigger, timing and exit. Offer values in the reactivation flows are the December campaign from Ops and change each cycle. Promotions were checked against the live site on 7 December.</p>
-  <p class="intro" data-set="ab" hidden>Every automated send for Arcanebet, with its trigger, timing and exit. The calendar differs from CasinoVibes, so the two brands run separate schedules. Checked against the live site on 7 December.</p>
+  <p class="intro" data-set="ab" hidden>Every automated send for Arcanebet, with its trigger, timing and exit. The calendar differs from CasinoVibes, so the two brands run separate schedules. Checked against the live site on 7 December. Arcanebet keeps the flows as first proposed, so the two brands can be compared once CasinoVibes has run the new ones.</p>
 
   <!-- ============ CASINOVIBES MAP ============ -->
   <div data-set="cv">
@@ -212,17 +212,27 @@ h1{font-size:25px;font-weight:800;text-align:center;margin:0 0 6px}
           <div class="branch-tag no">No</div>
           <a class="node email" href="cv-welcome-day0.html"><span class="when">Day 0</span><span class="what">Welcome, one code</span><span class="hook">150% up to $150 (GREATVIBES) or €150 (GOODVIBES) + 50 spins</span><span class="src live">Verified on site</span></a>
           <div class="wire"><span>No deposit</span></div>
+          <div class="node email proposed"><span class="when">Day 0 · +2h</span><span class="what">Play Together</span><span class="hook">Play with the streamers, and LuckyVibes prizes. Offer and code restated</span></div>
+          <div class="wire"><span>No deposit</span></div>
+          <div class="node email proposed"><span class="when">Day 0 · +3h</span><span class="what">The games</span><span class="hook">Live casino, exclusives, jackpots, and the sportsbook. Offer and code restated</span></div>
+          <div class="wire"><span>No deposit</span></div>
+          <div class="node email proposed"><span class="when">Day 0 · +6h</span><span class="what">What you get back</span><span class="hook">Loyalty points into cash, &euro;1,000 a friend, and how deposits and payouts work. Offer and code restated</span></div>
+          <div class="wire"><span>No deposit</span></div>
           <a class="node email proposed" href="cv-no-deposit-day1.html"><span class="when">Day 1</span><span class="what">Bonus still unclaimed</span><span class="hook">Code restated, nothing new added</span></a>
           <div class="wire"><span>No deposit</span></div>
           <a class="node email" href="cv-no-deposit-day3.html"><span class="when">Day 3</span><span class="what">How to deposit</span><span class="hook">Method table from the live FAQ</span><span class="src live">Verified on site</span></a>
           <div class="wire"><span>No deposit</span></div>
           <a class="node email proposed" href="cv-no-deposit-day7.html"><span class="when">Day 7</span><span class="what">Last reminder</span><span class="hook">With and without the code</span></a>
+          <div class="wire"><span>Still no deposit</span></div>
+          <div class="node email proposed"><span class="when">By Day 14</span><span class="what">Something on us</span><span class="hook">A freebie on top of the welcome offer. Waiting on the offer from Amir and backoffice</span></div>
           <div class="wire"></div>
           <div class="node end">Joins the weekly plan audience</div>
         </div>
         <div class="branch">
           <div class="branch-tag yes">Yes · Finland</div>
           <a class="node email" href="cv-fi-welcome-day0.html"><span class="when">Day 0</span><span class="what">Welcome, no code, no bonus</span><span class="hook">Finnish players are excluded from the welcome offer</span><span class="src live">Verified on site</span></a>
+          <div class="wire"><span>No deposit</span></div>
+          <div class="node email proposed"><span class="when">Day 0 · +2h, +3h, +6h</span><span class="what">The same three USP emails</span><span class="hook">Play Together, the games, what you get back. No offer and no code, so they work as they are in Finnish</span></div>
           <div class="wire"><span>No deposit</span></div>
           <a class="node email" href="cv-fi-no-deposit-day3.html"><span class="when">Day 3</span><span class="what">Paying by bank, no card details</span><span class="hook">Method name still to confirm</span></a>
           <div class="wire"></div>
@@ -241,12 +251,48 @@ h1{font-size:25px;font-weight:800;text-align:center;margin:0 0 6px}
       <div class="node start"><span class="what">First real-money deposit</span><span class="hook">Event: <code>deposit</code> with <code>is_first_deposit</code></span></div>
       <div class="wire"><span>Wait 1 hour</span></div>
       <a class="node email" href="cv-first-deposit-confirmed.html"><span class="when">+1 hour</span><span class="what">How the bonus works</span><span class="hook">35× on bonus and free-spin winnings, 30 days, max bet €5</span><span class="src live">Verified on site</span></a>
+      <div class="wire"><span>The next day, balance or not</span></div>
+      <div class="node check">How did the first day go?</div>
+      <div class="branches">
+        <div class="branch">
+          <div class="branch-tag yes">Up</div>
+          <div class="node email proposed"><span class="when">Day 1</span><span class="what">What your winnings can do</span><span class="hook">Second-deposit offer still to be decided</span></div>
+        </div>
+        <div class="branch">
+          <div class="branch-tag no">Down</div>
+          <div class="node email proposed"><span class="when">Day 1</span><span class="what">Better terms on the next one</span><span class="hook">Second-deposit offer still to be decided</span></div>
+        </div>
+      </div>
       <div class="wire"><span>No second deposit</span></div>
       <a class="node email proposed" href="cv-second-deposit-nudge.html"><span class="when">Day 3</span><span class="what">What is running this week</span><span class="hook">Banner slot refreshed from the promo calendar</span></a>
             <div class="wire"><span>If a bonus balance remains</span></div>
       <div class="node email proposed"><span class="when">Day 23</span><span class="what">Your bonus window is closing</span><span class="hook">Counted from the first deposit, so it always lands with a week to spare. No offer</span></div>
+      <div class="wire"><span>Second deposit made</span></div>
+      <div class="node end">Exits to Flow 3 the same day</div>
+    </div>
+    <p class="map-note">Splitting Day 1 on how the first day went needs a check in RapidPace: the feed carries every bet and win, but we have to confirm a segment can read net position over a window rather than one event. Until that is confirmed, both branches get the same email.</p>
+  </div>
+
+  <div class="map-block">
+    <div class="map-label">Flow 3 · Second deposit to third</div>
+    <div class="flow">
+      <div class="node start"><span class="what">Second real-money deposit</span><span class="hook">Three deposits is the milestone that matters</span></div>
+      <div class="wire"><span>The next day</span></div>
+      <div class="node check">How did the second day go?</div>
+      <div class="branches">
+        <div class="branch">
+          <div class="branch-tag yes">Up</div>
+          <div class="node email proposed"><span class="when">Day 1</span><span class="what">What your winnings can do</span><span class="hook">Third-deposit offer still to be decided</span></div>
+        </div>
+        <div class="branch">
+          <div class="branch-tag no">Down</div>
+          <div class="node email proposed"><span class="when">Day 1</span><span class="what">Better terms on the next one</span><span class="hook">Third-deposit offer still to be decided</span></div>
+        </div>
+      </div>
+      <div class="wire"><span>No third deposit</span></div>
+      <div class="node email proposed"><span class="when">Day 3</span><span class="what">What is running this week</span><span class="hook">Same layout as the second-deposit nudge</span></div>
       <div class="wire"></div>
-      <div class="node end">Joins the weekly plan audience</div>
+      <div class="node end">Three deposits reached · joins the weekly plan audience</div>
     </div>
   </div>
 
@@ -292,7 +338,7 @@ h1{font-size:25px;font-weight:800;text-align:center;margin:0 0 6px}
         <a class="node email" href="cv-vip-reminder.html"><span class="when">Reminder</span><span class="what">Ends tomorrow night</span></a>
       </div>
     </div>
-    <p class="map-note">Offer values change each cycle. Every template carries the campaign values in an HTML comment at the top of the file.</p>
+    <p class="map-note">Offer values change each cycle. Every template carries the campaign values in an HTML comment at the top of the file. This December campaign is a placeholder: reactivation is being rebuilt tier by tier with Amir, starting from what has already worked. The Hub holds claims, deposits and NGR per code back to November, so that session starts from numbers.</p>
   </div>
 
   <div class="map-block">
@@ -302,6 +348,8 @@ h1{font-size:25px;font-weight:800;text-align:center;margin:0 0 6px}
         <div class="node check">Withdrawal approved</div>
         <div class="wire"><span>Immediately</span></div>
         <a class="node email" href="cv-withdrawal-approved.html"><span class="when">Service</span><span class="what">Your withdrawal is approved</span><span class="hook">Payout times by method · ignores marketing consent</span></a>
+        <div class="wire"><span>No new deposit since</span></div>
+        <div class="node email proposed"><span class="when">+3 days</span><span class="what">Ready for the next one?</span><span class="hook">Only to players who have not deposited since the withdrawal. Marketing consent applies</span></div>
       </div>
       <div class="trigger">
         <div class="node check">No login for 3 days, has deposited</div>
@@ -795,6 +843,21 @@ h1{font-size:25px;font-weight:800;text-align:center;margin:0 0 6px}
 
 <div class="section-title" id="open">Open before launch</div>
 <div class="ask">
+  <div><div>
+    <h4>What is the second-deposit offer, and do we try asking without one first?</h4>
+    <p>Flow 2 has no offer behind it. Running an organic ask against an offer on the same segment tells us whether the bonus is buying anything we would not get anyway.</p>
+    <span class="who">Amir &amp; backoffice</span>
+  </div></div>
+  <div><div>
+    <h4>What is the Day 14 freebie for players who never deposit?</h4>
+    <p>The last reminder in Flow 1 needs something on top of the welcome offer. Nothing is defined, so the email cannot be written.</p>
+    <span class="who">Amir &amp; backoffice</span>
+  </div></div>
+  <div><div>
+    <h4>Can a segment read whether a player is up or down over a window?</h4>
+    <p>The feed carries every bet and win, so the data is there. What we have not confirmed is whether RapidPace can segment on net position across a period rather than on a single event. The won and lost split in Flows 2 and 3 depends on it.</p>
+    <span class="who">RapidPace CRM</span>
+  </div></div>
   <div><div>
     <h4>Is there a Finland welcome offer, or is the market genuinely bonus-free?</h4>
     <p>Decides whether the Finland track gets built at all. It blocks the largest single piece of copy work.</p>
