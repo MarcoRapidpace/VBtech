@@ -100,6 +100,19 @@ RapidPace or a flag sent from Metabase; check what the segment builder supports 
 | Lapsed and dormant | last login / session date |
 | All promo sends | per-channel marketing consent |
 
+## Sportsbook settlement values (confirmed by Olek, 17 Dec)
+
+VBtech's logs carry four `bet` values on settlements. They map to the RapidPace Sportsbook event like this:
+
+| VBtech `bet` | Sent to RapidPace as | Notes |
+|---|---|---|
+| `lost` | Settlement, `settlement_type` Lost, amount 0 | 4,199 on CasinoVibes, 227 on Arcanebet in the logs |
+| `won` | Settlement, `settlement_type` Won | 1,286 on CasinoVibes, 140 on Arcanebet. Half-won and half-lost are not distinguished by VBtech, so they arrive as `won`. The amount on the event is the real payout |
+| `cashout` | Settlement with `is_cashout` true | Amount is what the player was paid out. 133 on CasinoVibes, 6 on Arcanebet |
+| `refund` | Settlement, `settlement_type` Refunded | 18 on CasinoVibes, 4 on Arcanebet |
+
+There is no `void` value. Segments and results use the amount on the event, not stake times odds, so half-won and cash-out payouts stay correct.
+
 ## Count
 
 36 segment definitions as listed here (RND split into three days, the four VIP tiers built
