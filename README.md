@@ -13,6 +13,7 @@ migrated platform and the brand designs land.
 |---|---|
 | [`index.html`](index.html) | CasinoVibes — player journey map and template library |
 | [`arcanebet.html`](arcanebet.html) | Arcanebet — player journey map and template library |
+| [`tools-schemacheck.py`](tools-schemacheck.py) | Checks a VBtech feed export against what the CRM needs. `describe` prints the observed shape, `check` runs the assertions |
 | [`INTEGRATION.md`](INTEGRATION.md) | Olek's data feed: the numbered priority list, what is live in production, what the backfill covers, open questions, and the affiliate thread MJ owns |
 | [`launch-plan.html`](launch-plan.html) | Launch plan: sequencing, integration requirements, event phasing, open decisions, measurement |
 | [`journeys.html`](journeys.html) | Journeys and flows, per brand: journey maps, weekly calendar, template library, player segments, sending rules, measurement, open questions |
