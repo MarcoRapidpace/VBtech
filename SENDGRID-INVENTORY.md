@@ -34,11 +34,22 @@ Monday Featured Spins eligible / Monday Gift VIP credited (CV), Vibe of the Week
   AB `https://www.arcanebet.com/en/casino?deposit=true&bonus=CODE`.
 - Senders: CV `support@promo.casinovibes.com` (VIP `vip@support.casinovibes.com`), AB `info@info.arcanebet.com`.
 - From name on the CasinoVibes sends reads `CasinoVibes`, capitalised. Arcanebet should follow with `Arcanebet`.
-- **Reply-to is `cs@vbtech.ai` on every send, both brands** (Marco, 18 Dec). In RapidPace this is set per campaign
-  at Step 1, in Reply to Email and Reply to Name, so it has to be filled in on each send rather than inherited.
-  Settled on 18 Dec: the "Send an email" link in the "Need a hand?" panel now points at `cs@vbtech.ai` on all
-  66 templates that carry one, so a reply and a click land in the same inbox. The brand addresses
-  `support@casinovibes.com` and `contact@arcanebet.com` are no longer used in any template.
+- **Four address slots, and three of them differ by brand.** Settled with Marco on 18 Dec after checking two
+  live SendGrid sends (CV VIP `56ec567f`, AB non-promo `d0e9441b`):
+  | slot | CasinoVibes | Arcanebet |
+  |---|---|---|
+  | From, on the sender ID | `support@promo.casinovibes.com` (VIP `vip@support.casinovibes.com`) | `info@info.arcanebet.com` |
+  | "add to your contacts" line in the footer | same as From | same as From |
+  | "Send an email" link in the body | `support@casinovibes.com` | `contact@arcanebet.com` |
+  | Reply-to | `cs@vbtech.ai` | `cs@vbtech.ai` |
+  The `promo.` and `info.` subdomains exist so bulk mail does not burn the main domain. **They are sending
+  identities, not inboxes**: never put one behind a mailto. The two in the third row are what both live site
+  footers publish as support, so a player writing to one reaches a person and sees the brand that mailed them.
+  Reply-to is the only slot a single VBtech address belongs in, because the player never sees it. It is set per
+  campaign in RapidPace at Step 1, in Reply to Email and Reply to Name, so it has to be filled in on every send
+  rather than inherited.
+- The SendGrid footers carry a whitelist line, "Add <From address> to your contacts so our offers reach your
+  inbox". None of our 68 templates has one. Worth adding on a new sending domain, waiting on Amir.
 - Merge fields in SendGrid: `{{ insert username 'default=there' }}`, `{{first_name}}`. Platform templates:
   `{{username}}`, `{{bonusName}}`, `{{bonusAmount}}`, `{{bonusCurrencyCode}}`.
 - Loyalty Club update (in the Dec boosts): coins up to 5x faster, 3x wagering on coin bonuses (was 5x).
