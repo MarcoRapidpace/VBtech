@@ -110,3 +110,22 @@ bare, since the provider tournaments run on both brands. What it lacks is its ow
 
 To use the banners in emails, someone needs to share the file with edit or dev access, or
 export the frames.
+
+## Language variations: which version is the base
+
+The variation in RapidPace keys off the **profile** attribute `urm_site_language`, not off any column in
+an uploaded send list. The stored values are lowercase ISO codes, and the account currently holds ten of
+them: `bg`, `cs`, `el`, `en`, `es`, `fi`, `fr`, `it`, `it-IT`, `nb`. Bogdan's export has a separate
+`Language` column in capitals (`FI` / `EN`); that column is his query's own formatting and has nothing to
+do with the matching, so the two are independent and the capitals are not a mismatch.
+
+The base template is the fallback. Every recipient whose `urm_site_language` is not an exact match for a
+variation gets the base. On 18 December the CasinoVibes list ran 1,416 FI against 318 EN, which is a strong
+argument for writing the Finnish version first. It is **not** an argument for making Finnish the base: the
+318 are spread across Sweden, Norway, New Zealand, Canada, Cyprus, Ireland and Mexico, and with ten
+language codes in the account, anyone who is `nb` or `sv` or carries no value at all would fall through to
+Finnish.
+
+So: **author Finnish first, keep English as the base.** The build order changes, the fallback does not.
+Making Finnish the base is only safe if every non-Finnish recipient is guaranteed to carry `en` explicitly,
+which is not true today.
