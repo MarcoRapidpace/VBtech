@@ -14,6 +14,11 @@
   img { -ms-interpolation-mode:bicubic; border:0; outline:none; text-decoration:none; }
   body { margin:0 !important; padding:0 !important; width:100% !important; background:#03242A; }
   a { color:#FFB960; }
+  /* Stop Gmail, Apple Mail and Outlook from auto-linking the licence address.
+     The address is plain text in the source; these clients detect it and restyle it
+     as a tappable link. These rules force it back to inherited footer styling. */
+  a[x-apple-data-detectors] { color:inherit !important; text-decoration:none !important; font-size:inherit !important; font-family:inherit !important; font-weight:inherit !important; line-height:inherit !important; pointer-events:none !important; }
+  .aBn, .aQJ, .adN, .aKx { color:inherit !important; text-decoration:none !important; border-bottom:0 !important; font-size:inherit !important; font-family:inherit !important; font-weight:inherit !important; line-height:inherit !important; cursor:default !important; }
   /* Mobile. The CRM applies its own compiled mobile stylesheet when sending or
      previewing in the platform; these rules are added so the file also renders
      correctly opened on its own (e.g. GitHub Pages). Purely additive. */
