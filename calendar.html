@@ -111,6 +111,12 @@ html[data-theme="ab"] .bchip.ab{background:rgba(255,185,96,.14);color:#FFB960;bo
 .fval{font-size:13.5px;line-height:1.55}
 .panel .btns{margin-top:20px}
 .panel .btn{padding:8px 16px;font-size:12.5px}
+
+.prevhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:15px 0 8px;flex-wrap:wrap}
+.prevbox{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;position:relative}
+.prevbox iframe{border:0;display:block;transform-origin:0 0;background:#fff}
+.prevnote{font-size:11.5px;color:var(--dim);margin:7px 0 0}
+.prevtoggle .chip{font-size:12px;padding:4px 11px}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .18s;z-index:40}
 .scrim.on{opacity:1;pointer-events:auto}
 
@@ -226,6 +232,21 @@ function renderLib(){
   document.getElementById("n-lib").textContent = n;
 }
 
+
+let previewSrc = "";
+function setPreview(w){
+  const box = document.getElementById("prevbox");
+  const fr  = document.getElementById("prevframe");
+  if (!box || !fr) return;
+  const avail = box.clientWidth || 418;
+  const scale = Math.min(1, avail / w);
+  const h = w === 390 ? 760 : 700;
+  fr.style.width  = w + "px";
+  fr.style.height = h + "px";
+  fr.style.transform = "scale(" + scale + ")";
+  box.style.height = Math.round(h * scale) + "px";
+  if (fr.getAttribute("src") !== previewSrc) fr.setAttribute("src", previewSrc);
+}
 function openPanel(i){
   const s = SENDS[i];
   document.getElementById("panelbody").innerHTML =
@@ -239,7 +260,21 @@ function openPanel(i){
     '<div class="flabel">Bonus cost</div><div class="fval">'+s.cost+'</div>' +
     '<div class="flabel">Measure</div><div class="fval">'+s.measure+'</div>' +
     '<div class="flabel">Template</div>' +
-    '<div class="btns">'+s.tmpl.map(t=>'<a class="btn'+(t[0]==="English"?" pri":"")+'" href="'+BASE+t[1]+'" target="_blank" rel="noopener">'+t[0]+'</a>').join("")+'</div>';
+    '<div class="btns">'+s.tmpl.map((t,n)=>'<a class="btn'+(n===0?" pri":"")+'" href="'+BASE+t[1]+'" target="_blank" rel="noopener">'+t[0]+'</a>').join("")+'</div>' +
+    '<div class="prevhead"><span class="flabel" style="margin:0">Preview</span>' +
+      '<span class="chipset prevtoggle" id="prevtoggle">' +
+        '<button class="chip" data-w="600" aria-pressed="true">Desktop</button>' +
+        '<button class="chip" data-w="390" aria-pressed="false">Mobile</button>' +
+      '</span></div>' +
+    '<div class="prevbox" id="prevbox"><iframe id="prevframe" title="Email preview" loading="lazy"></iframe></div>' +
+    '<p class="prevnote">Scaled down to fit. Open the template above to see it full size.</p>';
+  previewSrc = BASE + s.tmpl[0][1];
+  setPreview(600);
+  document.getElementById("prevtoggle").addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    [...e.currentTarget.querySelectorAll(".chip")].forEach(c => c.setAttribute("aria-pressed", String(c === b)));
+    setPreview(+b.dataset.w);
+  });
   document.getElementById("panel").classList.add("open");
   document.getElementById("panel").setAttribute("aria-hidden","false");
   document.getElementById("scrim").classList.add("on");
