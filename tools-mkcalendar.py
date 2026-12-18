@@ -357,7 +357,7 @@ SENDS = [
       why="Players must press Join on each day's page before playing, so a daily reminder of that day's mission drives participation. No extra bonus",
       when="Sat 19 Dec, 11:00 CET",
       measure="Daily joiners and completions per mission",
-      tmpl=[("English","cv-12days-day6.html")],
+      tmpl=[("English","cv-12days-day6.html"),("Suomi","cv-12days-day6-fi.html")],
       crm=[("Template 7504","https://app.rapidpacecrm.com/kti6tdgacg/templates/email/7504")]),
  dict(brand="cv", date="Sat 19 Dec", time="16:30", group="THIS WEEK",
       name="Loyalty Club + Refer a Friend",
