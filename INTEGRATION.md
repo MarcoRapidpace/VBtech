@@ -70,12 +70,31 @@ deposit date instead.
    rather than on the event, a player who self-excludes in the morning can still
    sit in a mailable segment that afternoon. Tolerable while sends are built and
    fired by hand; not once journeys run themselves. Ask which it is.
-2. **Rollbacks.** Two of the five Hub88 samples are `rollback`, and one carries
-   `reference_transaction_uuid` pointing at the `transaction_uuid` of a settlement
-   in another sample, so a rollback reverses a settlement already sent. The agreed
-   mapping (17 Dec) covers lost, won, cashout and refund but not this. If rollbacks
-   do not reach us, wagering and payout totals drift upward and the value tiers
-   drift with them.
+2. **Rollbacks.** The five Hub88 payloads Olek sent in Slack are all one round.
+   The raw files are not kept here: they carry a live player id, a session token
+   and a wallet balance, and this repo is served publicly. Ask Olek for them again
+   if they are needed. What they show, with transaction ids shortened:
+
+   | when | event | txn | amount | reverses |
+   |---|---|---|---|---|
+   | 6 Dec 19:27 | `bet`, combo at coefficient 26.35 | `4db66c48` | 1400000 (&euro;14.00 stake) | |
+   | 7 Dec 02:27 | `win` carrying `bet: lost` | `ea861b37` | 0 | the bet |
+   | 7 Dec 10:30:03.651 | `rollback` | `96c26961` | none | the Lost settlement |
+   | 7 Dec 10:30:03.770 | `win` carrying `bet: won` | `30b7e21d` | 36890000 (&euro;368.90) | the bet |
+   | 7 Dec 10:39 | `rollback` | `23a73769` | none | the Won settlement |
+
+   Settled Lost, corrected to Won a tenth of a second after the Lost was pulled
+   back, then that Won reversed nine minutes later. A settlement dispute.
+
+   Under the 17 Dec mapping RapidPace receives the two settlements and neither
+   rollback, so the player lands on our side with a &euro;368.90 win they were never
+   paid, on a round that is currently unsettled. Two of the five samples Olek chose
+   to send are rollbacks, so this is not a rare shape.
+
+   **Amount scale.** 1400000 is &euro;14.00 and 36890000 is &euro;368.90, and
+   14 &times; 26.35 = 368.90 confirms it: Hub88 amounts are in hundred-thousandths
+   of the currency unit. Worth confirming the mapping divides by 100,000, since the
+   alternative readings are &euro;1,400 and &euro;368,900.
 3. **Which language field is authoritative.** Re-measured on 18 Dec and the
    field is in better shape than first reported. On the 1,690-row production
    export: `urm_site_language` is filled on 1,689 rows, `site_language` on 877,
