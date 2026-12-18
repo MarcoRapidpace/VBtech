@@ -33,6 +33,13 @@ Monday Featured Spins eligible / Monday Gift VIP credited (CV), Vibe of the Week
 - Deposit deep link: CV `https://www.casinovibes.com/en/casino?deposit=true&bonus=CODE`,
   AB `https://www.arcanebet.com/en/casino?deposit=true&bonus=CODE`.
 - Senders: CV `support@promo.casinovibes.com` (VIP `vip@support.casinovibes.com`), AB `info@info.arcanebet.com`.
+- From name on the CasinoVibes sends reads `CasinoVibes`, capitalised. Arcanebet should follow with `Arcanebet`.
+- **Reply-to is `cs@vbtech.ai` on every send, both brands** (Marco, 18 Dec). In RapidPace this is set per campaign
+  at Step 1, in Reply to Email and Reply to Name, so it has to be filled in on each send rather than inherited.
+  Note the mismatch to check with Amir: the templates tell players to write to `support@casinovibes.com` and
+  `contact@arcanebet.com` in the "Need a hand?" panel, while a plain reply lands in `cs@vbtech.ai`. Either the
+  brand inboxes are monitored and the reply-to should be brand-specific, or they are not and the panel should
+  point at `cs@vbtech.ai` instead. One of the two is wrong on 68 templates.
 - Merge fields in SendGrid: `{{ insert username 'default=there' }}`, `{{first_name}}`. Platform templates:
   `{{username}}`, `{{bonusName}}`, `{{bonusAmount}}`, `{{bonusCurrencyCode}}`.
 - Loyalty Club update (in the Dec boosts): coins up to 5x faster, 3x wagering on coin bonuses (was 5x).
