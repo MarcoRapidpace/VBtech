@@ -1,6 +1,6 @@
 import re, glob, json
 
-BASE = "https://marcorapidpace.github.io/VBtech/"
+BASE = ""   # relative: works on GitHub Pages and inside the Claude artifact (sandbox blocks cross-origin iframes)
 
 def title(f):
     s = open(f, encoding='utf-8').read()
@@ -10,15 +10,15 @@ def title(f):
 SENDS = [
  dict(brand="cv", date="Fri 18 Dec", time="16:30", group="THIS WEEK",
       name="Penguin King Weekend Tournament",
-      status="In RapidPace &middot; 7481", scls="ready", cost="&asymp; &euro;0",
+      status="In RapidPace &middot; 7481 EN + 7502 FI", scls="ready", cost="&asymp; &euro;0",
       who="Marketing consent and a deposit in the last 90 days, or a current VIP label &middot; 1,734 players on Bogdan's list of 18 Dec. Language FI 1,416 and EN 318",
       what="No bonus. Every &euro;1 wagered in the tournament games is one point, the top ten share &euro;1,000 in bonus money with 1&times; wagering",
       why="Drive weekend play without spending bonus budget. Same tournament runs on both brands",
       when="Fri 18 Dec, 16:30 CET. Tournament window Fri 12:00 to Sun 23:59 CET",
       measure="Weekend wagering and tournament entries against the Hacksaw weekend of 11 Dec",
       tmpl=[("English","cv-adhoc-18dec.html"),("Suomi","cv-adhoc-18dec-fi.html")],
-      crm=[("Template 7481","https://app.rapidpacecrm.com/kti6tdgacg/templates/email/7481"),
-           ("Finnish variation","https://app.rapidpacecrm.com/kti6tdgacg/templates/email/7481?isMulti=true&attribute_id=7484&isAttribute=yes")]),
+      crm=[("English &middot; 7481","https://app.rapidpacecrm.com/kti6tdgacg/templates/email/7481"),
+           ("Suomi &middot; 7502","https://app.rapidpacecrm.com/kti6tdgacg/templates/email/7502")]),
  dict(brand="ab", date="Fri 18 Dec", time="16:30", group="THIS WEEK",
       name="Penguin King Weekend Tournament",
       status="In RapidPace &middot; 7498", scls="ready", cost="&asymp; &euro;0",
