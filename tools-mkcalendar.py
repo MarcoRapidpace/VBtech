@@ -7,74 +7,393 @@ def title(f):
     m = re.search(r'<title>(.*?)</title>', s, re.S)
     return m.group(1).strip() if m else f
 
+SHELL = r"""<!DOCTYPE html>
+<html lang="en" data-theme="cv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Send calendar — CasinoVibes &amp; Arcanebet</title>
+<meta name="description" content="Every CasinoVibes and Arcanebet CRM send by date, with the brief and a link to preview each template.">
+<style>
+*{box-sizing:border-box}
+/* neutral, both brands */
+:root{
+ --bg:#14161A; --panel:#1C1F24; --panel2:#23272E; --line:#2E333B; --line2:#3C424C;
+ --ink:#F2F3F5; --mid:#A3A9B4; --dim:#6E7480;
+ --accent:#8EA0B8; --onaccent:#14161A; --accentsoft:rgba(142,160,184,.14);
+ --cv:#FF4F00; --ab:#2FB3C4;
+ --ok:#4ADE80; --okbg:rgba(74,222,128,.13); --okline:rgba(74,222,128,.32);
+ --warn:#E8A33D; --warnbg:rgba(232,163,61,.14); --warnline:rgba(232,163,61,.35);
+ --bad:#F87171; --badbg:rgba(248,113,113,.13); --badline:rgba(248,113,113,.32);
+ --shadow:0 1px 2px rgba(0,0,0,.4);
+}
+/* CasinoVibes */
+html[data-theme="cv"]{
+ --bg:#F5F7FB; --panel:#FFFFFF; --panel2:#F5F7FB; --line:#DDE0F4; --line2:#C9CEE6;
+ --ink:#242540; --mid:#38404C; --dim:#7A889D;
+ --accent:#FF4F00; --onaccent:#FFFFFF; --accentsoft:rgba(255,79,0,.10);
+ --ok:#1F7A4D; --okbg:rgba(31,122,77,.10); --okline:rgba(31,122,77,.30);
+ --warn:#9A6400; --warnbg:rgba(232,163,61,.14); --warnline:rgba(154,100,0,.30);
+ --bad:#B4231F; --badbg:rgba(180,35,31,.09); --badline:rgba(180,35,31,.28);
+ --shadow:0 1px 2px rgba(36,37,64,.06);
+}
+/* Arcanebet */
+html[data-theme="ab"]{
+ --bg:#03242A; --panel:#07424C; --panel2:#052F37; --line:#095965; --line2:#0C6E7D;
+ --ink:#FFFFFF; --mid:#B9D2D7; --dim:#8FB0B7;
+ --accent:#FFB960; --onaccent:#042B32; --accentsoft:rgba(255,185,96,.12);
+ --ok:#6EE7A8; --okbg:rgba(110,231,168,.12); --okline:rgba(110,231,168,.30);
+ --warn:#FFB960; --warnbg:rgba(255,185,96,.14); --warnline:rgba(255,185,96,.35);
+ --bad:#FF9B8A; --badbg:rgba(255,155,138,.12); --badline:rgba(255,155,138,.30);
+ --shadow:0 1px 2px rgba(0,0,0,.3);
+}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+ font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;
+ font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;transition:background .18s,color .18s}
+a{color:inherit}
+.wrap{display:flex;min-height:100vh}
+
+.side{width:208px;flex:0 0 208px;border-right:1px solid var(--line);padding:22px 0 24px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.mark{display:flex;align-items:center;gap:8px;padding:0 20px 20px;font-size:16px;font-weight:700}
+.dot{width:8px;height:8px;border-radius:2px;display:inline-block}
+.side nav{display:flex;flex-direction:column;gap:1px;padding:0 10px}
+.side nav a{display:block;padding:8px 10px;border-radius:7px;font-size:13.5px;color:var(--mid);text-decoration:none}
+.side nav a:hover{background:var(--panel2);color:var(--ink)}
+.side nav a.on{background:var(--panel2);color:var(--ink);font-weight:600}
+.side nav a .n{float:right;color:var(--dim);font-size:12px}
+.sidefoot{margin-top:auto;padding:18px 20px 0;font-size:11.5px;line-height:1.6;color:var(--dim)}
+
+.main{flex:1;min-width:0;padding:20px 26px 60px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.chipset{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:3px}
+.chip{border:0;background:transparent;color:var(--mid);font:inherit;font-size:13px;padding:5px 13px;border-radius:7px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.chip:hover{color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--panel);color:var(--ink);font-weight:600;box-shadow:var(--shadow)}
+h1{font-size:21px;font-weight:700;margin:0 0 8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{font-size:11.5px;font-weight:500;color:var(--mid);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:3px 9px}
+.lede{color:var(--mid);font-size:13.5px;margin:0 0 6px;max-width:74ch}
+.lede.small{font-size:12.5px;margin-bottom:20px;color:var(--dim)}
+
+/* week grid */
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;align-items:start}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;min-height:120px}
+.colhead{display:flex;align-items:baseline;justify-content:space-between;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+.colhead .cnt{color:var(--line2);font-weight:600}
+.ev{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--line2);border-radius:9px;padding:10px 11px;margin-bottom:9px;cursor:pointer;color:inherit;font:inherit}
+.ev:hover{border-color:var(--accent)}
+.ev.ready{border-left-color:var(--ok)}
+.ev.prep{border-left-color:var(--warn)}
+.ev.blocked{border-left-color:var(--bad)}
+.ev .top{display:flex;align-items:center;gap:7px;margin-bottom:6px;flex-wrap:wrap}
+.ev .nm{display:block;font-size:13px;font-weight:600;line-height:1.35;margin:0 0 7px}
+.ev .sub{font-size:11.5px;color:var(--dim)}
+.ev .pill{display:inline-block;max-width:100%;white-space:normal}
+.bchip{font-size:10px;font-weight:700;letter-spacing:.04em;border-radius:4px;padding:2px 7px;white-space:nowrap}
+.bchip.cv{background:rgba(255,79,0,.15);color:#FF7B3D;border:1px solid rgba(255,79,0,.4)}
+.bchip.ab{background:rgba(47,179,196,.15);color:#5CCBD9;border:1px solid rgba(47,179,196,.4)}
+html[data-theme="cv"] .bchip.cv{background:rgba(255,79,0,.12);color:#C33C00;border-color:rgba(255,79,0,.35)}
+html[data-theme="ab"] .bchip.ab{background:rgba(255,185,96,.14);color:#FFB960;border-color:rgba(255,185,96,.4)}
+.vip{font-size:10px;font-weight:700;color:var(--warn);border:1px solid var(--warnline);border-radius:4px;padding:1px 5px}
+.pill{font-size:11px;font-weight:600;border-radius:6px;padding:2px 9px;white-space:nowrap;display:inline-block}
+.pill.ready{background:var(--okbg);color:var(--ok);border:1px solid var(--okline)}
+.pill.prep{background:var(--warnbg);color:var(--warn);border:1px solid var(--warnline)}
+.pill.blocked{background:var(--badbg);color:var(--bad);border:1px solid var(--badline)}
+
+.grouplabel{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);margin:22px 0 7px}
+.grouplabel .n{color:var(--line2);margin-left:5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 20px}
+.librow{display:flex;align-items:center;gap:12px;padding:9px 10px;margin:0 -10px;border-radius:8px;border:1px solid transparent}
+.librow:hover{background:var(--panel2);border-color:var(--line)}
+.librow .s{flex:1 1 auto;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btns{display:flex;gap:6px;flex:0 0 auto;flex-wrap:wrap}
+.btn{font-size:11.5px;font-weight:600;text-decoration:none;border-radius:6px;padding:4px 12px;border:1px solid var(--line2);color:var(--mid);background:var(--panel2);white-space:nowrap}
+.btn:hover{border-color:var(--accent);color:var(--ink)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--onaccent)}
+.btn.pri:hover{opacity:.88;color:var(--onaccent)}
+
+.panel{position:fixed;top:0;right:0;width:470px;max-width:100%;height:100vh;background:var(--panel);border-left:1px solid var(--line);
+ padding:22px 26px 60px;overflow-y:auto;transform:translateX(100%);transition:transform .18s ease;z-index:50}
+.panel.open{transform:none}
+.panel .close{position:absolute;top:16px;right:20px;background:none;border:0;color:var(--mid);font:inherit;font-size:13px;cursor:pointer}
+.panel h2{font-size:16px;font-weight:700;margin:0 0 6px;padding-right:50px}
+.panelmeta{font-size:12.5px;color:var(--mid);margin-bottom:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.flabel{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);margin:15px 0 3px}
+.fval{font-size:13.5px;line-height:1.55}
+.panel .btns{margin-top:20px}
+.panel .btn{padding:8px 16px;font-size:12.5px}
+
+.prevhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:15px 0 8px;flex-wrap:wrap}
+.prevbox{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;position:relative}
+.prevbox iframe{border:0;display:block;transform-origin:0 0;background:#fff}
+.prevnote{font-size:11.5px;color:var(--dim);margin:7px 0 0}
+.prevtoggle .chip{font-size:12px;padding:4px 11px}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .18s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+
+@media(max-width:860px){
+ .side{display:none}
+ .main{padding:16px 14px 60px}
+ .week{grid-template-columns:1fr}
+ .librow{flex-wrap:wrap}
+ .librow .s{flex:1 1 100%;white-space:normal}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside class="side">
+  <div class="mark"><span class="dot" style="background:var(--ab)"></span><span class="dot" style="background:var(--cv)"></span>Send calendar</div>
+  <nav>
+    <a class="on" href="#week">This week <span class="n" id="n-week"></span></a>
+    <a href="#library">Template library <span class="n" id="n-lib"></span></a>
+    <a href="journeys.html#cv">Journeys &amp; flows</a>
+    <a href="launch-plan.html">Launch plan</a>
+    <a href="casinovibes.html">CasinoVibes library</a>
+    <a href="arcanebet.html">Arcanebet library</a>
+  </nav>
+  <div class="sidefoot">Previews only. Nothing here sends email or changes a live setting. Figures come from the CRM Hub and from Bogdan's send lists.</div>
+</aside>
+
+<main class="main">
+  <div class="chips">
+    <div class="chipset" id="brandchips">
+      <button class="chip" data-brand="all" aria-pressed="false">All brands</button>
+      <button class="chip" data-brand="cv" aria-pressed="true"><span class="dot" style="background:var(--cv)"></span>CasinoVibes</button>
+      <button class="chip" data-brand="ab" aria-pressed="false"><span class="dot" style="background:var(--ab)"></span>Arcanebet</button>
+    </div>
+    <div class="chipset" id="statechips">
+      <button class="chip" data-state="all" aria-pressed="true">All</button>
+      <button class="chip" data-state="ready" aria-pressed="false">Ready</button>
+      <button class="chip" data-state="prep" aria-pressed="false">Needs preparation</button>
+      <button class="chip" data-state="blocked" aria-pressed="false">Blocked</button>
+    </div>
+  </div>
+
+  <h1 id="week">This week <span class="tag">Previews only &ndash; nothing is sent</span></h1>
+  <p class="lede">18 to 20 December. Every send with its brief as it stands in the CRM Hub, and a button that opens the template exactly as a player will receive it.</p>
+  <p class="lede small">Click a card for the full brief. Merge tags such as <code>{{username}}</code> stay unresolved in a preview, and the unsubscribe link only works once the send is attached to a Subscription in RapidPace. Earlier days of the week, with their results, are in the Hub.</p>
+  <div class="week" id="sends"></div>
+
+  <h1 id="library" style="margin-top:34px">Template library</h1>
+  <p class="lede small">Everything built so far, grouped by where it sits in the journey. Suomi and EUR are language and currency variations of the same template, not separate emails.</p>
+  <div id="lib"></div>
+</main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="panel" aria-hidden="true">
+  <button class="close" id="close">&times; Close</button>
+  <div id="panelbody"></div>
+</aside>
+
+<script>
+const BASE = "{{BASE}}";
+const BUILD = "{{BUILD}}";   // cache buster, bumped on every rebuild
+// Templates are shown from preview/, whose copies carry image paths the Claude
+// artifact can serve. The originals for pasting into RapidPace are in the repo root.
+const PREV = BASE + "preview/";
+const SENDS = {{SENDS}};
+const LIB = {{LIB}};
+const BRANDNAME = {cv:"CasinoVibes", ab:"Arcanebet"};
+let fBrand = "cv", fState = "all";
+
+function vlabel(f){
+  if (/-fi\.html$|^cv-fi-/.test(f)) return "Suomi";
+  if (/-eur\.html$/.test(f)) return "EUR";
+  if (/-a\.html$/.test(f)) return "A";
+  if (/-b\.html$/.test(f)) return "B";
+  return "View";
+}
+function btn(f, pri){
+  const l = vlabel(f);
+  return '<a class="btn'+((pri && l==="View")?" pri":"")+'" href="'+PREV+f+'?b='+BUILD+'" target="_blank" rel="noopener">'+l+'</a>';
+}
+
+function renderSends(){
+  const list = SENDS.filter(s => (fBrand==="all"||s.brand===fBrand) && (fState==="all"||s.scls===fState));
+  document.getElementById("n-week").textContent = list.length;
+  const days = [];
+  SENDS.forEach(s => { if (!days.includes(s.date)) days.push(s.date); });
+  const html = days.map(d => {
+    const items = list.filter(s => s.date === d);
+    return '<div class="col"><div class="colhead"><span>'+d+'</span><span class="cnt">'+items.length+'</span></div>' +
+      (items.length ? items.map(s =>
+        '<button class="ev '+s.scls+'" data-id="'+SENDS.indexOf(s)+'">' +
+          '<span class="top"><span class="bchip '+s.brand+'">'+(s.brand==="cv"?"CV":"AB")+'</span>' +
+          '<span class="sub">'+s.time+'</span>'+(s.vip?'<span class="vip">VIP</span>':'')+'</span>' +
+          '<span class="nm">'+s.name+'</span>' +
+          '<span class="pill '+s.scls+'">'+s.status+'</span>' +
+        '</button>').join("")
+        : '<p class="lede small" style="margin:0">Nothing matches that filter.</p>') +
+    '</div>';
+  }).join("");
+  document.getElementById("sends").innerHTML = html;
+}
+
+function renderLib(){
+  let n = 0;
+  const html = LIB.map(g => {
+    const rows = g.rows.filter(r => fBrand==="all" || r.brand===fBrand);
+    if (!rows.length) return "";
+    n += rows.length;
+    return '<div class="grouplabel">'+g.group+' <span class="n">'+rows.length+'</span></div><div class="card">' +
+      rows.map(r =>
+        '<div class="librow"><span class="bchip '+r.brand+'">'+(r.brand==="cv"?"CV":"AB")+'</span>' +
+        '<span class="s">'+r.title+'</span><span class="btns">'+r.files.map(f=>btn(f,true)).join("")+'</span></div>'
+      ).join("") + '</div>';
+  }).join("");
+  document.getElementById("lib").innerHTML = html;
+  document.getElementById("n-lib").textContent = n;
+}
+
+
+let previewSrc = "";
+function setPreview(w){
+  const box = document.getElementById("prevbox");
+  const fr  = document.getElementById("prevframe");
+  if (!box || !fr) return;
+  const avail = box.clientWidth || 418;
+  const scale = Math.min(1, avail / w);
+  const h = w === 390 ? 760 : 700;
+  fr.style.width  = w + "px";
+  fr.style.height = h + "px";
+  fr.style.transform = "scale(" + scale + ")";
+  box.style.height = Math.round(h * scale) + "px";
+  if (fr.getAttribute("src") !== previewSrc) fr.setAttribute("src", previewSrc);
+}
+function openPanel(i){
+  const s = SENDS[i];
+  document.getElementById("panelbody").innerHTML =
+    '<h2>'+s.name+'</h2>' +
+    '<div class="panelmeta"><span class="bchip '+s.brand+'">'+BRANDNAME[s.brand]+'</span>'+s.date+' &middot; '+s.time+' CET' +
+      '<span class="pill '+s.scls+'">'+s.status+'</span></div>' +
+    '<div class="flabel">Who</div><div class="fval">'+s.who+'</div>' +
+    '<div class="flabel">What</div><div class="fval">'+s.what+'</div>' +
+    '<div class="flabel">Why</div><div class="fval">'+s.why+'</div>' +
+    '<div class="flabel">When</div><div class="fval">'+s.when+'</div>' +
+    '<div class="flabel">Bonus cost</div><div class="fval">'+s.cost+'</div>' +
+    '<div class="flabel">Measure</div><div class="fval">'+s.measure+'</div>' +
+    '<div class="flabel">Template</div>' +
+    '<div class="btns">'+s.tmpl.map((t,n)=>'<a class="btn'+(n===0?" pri":"")+'" href="'+PREV+t[1]+'?b='+BUILD+'" target="_blank" rel="noopener">'+t[0]+'</a>').join("")+'</div>' +
+    (s.crm ? '<div class="flabel">In RapidPace <span style="font-weight:600;letter-spacing:0;text-transform:none;color:var(--dim)">&middot; needs a CRM login</span></div>' +
+             '<div class="btns" style="margin-top:6px">' +
+             s.crm.map(c => '<a class="btn" href="'+c[1]+'" target="_blank" rel="noopener">'+c[0]+'</a>').join("") +
+             '</div>' : '') +
+    '<div class="prevhead"><span class="flabel" style="margin:0">Preview</span>' +
+      '<span class="chipset prevtoggle" id="prevtoggle">' +
+        '<button class="chip" data-w="600" aria-pressed="true">Desktop</button>' +
+        '<button class="chip" data-w="390" aria-pressed="false">Mobile</button>' +
+      '</span></div>' +
+    '<div class="prevbox" id="prevbox"><iframe id="prevframe" title="Email preview" loading="lazy"></iframe></div>' +
+    '<p class="prevnote">Scaled down to fit. Open the template above to see it full size.</p>';
+  previewSrc = PREV + s.tmpl[0][1] + "?b=" + BUILD;
+  setPreview(600);
+  document.getElementById("prevtoggle").addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    [...e.currentTarget.querySelectorAll(".chip")].forEach(c => c.setAttribute("aria-pressed", String(c === b)));
+    setPreview(+b.dataset.w);
+  });
+  document.getElementById("panel").classList.add("open");
+  document.getElementById("panel").setAttribute("aria-hidden","false");
+  document.getElementById("scrim").classList.add("on");
+}
+function closePanel(){
+  document.getElementById("panel").classList.remove("open");
+  document.getElementById("panel").setAttribute("aria-hidden","true");
+  document.getElementById("scrim").classList.remove("on");
+}
+
+document.getElementById("sends").addEventListener("click", e => {
+  const b = e.target.closest(".ev"); if (b) openPanel(+b.dataset.id);
+});
+document.getElementById("close").addEventListener("click", closePanel);
+document.getElementById("scrim").addEventListener("click", closePanel);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closePanel(); });
+
+function wire(id, key){
+  document.getElementById(id).addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    [...e.currentTarget.querySelectorAll(".chip")].forEach(c => c.setAttribute("aria-pressed", String(c === b)));
+    if (key === "brand") { fBrand = b.dataset.brand; document.documentElement.setAttribute("data-theme", fBrand); }
+    else fState = b.dataset.state;
+    renderSends(); renderLib(); closePanel();
+  });
+}
+wire("brandchips","brand"); wire("statechips","state");
+renderSends(); renderLib();
+</script>
+</body>
+</html>
+"""
+
 SENDS = [
  dict(brand="cv", date="Fri 18 Dec", time="16:30", group="THIS WEEK",
       name="Penguin King Weekend Tournament",
-      status="In RapidPace &middot; 7481 EN + 7502 FI", scls="ready", cost="&asymp; &euro;0",
-      who="Marketing consent and a deposit in the last 90 days, or a current VIP label &middot; 1,734 players on Bogdan's list of 18 Dec. Language FI 1,416 and EN 318",
-      what="No bonus. Every &euro;1 wagered in the tournament games is one point, the top ten share &euro;1,000 in bonus money with 1&times; wagering",
-      why="Drive weekend play without spending bonus budget. Same tournament runs on both brands",
-      when="Fri 18 Dec, 16:30 CET. Tournament window Fri 12:00 to Sun 23:59 CET",
-      measure="Weekend wagering and tournament entries against the Hacksaw weekend of 11 Dec",
+      status="Sent 16:30 &middot; awaiting SendGrid sync", scls="ready", cost="&asymp; &euro;0",
+      who="All players with marketing consent who deposited in the last 90 days or hold a current VIP label (VIPs included &ndash; the tournament is open to all) &middot; about 1,734 players &middot; Metabase CV 659 (live, Language column FI/EN)",
+      what="Info email, no bonus. One email for everyone (VIP and non-VIP). Penguin King Weekend Tournament, Fri 18 Dec 12:00 &ndash; Sun 20 Dec 23:59 CET: &euro;1 real money wagered on the tournament games = 1 point, top 10 share &euro;1,000 in bonus money (1&times; wagering). Then this week's Game of the Week and the Christmas Draw (tickets until 24 Dec)",
+      why="Friday has the most depositors and the evening peak runs 17:00&ndash;21:00. Each v4 group gets the live reward it can realistically reach. Only promotions live on the send day are featured",
+      when="Fri 18 Dec, 16:30 CET. Tournament window Fri 18 Dec 12:00 &ndash; Sun 20 Dec 23:59 CET",
+      measure="Tournament participants and real-money wager on the tournament games vs the Hacksaw weekend (11&ndash;13 Dec); weekend depositors vs earlier weekends; opens and clicks",
       tmpl=[("English","cv-adhoc-18dec.html"),("Suomi","cv-adhoc-18dec-fi.html")],
       crm=[("English &middot; 7481","https://app.rapidpacecrm.com/kti6tdgacg/templates/email/7481"),
            ("Suomi &middot; 7502","https://app.rapidpacecrm.com/kti6tdgacg/templates/email/7502")]),
  dict(brand="ab", date="Fri 18 Dec", time="16:30", group="THIS WEEK",
       name="Penguin King Weekend Tournament",
-      status="In RapidPace &middot; 7498", scls="ready", cost="&asymp; &euro;0",
-      who="160 players on Bogdan's list of 18 Dec. Canada 57, New Zealand 24, rest of world 79",
-      what="Same tournament and prize split as CasinoVibes, in Arcanebet's voice and tokens",
-      why="Hub: Penguin King Weekend Tournament &ndash; ArcaneBet",
+      status="Sent 16:30 &middot; awaiting SendGrid sync", scls="ready", cost="&asymp; &euro;0",
+      who="All players with marketing consent who deposited in the last 90 days or hold a current VIP label (VIPs included &ndash; the tournament is open to all) &middot; about 160 players &middot; Metabase AB 497 (live, by market slot)",
+      what="Info email, no bonus. One email for everyone (VIP and non-VIP). Penguin King Weekend Tournament, Fri 18 Dec 12:00 &ndash; Sun 20 Dec 23:59 CET: &euro;1 (or equivalent) real money wagered on the tournament games = 1 point, top 10 share &euro;1,000 in bonus money (1&times; wagering)",
+      why="A prize to play for that weekend, sent in each market's own evening. The first ArcaneBet weekend tournament (BGaming, 4&ndash;6 Dec) had no email and play did not move (12 players vs 11)",
       when="Fri 18 Dec, 16:30 CET",
-      measure="Weekend wagering against the Hacksaw weekend of 11 Dec",
+      measure="Tournament participants and real-money wager on the tournament games vs the Hacksaw weekend (11&ndash;13 Dec); weekend depositors; opens and clicks",
       tmpl=[("English","ab-adhoc-18dec.html")],
       crm=[("Template 7498","https://app.rapidpacecrm.com/xzmbsrrysf/templates/email/7498")]),
 
  dict(brand="cv", date="Sat 19 Dec", time="11:00", group="THIS WEEK",
       name="12 Days of Christmas &ndash; Day 6 reminder (wager &euro;75)",
       status="Needs preparation &middot; player list from Metabase", scls="prep", cost="&asymp; &euro;0", vip=True,
-      who="VIP, about 112, Metabase CV 654. Excludes EX VIP, EX VIP Closed-SE and Elite VIP",
-      what="Wager &euro;75 and get a &euro;3 bonus. 1&times; wagering, &euro;5 max bet, valid 7 days. No bonus code",
-      why="Day 6 of the 12 Days campaign. These VIPs have had days 1 to 5",
+      who="CasinoVibes VIPs eligible for 12 Days of Christmas (Potential VIP, Bronze, Silver, Gold, Platinum, Recently Lapsed VIP, Dormant VIP; EX VIP excluded), marketing consent &middot; about 112 players &middot; Metabase CV 654 (live)",
+      what="Day 6 (19.12) of 12 Days of Christmas: wager &euro;75 &rarr; &euro;3 bonus. Press Join on today's page before playing; real money only on Jingle Vibes games. Reward credited within 24 h, 1&times; wagering, max bet &euro;5, 7 days",
+      why="Players must press Join on each day's page before playing, so a daily reminder of that day's mission drives participation. No extra bonus",
       when="Sat 19 Dec, 11:00 CET",
-      measure="Mission completions against days 1 to 5",
+      measure="Daily joiners and completions per mission",
       tmpl=[("English","cv-12days-day6.html")]),
  dict(brand="cv", date="Sat 19 Dec", time="16:30", group="THIS WEEK",
       name="Loyalty Club + Refer a Friend",
       status="Needs preparation &middot; backoffice setup", scls="prep", cost="&asymp; &euro;0",
-      who="About 1,734, Metabase CV 657, split on Language into FI and EN. Same email for VIP and non-VIP",
-      what="No offer. Coins now earn up to 5&times; faster, 3&times; wagering on coin bonuses, plus the referral programme",
-      why="Amir's approved copy. Level numbers only, never level names",
+      who="All players with marketing consent who deposited in the last 90 days or hold a current VIP label &middot; about 1,734 players &middot; Metabase CV 657 (live, Language column FI/EN)",
+      what="No offer. Subject: Your bets now earn up to 5x more coins. Up to 5&times; more coins on every point you earn, coins into bonus money whenever you like, only 3&times; wagering on swapped coins (it was 5&times;), level up as you play. Plus Refer a Friend: a &euro;10 bonus when a friend joins and plays, up to &euro;1,000 more on their first 100x+ win",
+      why="The new loyalty levels (live since 3 Dec) earn up to 5x more coins with 3x wagering instead of 5x; coin exchanges roughly doubled since. Mike asked for a dedicated message",
       when="Sat 19 Dec, 16:30 CET",
-      measure="Loyalty page visits and referral link shares",
+      measure="Coin exchanges and exchanging players in the 7 days after vs the 7 days before (week of 7 Dec: 301 exchanges by 204 players); referral sign-ups; opens and clicks",
       tmpl=[("English","cv-loyalty-refer.html"),("Suomi","cv-loyalty-refer-fi.html")]),
 
  dict(brand="cv", date="Sun 20 Dec", time="11:00", group="THIS WEEK",
       name="12 Days of Christmas &ndash; Day 7 reminder (2 deposits of &euro;30+)",
       status="Needs preparation &middot; player list from Metabase", scls="prep", cost="&asymp; &euro;0", vip=True,
-      who="VIP, same list as Day 6",
-      what="Two deposits of &euro;30 or more, then 20 free spins on Sweet Bonanza Xmas 2500",
-      why="Day 7 of the 12 Days campaign",
+      who="CasinoVibes VIPs eligible for 12 Days of Christmas (Potential VIP, Bronze, Silver, Gold, Platinum, Recently Lapsed VIP, Dormant VIP; EX VIP excluded), marketing consent &middot; about 112 players &middot; Metabase CV 654 (live)",
+      what="Day 7 (20.12) of 12 Days of Christmas: 2 deposits of &euro;30+ &rarr; 20 free spins on Sweet Bonanza Xmas 2500. Press Join on today's page before playing; real money only on Jingle Vibes games. Reward credited within 24 h, 1&times; wagering, max bet &euro;5, 7 days",
+      why="Players must press Join on each day's page before playing, so a daily reminder of that day's mission drives participation. No extra bonus",
       when="Sun 20 Dec, 11:00 CET",
-      measure="Mission completions against days 1 to 6",
+      measure="Daily joiners and completions per mission",
       tmpl=[("English","cv-12days-day7.html")]),
  dict(brand="cv", date="Sun 20 Dec", time="16:30", group="THIS WEEK",
       name="Pragmatic Sunday &ndash; Holiday Prize Express + deposit spins",
-      status="Ready &middot; Fruit Party, FRUITPARTYGO", scls="ready", cost="&asymp; &euro;1,200",
-      who="Non-VIP depositors of the last 14 days with no deposit since Fri 18 Dec 00:00 CET, marketing consent &middot; about 386 players, Metabase CV 655",
-      what="60 free spins at &euro;0.20 on Fruit Party, after a &euro;40 deposit. 1&times; wagering on winnings, max bet &euro;5",
-      why="Sunday is the weakest deposit day. Pragmatic's Holiday Prize Express promotion with Sunday deposit spins",
+      status="Needs preparation &middot; backoffice setup, no bonus code yet", scls="blocked", cost="&asymp; &euro;400",
+      who="Non-VIP depositors of the last 14 days with no deposit since Fri 18 Dec 00:00 CET, marketing consent &middot; about 386 players &middot; Metabase CV 655 (live)",
+      what="20 free spins at &euro;0.2 on Pragmatic game from the lobby file (Bogdan) after a &euro;40 deposit. 1x wagering on winnings. Max bet &euro;5",
+      why="Sunday is the weakest deposit day; Pragmatic promotion (Holiday Prize Express) with Sunday deposit spins",
       when="Sun 20 Dec, 16:30 CET",
-      measure="Sunday depositors and claims against the last six Sundays. CasinoVibes Sunday average is about &euro;14.6k in deposits",
+      measure="Sunday depositors and claims vs the last 6 Sundays (CV Sunday average about &euro;14.6k deposits)",
       tmpl=[("English","cv-pragmatic-sunday.html")]),
  dict(brand="ab", date="Sun 20 Dec", time="16:30", group="THIS WEEK",
-      name="Pragmatic Sunday &ndash; Holiday Prize Express + deposit spins",
-      status="Ready &middot; Fruit Party, FRUITPARTYGO", scls="ready", cost="&asymp; &euro;180",
-      who="Non-VIP depositors of the last 14 days with no deposit since Fri 18 Dec 00:00 CET, marketing consent &middot; about 36 players, Metabase AB 484. Canada, New Zealand and rest of world",
-      what="60 free spins at &euro;0.20 on Fruit Party, after a &euro;40 deposit or the CAD / NZD equivalent. 1&times; wagering on winnings, max bet &euro;5",
-      why="Same as CasinoVibes: Pragmatic's Holiday Prize Express with Sunday deposit spins",
+      name="Pragmatic Sunday &ndash; Holiday Prize Express + deposit spins (CA / NZ / other)",
+      status="Needs preparation &middot; backoffice setup, no bonus code yet", scls="blocked", cost="&asymp; &euro;60",
+      who="Non-VIP depositors of the last 14 days with no deposit since Fri 18 Dec 00:00 CET, marketing consent &middot; about 36 players &middot; Metabase AB 484 (live)",
+      what="20 free spins at &euro;0.2 on Pragmatic game from the lobby file (Bogdan) after a &euro;40 deposit (or CAD/NZD). 1x wagering on winnings. Max bet &euro;5",
+      why="Same as CasinoVibes: Pragmatic promotion with Sunday deposit spins",
       when="Sun 20 Dec, 16:30 CET",
-      measure="Sunday depositors and claims against the last six Sundays",
+      measure="Sunday depositors and claims vs the last 6 Sundays (CV Sunday average about &euro;14.6k deposits)",
       tmpl=[("English","ab-pragmatic-sunday.html")]),
 ]
 
@@ -109,7 +428,7 @@ for gname, keys in GROUPS:
 left=[f for f in files if f not in used]
 if left: lib.append(dict(group="Other", rows=[dict(brand=('cv' if f.startswith('cv') else 'ab'), title=title(f), files=[f]) for f in left]))
 
-shell = open('/tmp/claude-0/-home-claude-vbtech/416448b2-9d00-59a4-a5ec-0cb71e0646ce/scratchpad/cal2-shell.html', encoding='utf-8').read()
+shell = SHELL
 import subprocess
 BUILD = subprocess.check_output(['git','rev-parse','--short','HEAD']).decode().strip()
 out = shell.replace('{{BUILD}}', BUILD).replace('{{BASE}}', BASE).replace('{{SENDS}}', json.dumps(SENDS)).replace('{{LIB}}', json.dumps(lib))
