@@ -75,9 +75,10 @@ h1{font-size:21px;font-weight:700;margin:0 0 8px;display:flex;align-items:center
 .ev.ready{border-left-color:var(--ok)}
 .ev.prep{border-left-color:var(--warn)}
 .ev.blocked{border-left-color:var(--bad)}
-.ev .top{display:flex;align-items:center;gap:7px;margin-bottom:5px}
-.ev .nm{font-size:13px;font-weight:600;line-height:1.35;margin-bottom:6px}
+.ev .top{display:flex;align-items:center;gap:7px;margin-bottom:6px;flex-wrap:wrap}
+.ev .nm{display:block;font-size:13px;font-weight:600;line-height:1.35;margin:0 0 7px}
 .ev .sub{font-size:11.5px;color:var(--dim)}
+.ev .pill{display:inline-block;max-width:100%;white-space:normal}
 .bchip{font-size:10px;font-weight:700;letter-spacing:.04em;border-radius:4px;padding:2px 7px;white-space:nowrap}
 .bchip.cv{background:rgba(255,79,0,.15);color:#FF7B3D;border:1px solid rgba(255,79,0,.4)}
 .bchip.ab{background:rgba(47,179,196,.15);color:#5CCBD9;border:1px solid rgba(47,179,196,.4)}
