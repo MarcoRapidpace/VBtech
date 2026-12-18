@@ -107,7 +107,9 @@ left=[f for f in files if f not in used]
 if left: lib.append(dict(group="Other", rows=[dict(brand=('cv' if f.startswith('cv') else 'ab'), title=title(f), files=[f]) for f in left]))
 
 shell = open('/tmp/claude-0/-home-claude-vbtech/416448b2-9d00-59a4-a5ec-0cb71e0646ce/scratchpad/cal2-shell.html', encoding='utf-8').read()
-out = shell.replace('{{BASE}}', BASE).replace('{{SENDS}}', json.dumps(SENDS)).replace('{{LIB}}', json.dumps(lib))
+import subprocess
+BUILD = subprocess.check_output(['git','rev-parse','--short','HEAD']).decode().strip()
+out = shell.replace('{{BUILD}}', BUILD).replace('{{BASE}}', BASE).replace('{{SENDS}}', json.dumps(SENDS)).replace('{{LIB}}', json.dumps(lib))
 open('calendar.html','w',encoding='utf-8').write(out)
 open('index.html','w',encoding='utf-8').write(out)   # the calendar is the landing page
 print('ok', len(SENDS), 'sends,', sum(len(g["rows"]) for g in lib), 'library rows,', len(files), 'templates')
