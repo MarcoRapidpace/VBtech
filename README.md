@@ -7,6 +7,27 @@ CRM migration to RapidPace.
 codes and terms are taken from the current promotion pages and need rechecking once the
 migrated platform and the brand designs land.
 
+## Working rule: the Hub comes first
+
+**Nothing changes in the RapidPace CRM until the CRM Hub says so, unless Marco says
+otherwise.** (Marco, 18 Dec 2026.)
+
+The Hub is the source of truth for what a send is. A decision taken in Slack, however clear
+and whoever took it, is not a brief until it reaches the Hub. So an offer, a game, a bonus
+code, an audience or a time changing in Slack is a reason to update the Hub, not a reason to
+open the CRM.
+
+This repo and the artifact are the drafting surface and may run ahead of the Hub: that is what
+they are for. The CRM is the live system and may not.
+
+Two things follow:
+
+- The twice-daily sync rebuilds the calendar from the Hub, so anything in a template that the
+  Hub does not know about is reverted at the next run. That is the rule working, not a bug.
+  The fix is always to update the Hub, never to special-case the sync.
+- When Marco does say otherwise, write down what he authorised, so the next run can tell a
+  deliberate override from drift.
+
 ## Pages
 
 | Page | What it is |
