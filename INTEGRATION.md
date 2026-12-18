@@ -1,0 +1,93 @@
+# Olek's integration: status and open questions
+
+Where the VBtech to RapidPace data feed stands. The field list the feed has to
+satisfy lives in [`SEGMENTS.md`](SEGMENTS.md) under "Fields the event feed must
+carry", and the Sportsbook settlement mapping is in the section below it. This
+file is the running state of the work, not a second copy of the spec.
+
+Last updated 18 December 2026.
+
+## The numbered list
+
+Marco's priorities to Olek, which he now refers to by number:
+
+| # | What | Kind | Status |
+|---|---|---|---|
+| 1 | Marketing consent per channel (email, SMS) | profile attribute | top priority |
+| 2 | Exclusion and responsible-gambling labels (self-excluded, cooling off, RG flags) | profile attribute | top priority |
+| 3 | Historical import for existing players | backfill | top priority |
+| 4 | Deposit and Withdrawal events (amount, currency, exchange_rate, status) | event | top priority, switches on the triggered journeys |
+| 5 | Casino Bet / Win and Sportsbook events | event | less urgent |
+| 6 | Login or session events | event | less urgent, but unlocks quiet-days and lapsed |
+| 7 | VIP tier and account manager labels | profile attribute | nice to have, can be rebuilt from Amir's and Mike's docs |
+
+Note that 1, 2 and 3 are not events. Olek's "top prio events (1,2,3,4)" reads as
+though they are, which is worth keeping straight: only 4 is an event in that group.
+
+**Journey coverage.** 1 to 4 switches on two of the six journeys, registration to
+first deposit and first deposit onward. Item 6 is what unlocks quiet days and
+lapsed, so stopping at 4 leaves four of six dark. Recommendation given on 18 Dec:
+take 1 to 6, behind the feature flags Olek has already built.
+
+## Where it stands in production (checked 18 Dec)
+
+Profiles arrive. Web tracking since 6 Dec on CasinoVibes and 14 Dec on Arcanebet,
+new registrations with attributes since 14 Dec, `bonus_balance` on every profile.
+
+Events do not. The only one visible is `PROFILE_UPDATE` from the website script.
+Players showing `deposit_count` 1 have no Deposit event and no transaction history.
+Anyone who registered before 14 Dec has web data only, so the addressable audience
+is about 70 players until the historical import lands.
+
+UAT carries all event types and is on the same codebase as production.
+
+## Backfill: what Olek does and does not collect
+
+Collected: `AdminDeposit`, `AdminWithdrawal`, `Bonus`, `Credit`, `Debit`,
+`KYCVerification`, `Login` (last 3 months only).
+
+Not collected: `Bet`, `Win`, `Sportsbook`, `EmailConfirmation`, `PasswordReset`,
+`SignUp`, `UpdateBlocks`, `UpdateConsents`.
+
+Deposits, withdrawals and three months of logins cover the value tiers and the
+lapsed and dormant segments, so the gap is survivable. Anything keyed on wagering
+is blind until new events flow; our active and dormant definition can lean on
+deposit date instead.
+
+## Open questions put to Olek on 18 December
+
+1. **Consent and exclusions on the historical import.** `UpdateConsents` and
+   `UpdateBlocks` are both on the not-collected list, and they are items 1 and 2.
+   Needs confirming that for existing players the *current* consent per channel and
+   the *current* exclusion and RG state arrive on the profile CSV as attributes,
+   not only as events from go-live. Empty consent is a nuisance; a self-excluded
+   player arriving without the flag is a player we will mail.
+2. **Rollbacks.** Two of the five Hub88 samples are `rollback`, and one carries
+   `reference_transaction_uuid` pointing at the `transaction_uuid` of a settlement
+   in another sample, so a rollback reverses a settlement already sent. The agreed
+   mapping (17 Dec) covers lost, won, cashout and refund but not this. If rollbacks
+   do not reach us, wagering and payout totals drift upward and the value tiers
+   drift with them.
+3. **Which language field is authoritative.** On a 1,690-row profile export,
+   `site_language` and `urm_site_language` disagree on 860 rows and point at
+   different languages on 45. Against Bogdan's segmentation, 23 of the 102 players
+   that matched are Finnish there and `en` in the feed. RapidPace reads
+   `urm_site_language` to choose a language variation, so this decides whether a
+   Finnish player gets Finnish or English.
+
+## Affiliates
+
+**MJ owns this.** Recorded here only so it is not solely in Slack.
+
+Olek is sending two files, samples shared 18 Dec at 10:50:
+
+- `affiliates.csv`, the affiliates themselves
+- `affiliated_customers.csv`, profile ids against `b_tag`
+
+He originally offered just b_tags and profile id to b_tag. Mike has since given him
+extended affiliate records, so he can also send phones, emails and more; MJ asked
+for every field he has, in CSV. On tracking links, Olek's reading is that a
+customer's full `b_tag` is effectively the visit link. That had not been confirmed
+as of 18 Dec, and the field list is still open on our side.
+
+Fields are not recorded here because the sample CSVs have not been read.
