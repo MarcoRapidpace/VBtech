@@ -68,12 +68,26 @@ deposit date instead.
    mapping (17 Dec) covers lost, won, cashout and refund but not this. If rollbacks
    do not reach us, wagering and payout totals drift upward and the value tiers
    drift with them.
-3. **Which language field is authoritative.** On a 1,690-row profile export,
-   `site_language` and `urm_site_language` disagree on 860 rows and point at
-   different languages on 45. Against Bogdan's segmentation, 23 of the 102 players
-   that matched are Finnish there and `en` in the feed. RapidPace reads
-   `urm_site_language` to choose a language variation, so this decides whether a
-   Finnish player gets Finnish or English.
+3. **Which language field is authoritative.** Re-measured on 18 Dec and the
+   field is in better shape than first reported. On the 1,690-row production
+   export: `urm_site_language` is filled on 1,689 rows, `site_language` on 877,
+   `language` on 119. Where **both** are filled they agree on 829 and differ on
+   48, about 5%, and the differences run both ways almost evenly (fi to en 24,
+   en to fi 21), which reads like players who changed site language rather than a
+   broken field. The fi/en mix on the rows where `site_language` is blank matches
+   the mix where it is filled, so `urm_site_language` is not quietly defaulting
+   people to English. It looks like the right field to drive variations.
+
+   An earlier note here said the two fields disagreed on 860 rows. That was wrong:
+   it counted a blank `site_language` as a disagreement. Corrected above.
+
+   What is left is thin. Against Bogdan's segmentation only 102 of 1,734 players
+   match the export at all, and of those 23 are FI in Metabase and `en` in the
+   feed. 102 players, skewed toward the recent web-tracked ones, is too small a
+   sample to call it. **Re-measure after the historical import**, when the overlap
+   is thousands rather than a hundred, and only raise it with Olek if it survives.
+   The 18 Dec send was not affected either way: the FI and EN split came from
+   Bogdan's Language column, not from the feed.
 
 ## Affiliates
 
