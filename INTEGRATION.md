@@ -56,12 +56,20 @@ deposit date instead.
 
 ## Open questions put to Olek on 18 December
 
-1. **Consent and exclusions on the historical import.** `UpdateConsents` and
-   `UpdateBlocks` are both on the not-collected list, and they are items 1 and 2.
-   Needs confirming that for existing players the *current* consent per channel and
-   the *current* exclusion and RG state arrive on the profile CSV as attributes,
-   not only as events from go-live. Empty consent is a nuisance; a self-excluded
-   player arriving without the flag is a player we will mail.
+1. **Consent and exclusion attributes.** Needed on the profile CSV for existing
+   players: current marketing consent per channel, and current account status /
+   RG state, with the attribute names and their possible values so the exclusion
+   filter can be built directly on them.
+
+   That `UpdateConsents` and `UpdateBlocks` are not backfilled does **not** matter.
+   A segment filter reads current state off an attribute; the event history would
+   only serve an audit trail, which lives on VBtech's side anyway. An earlier note
+   here made more of this than it deserved.
+
+   The part that does matter is freshness. If the attribute refreshes on a sync
+   rather than on the event, a player who self-excludes in the morning can still
+   sit in a mailable segment that afternoon. Tolerable while sends are built and
+   fired by hand; not once journeys run themselves. Ask which it is.
 2. **Rollbacks.** Two of the five Hub88 samples are `rollback`, and one carries
    `reference_transaction_uuid` pointing at the `transaction_uuid` of a settlement
    in another sample, so a rollback reverses a settlement already sent. The agreed
