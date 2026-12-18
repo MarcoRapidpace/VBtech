@@ -1,4 +1,4 @@
-import re, html, glob, os
+import re, glob, json
 
 BASE = "https://marcorapidpace.github.io/VBtech/"
 
@@ -7,50 +7,72 @@ def title(f):
     m = re.search(r'<title>(.*?)</title>', s, re.S)
     return m.group(1).strip() if m else f
 
-# ---- dated sends -------------------------------------------------------
-# (time, brand, name, audience, offer, status class, status label, [(label, file)])
-DAYS = [
- ("Friday 18 December", "Live today", [
-   ("16:30", "cv", "Penguin King Weekend Tournament",
-    "1,734 players from Bogdan's list of 18 Dec. Language FI 1,416 and EN 318, so Finnish is 82% of this send",
-    "No bonus. Tournament runs Fri 12:00 to Sun 23:59 CET, every &euro;1 wagered is a point, top 10 share &euro;1,000",
-    "live", "In RapidPace &middot; 7481",
-    [("English", "cv-adhoc-18dec.html"), ("Suomi", "cv-adhoc-18dec-fi.html")]),
-   ("16:30", "ab", "Penguin King Weekend Tournament",
-    "160 players from Bogdan's list of 18 Dec. Canada 57, New Zealand 24, rest of world 79",
-    "Same tournament and prize split as CasinoVibes, Arcanebet voice and tokens",
-    "live", "In RapidPace &middot; 7498",
-    [("English", "ab-adhoc-18dec.html")]),
- ]),
- ("Saturday 19 December", "Drafted, not yet in RapidPace", [
-   ("11:00", "cv", "12 Days of Christmas, Day 6",
-    "VIP, about 112, Metabase CV 654. Excludes EX VIP, EX VIP Closed-SE and Elite VIP",
-    "Wager &euro;75, get a &euro;3 bonus. 1&times; wagering, &euro;5 max bet, 7 days. No bonus code",
-    "draft", "Approved by Amir 16 Dec",
-    [("English", "cv-12days-day6.html")]),
-   ("16:30", "cv", "Loyalty Club and Refer a Friend",
-    "About 1,734, Metabase CV 657, split on Language into FI and EN. Same email for VIP and non-VIP",
-    "No offer. Coins earn up to 5&times; faster, plus the referral programme",
-    "draft", "Approved by Amir 16 Dec",
-    [("English", "cv-loyalty-refer.html"), ("Suomi", "cv-loyalty-refer-fi.html")]),
- ]),
- ("Sunday 20 December", "Drafted, waiting on the Hub", [
-   ("11:00", "cv", "12 Days of Christmas, Day 7",
-    "VIP, same list as Day 6",
-    "Two deposits of &euro;30 or more, get 20 free spins on Sweet Bonanza Xmas 2500",
-    "draft", "Approved by Amir 16 Dec",
-    [("English", "cv-12days-day7.html")]),
-   ("16:30", "cv", "Pragmatic Sunday",
-    "Non-VIP, about 386, Metabase CV 655, budget about &euro;400",
-    "Deposit &euro;40, take 20 free spins at &euro;0.20 on a Pragmatic game",
-    "blocked", "Game and bonus code still to come from the Hub",
-    [("English", "cv-pragmatic-sunday.html")]),
-   ("16:30", "ab", "Pragmatic Sunday",
-    "Canada, New Zealand and rest of world, about 36, Metabase AB 484, budget about &euro;60",
-    "Same offer as CasinoVibes",
-    "blocked", "Game and bonus code still to come from the Hub",
-    [("English", "ab-pragmatic-sunday.html")]),
- ]),
+SENDS = [
+ dict(brand="cv", date="Fri 18 Dec", time="16:30", group="THIS WEEK",
+      name="Penguin King Weekend Tournament",
+      status="In RapidPace &middot; 7481", scls="ready", cost="&asymp; &euro;0",
+      who="Marketing consent and a deposit in the last 90 days, or a current VIP label &middot; 1,734 players on Bogdan's list of 18 Dec. Language FI 1,416 and EN 318",
+      what="No bonus. Every &euro;1 wagered in the tournament games is one point, the top ten share &euro;1,000 in bonus money with 1&times; wagering",
+      why="Drive weekend play without spending bonus budget. Same tournament runs on both brands",
+      when="Fri 18 Dec, 16:30 CET. Tournament window Fri 12:00 to Sun 23:59 CET",
+      measure="Weekend wagering and tournament entries against the Hacksaw weekend of 11 Dec",
+      tmpl=[("English","cv-adhoc-18dec.html"),("Suomi","cv-adhoc-18dec-fi.html")]),
+ dict(brand="ab", date="Fri 18 Dec", time="16:30", group="THIS WEEK",
+      name="Penguin King Weekend Tournament",
+      status="In RapidPace &middot; 7498", scls="ready", cost="&asymp; &euro;0",
+      who="160 players on Bogdan's list of 18 Dec. Canada 57, New Zealand 24, rest of world 79",
+      what="Same tournament and prize split as CasinoVibes, in Arcanebet's voice and tokens",
+      why="Hub: Penguin King Weekend Tournament &ndash; ArcaneBet",
+      when="Fri 18 Dec, 16:30 CET",
+      measure="Weekend wagering against the Hacksaw weekend of 11 Dec",
+      tmpl=[("English","ab-adhoc-18dec.html")]),
+
+ dict(brand="cv", date="Sat 19 Dec", time="11:00", group="THIS WEEK",
+      name="12 Days of Christmas &ndash; Day 6 reminder (wager &euro;75)",
+      status="Needs preparation &middot; player list from Metabase", scls="prep", cost="&asymp; &euro;0", vip=True,
+      who="VIP, about 112, Metabase CV 654. Excludes EX VIP, EX VIP Closed-SE and Elite VIP",
+      what="Wager &euro;75 and get a &euro;3 bonus. 1&times; wagering, &euro;5 max bet, valid 7 days. No bonus code",
+      why="Day 6 of the 12 Days campaign. These VIPs have had days 1 to 5",
+      when="Sat 19 Dec, 11:00 CET",
+      measure="Mission completions against days 1 to 5",
+      tmpl=[("English","cv-12days-day6.html")]),
+ dict(brand="cv", date="Sat 19 Dec", time="16:30", group="THIS WEEK",
+      name="Loyalty Club + Refer a Friend",
+      status="Needs preparation &middot; backoffice setup", scls="prep", cost="&asymp; &euro;0",
+      who="About 1,734, Metabase CV 657, split on Language into FI and EN. Same email for VIP and non-VIP",
+      what="No offer. Coins now earn up to 5&times; faster, 3&times; wagering on coin bonuses, plus the referral programme",
+      why="Amir's approved copy. Level numbers only, never level names",
+      when="Sat 19 Dec, 16:30 CET",
+      measure="Loyalty page visits and referral link shares",
+      tmpl=[("English","cv-loyalty-refer.html"),("Suomi","cv-loyalty-refer-fi.html")]),
+
+ dict(brand="cv", date="Sun 20 Dec", time="11:00", group="THIS WEEK",
+      name="12 Days of Christmas &ndash; Day 7 reminder (2 deposits of &euro;30+)",
+      status="Needs preparation &middot; player list from Metabase", scls="prep", cost="&asymp; &euro;0", vip=True,
+      who="VIP, same list as Day 6",
+      what="Two deposits of &euro;30 or more, then 20 free spins on Sweet Bonanza Xmas 2500",
+      why="Day 7 of the 12 Days campaign",
+      when="Sun 20 Dec, 11:00 CET",
+      measure="Mission completions against days 1 to 6",
+      tmpl=[("English","cv-12days-day7.html")]),
+ dict(brand="cv", date="Sun 20 Dec", time="16:30", group="THIS WEEK",
+      name="Pragmatic Sunday &ndash; Holiday Prize Express + deposit spins",
+      status="Waiting on the Hub &middot; game and bonus code", scls="blocked", cost="&asymp; &euro;400",
+      who="Non-VIP depositors of the last 14 days with no deposit since Fri 18 Dec 00:00 CET, marketing consent &middot; about 386 players, Metabase CV 655",
+      what="20 free spins at &euro;0.20 on a Pragmatic game from Bogdan's lobby file, after a &euro;40 deposit. 1&times; wagering on winnings, max bet &euro;5",
+      why="Sunday is the weakest deposit day. Pragmatic's Holiday Prize Express promotion with Sunday deposit spins",
+      when="Sun 20 Dec, 16:30 CET",
+      measure="Sunday depositors and claims against the last six Sundays. CasinoVibes Sunday average is about &euro;14.6k in deposits",
+      tmpl=[("English","cv-pragmatic-sunday.html")]),
+ dict(brand="ab", date="Sun 20 Dec", time="16:30", group="THIS WEEK",
+      name="Pragmatic Sunday &ndash; Holiday Prize Express + deposit spins",
+      status="Waiting on the Hub &middot; game and bonus code", scls="blocked", cost="&asymp; &euro;60",
+      who="Non-VIP depositors of the last 14 days with no deposit since Fri 18 Dec 00:00 CET, marketing consent &middot; about 36 players, Metabase AB 484. Canada, New Zealand and rest of world",
+      what="20 free spins at &euro;0.20 on a Pragmatic game from Bogdan's lobby file, after a &euro;40 deposit or the CAD / NZD equivalent. 1&times; wagering on winnings, max bet &euro;5",
+      why="Same as CasinoVibes: Pragmatic's Holiday Prize Express with Sunday deposit spins",
+      when="Sun 20 Dec, 16:30 CET",
+      measure="Sunday depositors and claims against the last six Sundays",
+      tmpl=[("English","ab-pragmatic-sunday.html")]),
 ]
 
 GROUPS = [
@@ -64,61 +86,27 @@ GROUPS = [
 ]
 
 files = sorted(glob.glob('cv-*.html') + glob.glob('ab-*.html'))
-def stem(f): return re.sub(r'^(cv|ab)-', '', f[:-5])
 def base_key(f):
-    s = stem(f)
+    s = re.sub(r'^(cv|ab)-', '', f[:-5])
     s = re.sub(r'^fi-', '', s)
-    s = re.sub(r'-(fi|eur|a|b)$', '', s)
     s = re.sub(r'-(a|b)-fi$', '', s)
+    s = re.sub(r'-(fi|eur|a|b)$', '', s)
     return s
 
-used = set()
-rows_by_group = []
+used=set(); lib=[]
 for gname, keys in GROUPS:
-    rows = []
+    rows=[]
     for k in keys:
         for brand in ('cv','ab'):
-            variants = [f for f in files if f.startswith(brand+'-') and base_key(f) == k]
-            if not variants: continue
-            for f in variants: used.add(f)
-            main = min(variants, key=len)
-            rows.append((brand, title(main), variants))
-    if rows: rows_by_group.append((gname, rows))
-leftover = [f for f in files if f not in used]
-if leftover:
-    rows_by_group.append(("Other", [( 'cv' if f.startswith('cv') else 'ab', title(f), [f]) for f in leftover]))
+            v=[f for f in files if f.startswith(brand+'-') and base_key(f)==k]
+            if not v: continue
+            used.update(v)
+            rows.append(dict(brand=brand, title=title(min(v,key=len)), files=sorted(v,key=len)))
+    if rows: lib.append(dict(group=gname, rows=rows))
+left=[f for f in files if f not in used]
+if left: lib.append(dict(group="Other", rows=[dict(brand=('cv' if f.startswith('cv') else 'ab'), title=title(f), files=[f]) for f in left]))
 
-def vbtn(f):
-    lbl = 'Suomi' if f.endswith('-fi.html') or '-fi-' in f or f.startswith('cv-fi-') else ('EUR' if f.endswith('-eur.html') else ('A' if f.endswith('-a.html') else ('B' if f.endswith('-b.html') else 'View')))
-    return '<a class="btn%s" href="%s%s" target="_blank" rel="noopener">%s</a>' % ('' if lbl=='View' else ' alt', BASE, f, lbl)
-
-out = []
-for dayname, daynote, sends in DAYS:
-    out.append('<div class="daygroup"><div class="dayhead"><h3>%s</h3><span>%s</span></div>' % (dayname, daynote))
-    for time, brand, name, aud, offer, scls, slab, tmpls in sends:
-        btns = ''.join(vbtn(f) for _, f in tmpls)
-        out.append(
-          '<div class="send %s">'
-          '<div class="sendtop"><span class="time">%s</span>'
-          '<span class="brand %s">%s</span>'
-          '<span class="name">%s</span>'
-          '<span class="status %s">%s</span></div>'
-          '<div class="meta"><b>Audience</b> %s</div>'
-          '<div class="meta"><b>Offer</b> %s</div>'
-          '<div class="btns">%s</div></div>'
-          % (scls, time, brand, 'CasinoVibes' if brand=='cv' else 'Arcanebet', name, scls, slab, aud, offer, btns))
-    out.append('</div>')
-sends_html = '\n'.join(out)
-
-lib = []
-for gname, rows in rows_by_group:
-    lib.append('<div class="section-title">%s</div><div class="lib">' % gname)
-    for brand, t, variants in rows:
-        lib.append('<div class="libitem"><span class="brand %s">%s</span><span class="subj">%s</span><span class="btns">%s</span></div>'
-                   % (brand, 'CV' if brand=='cv' else 'AB', t, ''.join(vbtn(f) for f in variants)))
-    lib.append('</div>')
-lib_html = '\n'.join(lib)
-
-PAGE = open('/tmp/claude-0/-home-claude-vbtech/416448b2-9d00-59a4-a5ec-0cb71e0646ce/scratchpad/cal-shell.html', encoding='utf-8').read()
-open('calendar.html','w',encoding='utf-8').write(PAGE.replace('{{SENDS}}', sends_html).replace('{{LIB}}', lib_html))
-print('calendar.html written,', len(files), 'templates,', sum(len(r) for _,r in rows_by_group), 'library rows')
+shell = open('/tmp/claude-0/-home-claude-vbtech/416448b2-9d00-59a4-a5ec-0cb71e0646ce/scratchpad/cal2-shell.html', encoding='utf-8').read()
+out = shell.replace('{{BASE}}', BASE).replace('{{SENDS}}', json.dumps(SENDS)).replace('{{LIB}}', json.dumps(lib))
+open('calendar.html','w',encoding='utf-8').write(out)
+print('ok', len(SENDS), 'sends,', sum(len(g["rows"]) for g in lib), 'library rows,', len(files), 'templates')

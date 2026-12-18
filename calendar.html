@@ -4,171 +4,247 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Send calendar — CasinoVibes &amp; Arcanebet</title>
-<meta name="description" content="Every CasinoVibes and Arcanebet CRM email by send date, with a link to preview each template.">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="Every CasinoVibes and Arcanebet CRM send by date, with the brief and a link to preview each template.">
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:40px 20px;background:radial-gradient(circle at top,#33365F 0%,#161730 100%);font-family:'Poppins',Arial,sans-serif;color:#fff;display:flex;justify-content:center}
-.container{width:100%;max-width:900px;background:linear-gradient(180deg,#242540 0%,#1C1D38 100%);border:1px solid rgba(255,79,0,.25);border-radius:16px;padding:35px;box-shadow:0 0 25px rgba(255,79,0,.12)}
-h1{font-size:24px;font-weight:800;text-align:center;margin:0 0 6px}
-.subtitle{font-size:13px;color:#FF4F00;text-align:center;margin-bottom:22px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
-.switch{display:flex;gap:8px;justify-content:center;margin-bottom:26px;flex-wrap:wrap}
-.switch a{font-size:12px;font-weight:600;text-decoration:none;color:#B8BED2;border:1px solid #454968;border-radius:20px;padding:7px 16px;transition:.2s}
-.switch a:hover{border-color:#FF4F00;color:#fff}
-.switch a.on{background:#FF4F00;border-color:#FF4F00;color:#1C1D38}
-.statusbar{background:rgba(221,224,244,.08);border:1px solid rgba(221,224,244,.3);border-radius:10px;padding:13px 16px;font-size:12.5px;line-height:20px;color:#E7E9F5;margin-bottom:28px}
-.statusbar strong{color:#DDE0F4}
-.section-title{font-size:13px;font-weight:700;color:#FF4F00;text-transform:uppercase;letter-spacing:1px;margin:32px 0 12px;border-bottom:1px dashed rgba(255,79,0,.3);padding-bottom:6px}
-.daygroup{margin-bottom:26px}
-.dayhead{display:flex;align-items:baseline;gap:12px;margin:0 0 12px;flex-wrap:wrap}
-.dayhead h3{font-size:16px;font-weight:700;margin:0;color:#fff}
-.dayhead span{font-size:11.5px;color:#B8BED2}
-.send{background:rgba(255,255,255,.035);border:1px solid #3A3D5E;border-left:3px solid #454968;border-radius:10px;padding:14px 16px;margin-bottom:10px}
-.send.live{border-left-color:#3DD68C}
-.send.draft{border-left-color:#FF4F00}
-.send.blocked{border-left-color:#FFB960}
-.sendtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-.time{font-size:12px;font-weight:700;color:#fff;background:#161730;border:1px solid #454968;border-radius:6px;padding:3px 8px}
-.brand{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;border-radius:5px;padding:3px 8px}
-.brand.cv{background:#FF4F00;color:#1C1D38}
-.brand.ab{background:#FFB960;color:#042B32}
-.name{font-size:14px;font-weight:600;color:#fff;flex:1 1 auto;min-width:160px}
-.status{font-size:10.5px;font-weight:600;border-radius:12px;padding:3px 10px;white-space:nowrap}
-.status.live{background:rgba(61,214,140,.15);color:#3DD68C;border:1px solid rgba(61,214,140,.4)}
-.status.draft{background:rgba(255,79,0,.15);color:#FF8A4C;border:1px solid rgba(255,79,0,.4)}
-.status.blocked{background:rgba(255,185,96,.15);color:#FFB960;border:1px solid rgba(255,185,96,.4)}
-.meta{font-size:12px;line-height:19px;color:#B8BED2;margin:3px 0}
-.meta b{color:#DDE0F4;font-weight:600;margin-right:6px}
-.btns{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
-.btn,.btn.alt{display:inline-block;font-size:12px;font-weight:700;text-decoration:none;border-radius:8px;padding:8px 18px;transition:.2s}
-.btn{background:#FF4F00;color:#1C1D38}
-.btn:hover{background:#ff6a26}
-.btn.alt{background:transparent;color:#FF8A4C;border:1px solid #FF4F00}
-.btn.alt:hover{background:rgba(255,79,0,.15);color:#fff}
-.lib{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
-.libitem{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.03);border:1px solid #3A3D5E;border-radius:8px;padding:8px 12px;flex-wrap:wrap}
-.libitem .subj{flex:1 1 auto;min-width:180px;font-size:12.5px;color:#E7E9F5}
-.libitem .btns{margin-top:0}
-.libitem .btn,.libitem .btn.alt{padding:5px 14px;font-size:11px}
-.foot{font-size:11.5px;color:#8A90AE;line-height:19px;margin-top:28px;border-top:1px solid #3A3D5E;padding-top:16px}
-@media(max-width:600px){body{padding:20px 12px}.container{padding:20px}.name{min-width:100%}}
+:root{
+ --bg:#0C0C0D; --panel:#141416; --panel2:#1A1A1D; --line:#2A2A2E; --line2:#35353A;
+ --ink:#F2F2F3; --mid:#A1A1A8; --dim:#6E6E76;
+ --cv:#FF4F00; --ab:#2FB3C4;
+ --amber:#E8A33D; --amberbg:rgba(232,163,61,.14); --amberline:rgba(232,163,61,.35);
+ --green:#4ADE80; --greenbg:rgba(74,222,128,.13); --greenline:rgba(74,222,128,.32);
+ --red:#F87171; --redbg:rgba(248,113,113,.13); --redline:rgba(248,113,113,.32);
+}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+ font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;
+ font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{display:flex;min-height:100vh}
+
+/* sidebar */
+.side{width:210px;flex:0 0 210px;border-right:1px solid var(--line);padding:22px 0 24px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.mark{display:flex;align-items:center;gap:8px;padding:0 20px 20px;font-size:16px;font-weight:700}
+.dot{width:8px;height:8px;border-radius:2px;display:inline-block}
+.side nav{display:flex;flex-direction:column;gap:1px;padding:0 10px}
+.side nav a{display:block;padding:8px 10px;border-radius:7px;font-size:13.5px;color:var(--mid);text-decoration:none}
+.side nav a:hover{background:var(--panel2);color:var(--ink)}
+.side nav a.on{background:var(--panel2);color:var(--ink);font-weight:600}
+.side nav a .n{float:right;color:var(--dim);font-size:12px}
+.sidefoot{margin-top:auto;padding:18px 20px 0;font-size:11.5px;line-height:1.6;color:var(--dim)}
+
+/* main */
+.main{flex:1;min-width:0;padding:20px 26px 60px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.chipset{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:3px}
+.chip{border:0;background:transparent;color:var(--mid);font:inherit;font-size:13px;padding:5px 13px;border-radius:7px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.chip:hover{color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--panel);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+h1{font-size:21px;font-weight:700;margin:0 0 8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{font-size:11.5px;font-weight:500;color:var(--mid);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:3px 9px}
+.lede{color:var(--mid);font-size:13.5px;margin:0 0 6px;max-width:72ch}
+.lede.small{font-size:12.5px;margin-bottom:20px}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px 8px;margin-bottom:18px}
+.brandhead{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;margin:0 0 14px}
+.grouplabel{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);margin:18px 0 6px}
+.grouplabel .n{color:var(--line2);margin-left:5px}
+.row{display:flex;align-items:center;gap:14px;padding:11px 10px;margin:0 -10px;border-radius:8px;cursor:pointer;border:1px solid transparent}
+.row:hover{background:var(--panel2);border-color:var(--line)}
+.row .d{flex:0 0 78px;color:var(--dim);font-size:12.5px}
+.row .t{flex:0 0 44px;color:var(--dim);font-size:12.5px}
+.row .nm{flex:1 1 auto;min-width:0;font-weight:600;font-size:13.5px}
+.vip{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--amber);border:1px solid var(--amberline);border-radius:4px;padding:1px 5px;margin-left:7px;vertical-align:1px}
+.row .c{flex:0 0 auto;color:var(--dim);font-size:12.5px;white-space:nowrap}
+.pill{flex:0 0 auto;font-size:11.5px;font-weight:600;border-radius:6px;padding:3px 10px;white-space:nowrap}
+.pill.ready{background:var(--greenbg);color:var(--green);border:1px solid var(--greenline)}
+.pill.prep{background:var(--amberbg);color:var(--amber);border:1px solid var(--amberline)}
+.pill.blocked{background:var(--redbg);color:var(--red);border:1px solid var(--redline)}
+
+/* library */
+.librow{display:flex;align-items:center;gap:12px;padding:9px 10px;margin:0 -10px;border-radius:8px;border:1px solid transparent}
+.librow:hover{background:var(--panel2);border-color:var(--line)}
+.bchip{flex:0 0 auto;font-size:10px;font-weight:700;letter-spacing:.04em;border-radius:4px;padding:2px 7px}
+.bchip.cv{background:rgba(255,79,0,.15);color:#FF8A4C;border:1px solid rgba(255,79,0,.35)}
+.bchip.ab{background:rgba(47,179,196,.15);color:#5CCBD9;border:1px solid rgba(47,179,196,.35)}
+.librow .s{flex:1 1 auto;min-width:0;font-size:13px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btns{display:flex;gap:6px;flex:0 0 auto}
+.btn{font-size:11.5px;font-weight:600;text-decoration:none;border-radius:6px;padding:4px 12px;border:1px solid var(--line2);color:var(--mid);background:var(--panel2);white-space:nowrap}
+.btn:hover{border-color:var(--cv);color:#fff}
+.btn.pri{background:var(--cv);border-color:var(--cv);color:#19191B}
+.btn.pri:hover{background:#ff6a26;color:#19191B}
+
+/* detail panel */
+.panel{position:fixed;top:0;right:0;width:470px;max-width:100%;height:100vh;background:var(--panel);border-left:1px solid var(--line);
+ padding:22px 26px 60px;overflow-y:auto;transform:translateX(100%);transition:transform .18s ease;z-index:50}
+.panel.open{transform:none}
+.panel .close{position:absolute;top:16px;right:20px;background:none;border:0;color:var(--mid);font:inherit;font-size:13px;cursor:pointer}
+.panel .close:hover{color:var(--ink)}
+.panel h2{font-size:16px;font-weight:700;margin:0 20px 6px 0;padding-right:40px}
+.panelmeta{font-size:12.5px;color:var(--mid);margin-bottom:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.flabel{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);margin:15px 0 3px}
+.fval{font-size:13.5px;line-height:1.55;color:var(--ink)}
+.panel .btns{margin-top:20px;flex-wrap:wrap}
+.panel .btn{padding:8px 16px;font-size:12.5px}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .18s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+
+@media(max-width:860px){
+ .side{display:none}
+ .main{padding:16px 14px 60px}
+ .row{flex-wrap:wrap;gap:6px 10px}
+ .row .nm{flex:1 1 100%;order:3}
+ .row .c{order:4}
+ .librow{flex-wrap:wrap}
+ .librow .s{flex:1 1 100%;white-space:normal}
+}
 </style>
 </head>
 <body>
-<div class="container">
-<h1>Send calendar</h1>
-<div class="subtitle">CasinoVibes &amp; Arcanebet &middot; RapidPace</div>
-
-<div class="switch">
-    <a href="index.html">CasinoVibes</a>
-    <a href="arcanebet.html">Arcanebet</a>
-    <a href="launch-plan.html">Launch plan</a>
+<div class="wrap">
+<aside class="side">
+  <div class="mark"><span class="dot" style="background:var(--ab)"></span><span class="dot" style="background:var(--cv)"></span>Send calendar</div>
+  <nav>
+    <a class="on" href="#week">This week <span class="n" id="n-week"></span></a>
+    <a href="#library">Template library <span class="n" id="n-lib"></span></a>
     <a href="journeys.html#cv">Journeys &amp; flows</a>
-    <a class="on" href="calendar.html">Send calendar</a>
+    <a href="launch-plan.html">Launch plan</a>
+    <a href="index.html">CasinoVibes index</a>
+    <a href="arcanebet.html">Arcanebet index</a>
+  </nav>
+  <div class="sidefoot">Previews only. Nothing here sends email or changes a live setting. Figures come from the CRM Hub and from Bogdan's send lists.</div>
+</aside>
+
+<main class="main">
+  <div class="chips">
+    <div class="chipset" id="brandchips">
+      <button class="chip" data-brand="all" aria-pressed="true">All brands</button>
+      <button class="chip" data-brand="cv" aria-pressed="false"><span class="dot" style="background:var(--cv)"></span>CasinoVibes</button>
+      <button class="chip" data-brand="ab" aria-pressed="false"><span class="dot" style="background:var(--ab)"></span>Arcanebet</button>
+    </div>
+    <div class="chipset" id="statechips">
+      <button class="chip" data-state="all" aria-pressed="true">All</button>
+      <button class="chip" data-state="ready" aria-pressed="false">Ready</button>
+      <button class="chip" data-state="prep" aria-pressed="false">Needs preparation</button>
+      <button class="chip" data-state="blocked" aria-pressed="false">Blocked</button>
+    </div>
+  </div>
+
+  <h1 id="week">This week <span class="tag">Previews only &ndash; nothing is sent</span></h1>
+  <p class="lede">Every send with a date, its brief as it stands in the CRM Hub, and a button that opens the template exactly as a player will receive it.</p>
+  <p class="lede small">Click any row for the full brief. Merge tags such as <code>{{username}}</code> stay unresolved in a preview, and the unsubscribe link only works once the send is attached to a Subscription in RapidPace.</p>
+  <div id="sends"></div>
+
+  <h1 id="library" style="margin-top:34px">Template library</h1>
+  <p class="lede small">Everything built so far, grouped by where it sits in the journey. Suomi and EUR are language and currency variations of the same template, not separate emails.</p>
+  <div id="lib"></div>
+</main>
 </div>
 
-<div class="statusbar">
-    <strong>For Amir and Bogdan.</strong> Every send with a date, and every template in the library, each with a button
-    that opens the live preview. The previews are the real HTML, so what you see is what the player gets, except that
-    merge tags such as <code>{{username}}</code> stay unresolved and the unsubscribe link only works once the send is
-    attached to a Subscription in RapidPace. Anything marked amber is waiting on information rather than on a build.
-</div>
+<div class="scrim" id="scrim"></div>
+<aside class="panel" id="panel" aria-hidden="true">
+  <button class="close" id="close">&times; Close</button>
+  <div id="panelbody"></div>
+</aside>
 
-<div class="section-title">This week</div>
-<div class="daygroup"><div class="dayhead"><h3>Friday 18 December</h3><span>Live today</span></div>
-<div class="send live"><div class="sendtop"><span class="time">16:30</span><span class="brand cv">CasinoVibes</span><span class="name">Penguin King Weekend Tournament</span><span class="status live">In RapidPace &middot; 7481</span></div><div class="meta"><b>Audience</b> 1,734 players from Bogdan's list of 18 Dec. Language FI 1,416 and EN 318, so Finnish is 82% of this send</div><div class="meta"><b>Offer</b> No bonus. Tournament runs Fri 12:00 to Sun 23:59 CET, every &euro;1 wagered is a point, top 10 share &euro;1,000</div><div class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-adhoc-18dec.html" target="_blank" rel="noopener">View</a><a class="btn alt" href="https://marcorapidpace.github.io/VBtech/cv-adhoc-18dec-fi.html" target="_blank" rel="noopener">Suomi</a></div></div>
-<div class="send live"><div class="sendtop"><span class="time">16:30</span><span class="brand ab">Arcanebet</span><span class="name">Penguin King Weekend Tournament</span><span class="status live">In RapidPace &middot; 7498</span></div><div class="meta"><b>Audience</b> 160 players from Bogdan's list of 18 Dec. Canada 57, New Zealand 24, rest of world 79</div><div class="meta"><b>Offer</b> Same tournament and prize split as CasinoVibes, Arcanebet voice and tokens</div><div class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/ab-adhoc-18dec.html" target="_blank" rel="noopener">View</a></div></div>
-</div>
-<div class="daygroup"><div class="dayhead"><h3>Saturday 19 December</h3><span>Drafted, not yet in RapidPace</span></div>
-<div class="send draft"><div class="sendtop"><span class="time">11:00</span><span class="brand cv">CasinoVibes</span><span class="name">12 Days of Christmas, Day 6</span><span class="status draft">Approved by Amir 16 Dec</span></div><div class="meta"><b>Audience</b> VIP, about 112, Metabase CV 654. Excludes EX VIP, EX VIP Closed-SE and Elite VIP</div><div class="meta"><b>Offer</b> Wager &euro;75, get a &euro;3 bonus. 1&times; wagering, &euro;5 max bet, 7 days. No bonus code</div><div class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-12days-day6.html" target="_blank" rel="noopener">View</a></div></div>
-<div class="send draft"><div class="sendtop"><span class="time">16:30</span><span class="brand cv">CasinoVibes</span><span class="name">Loyalty Club and Refer a Friend</span><span class="status draft">Approved by Amir 16 Dec</span></div><div class="meta"><b>Audience</b> About 1,734, Metabase CV 657, split on Language into FI and EN. Same email for VIP and non-VIP</div><div class="meta"><b>Offer</b> No offer. Coins earn up to 5&times; faster, plus the referral programme</div><div class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-loyalty-refer.html" target="_blank" rel="noopener">View</a><a class="btn alt" href="https://marcorapidpace.github.io/VBtech/cv-loyalty-refer-fi.html" target="_blank" rel="noopener">Suomi</a></div></div>
-</div>
-<div class="daygroup"><div class="dayhead"><h3>Sunday 20 December</h3><span>Drafted, waiting on the Hub</span></div>
-<div class="send draft"><div class="sendtop"><span class="time">11:00</span><span class="brand cv">CasinoVibes</span><span class="name">12 Days of Christmas, Day 7</span><span class="status draft">Approved by Amir 16 Dec</span></div><div class="meta"><b>Audience</b> VIP, same list as Day 6</div><div class="meta"><b>Offer</b> Two deposits of &euro;30 or more, get 20 free spins on Sweet Bonanza Xmas 2500</div><div class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-12days-day7.html" target="_blank" rel="noopener">View</a></div></div>
-<div class="send blocked"><div class="sendtop"><span class="time">16:30</span><span class="brand cv">CasinoVibes</span><span class="name">Pragmatic Sunday</span><span class="status blocked">Game and bonus code still to come from the Hub</span></div><div class="meta"><b>Audience</b> Non-VIP, about 386, Metabase CV 655, budget about &euro;400</div><div class="meta"><b>Offer</b> Deposit &euro;40, take 20 free spins at &euro;0.20 on a Pragmatic game</div><div class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-pragmatic-sunday.html" target="_blank" rel="noopener">View</a></div></div>
-<div class="send blocked"><div class="sendtop"><span class="time">16:30</span><span class="brand ab">Arcanebet</span><span class="name">Pragmatic Sunday</span><span class="status blocked">Game and bonus code still to come from the Hub</span></div><div class="meta"><b>Audience</b> Canada, New Zealand and rest of world, about 36, Metabase AB 484, budget about &euro;60</div><div class="meta"><b>Offer</b> Same offer as CasinoVibes</div><div class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/ab-pragmatic-sunday.html" target="_blank" rel="noopener">View</a></div></div>
-</div>
+<script>
+const BASE = "https://marcorapidpace.github.io/VBtech/";
+const SENDS = [{"brand": "cv", "date": "Fri 18 Dec", "time": "16:30", "group": "THIS WEEK", "name": "Penguin King Weekend Tournament", "status": "In RapidPace &middot; 7481", "scls": "ready", "cost": "&asymp; &euro;0", "who": "Marketing consent and a deposit in the last 90 days, or a current VIP label &middot; 1,734 players on Bogdan's list of 18 Dec. Language FI 1,416 and EN 318", "what": "No bonus. Every &euro;1 wagered in the tournament games is one point, the top ten share &euro;1,000 in bonus money with 1&times; wagering", "why": "Drive weekend play without spending bonus budget. Same tournament runs on both brands", "when": "Fri 18 Dec, 16:30 CET. Tournament window Fri 12:00 to Sun 23:59 CET", "measure": "Weekend wagering and tournament entries against the Hacksaw weekend of 11 Dec", "tmpl": [["English", "cv-adhoc-18dec.html"], ["Suomi", "cv-adhoc-18dec-fi.html"]]}, {"brand": "ab", "date": "Fri 18 Dec", "time": "16:30", "group": "THIS WEEK", "name": "Penguin King Weekend Tournament", "status": "In RapidPace &middot; 7498", "scls": "ready", "cost": "&asymp; &euro;0", "who": "160 players on Bogdan's list of 18 Dec. Canada 57, New Zealand 24, rest of world 79", "what": "Same tournament and prize split as CasinoVibes, in Arcanebet's voice and tokens", "why": "Hub: Penguin King Weekend Tournament &ndash; ArcaneBet", "when": "Fri 18 Dec, 16:30 CET", "measure": "Weekend wagering against the Hacksaw weekend of 11 Dec", "tmpl": [["English", "ab-adhoc-18dec.html"]]}, {"brand": "cv", "date": "Sat 19 Dec", "time": "11:00", "group": "THIS WEEK", "name": "12 Days of Christmas &ndash; Day 6 reminder (wager &euro;75)", "status": "Needs preparation &middot; player list from Metabase", "scls": "prep", "cost": "&asymp; &euro;0", "vip": true, "who": "VIP, about 112, Metabase CV 654. Excludes EX VIP, EX VIP Closed-SE and Elite VIP", "what": "Wager &euro;75 and get a &euro;3 bonus. 1&times; wagering, &euro;5 max bet, valid 7 days. No bonus code", "why": "Day 6 of the 12 Days campaign. These VIPs have had days 1 to 5", "when": "Sat 19 Dec, 11:00 CET", "measure": "Mission completions against days 1 to 5", "tmpl": [["English", "cv-12days-day6.html"]]}, {"brand": "cv", "date": "Sat 19 Dec", "time": "16:30", "group": "THIS WEEK", "name": "Loyalty Club + Refer a Friend", "status": "Needs preparation &middot; backoffice setup", "scls": "prep", "cost": "&asymp; &euro;0", "who": "About 1,734, Metabase CV 657, split on Language into FI and EN. Same email for VIP and non-VIP", "what": "No offer. Coins now earn up to 5&times; faster, 3&times; wagering on coin bonuses, plus the referral programme", "why": "Amir's approved copy. Level numbers only, never level names", "when": "Sat 19 Dec, 16:30 CET", "measure": "Loyalty page visits and referral link shares", "tmpl": [["English", "cv-loyalty-refer.html"], ["Suomi", "cv-loyalty-refer-fi.html"]]}, {"brand": "cv", "date": "Sun 20 Dec", "time": "11:00", "group": "THIS WEEK", "name": "12 Days of Christmas &ndash; Day 7 reminder (2 deposits of &euro;30+)", "status": "Needs preparation &middot; player list from Metabase", "scls": "prep", "cost": "&asymp; &euro;0", "vip": true, "who": "VIP, same list as Day 6", "what": "Two deposits of &euro;30 or more, then 20 free spins on Sweet Bonanza Xmas 2500", "why": "Day 7 of the 12 Days campaign", "when": "Sun 20 Dec, 11:00 CET", "measure": "Mission completions against days 1 to 6", "tmpl": [["English", "cv-12days-day7.html"]]}, {"brand": "cv", "date": "Sun 20 Dec", "time": "16:30", "group": "THIS WEEK", "name": "Pragmatic Sunday &ndash; Holiday Prize Express + deposit spins", "status": "Waiting on the Hub &middot; game and bonus code", "scls": "blocked", "cost": "&asymp; &euro;400", "who": "Non-VIP depositors of the last 14 days with no deposit since Fri 18 Dec 00:00 CET, marketing consent &middot; about 386 players, Metabase CV 655", "what": "20 free spins at &euro;0.20 on a Pragmatic game from Bogdan's lobby file, after a &euro;40 deposit. 1&times; wagering on winnings, max bet &euro;5", "why": "Sunday is the weakest deposit day. Pragmatic's Holiday Prize Express promotion with Sunday deposit spins", "when": "Sun 20 Dec, 16:30 CET", "measure": "Sunday depositors and claims against the last six Sundays. CasinoVibes Sunday average is about &euro;14.6k in deposits", "tmpl": [["English", "cv-pragmatic-sunday.html"]]}, {"brand": "ab", "date": "Sun 20 Dec", "time": "16:30", "group": "THIS WEEK", "name": "Pragmatic Sunday &ndash; Holiday Prize Express + deposit spins", "status": "Waiting on the Hub &middot; game and bonus code", "scls": "blocked", "cost": "&asymp; &euro;60", "who": "Non-VIP depositors of the last 14 days with no deposit since Fri 18 Dec 00:00 CET, marketing consent &middot; about 36 players, Metabase AB 484. Canada, New Zealand and rest of world", "what": "20 free spins at &euro;0.20 on a Pragmatic game from Bogdan's lobby file, after a &euro;40 deposit or the CAD / NZD equivalent. 1&times; wagering on winnings, max bet &euro;5", "why": "Same as CasinoVibes: Pragmatic's Holiday Prize Express with Sunday deposit spins", "when": "Sun 20 Dec, 16:30 CET", "measure": "Sunday depositors and claims against the last six Sundays", "tmpl": [["English", "ab-pragmatic-sunday.html"]]}];
+const LIB = [{"group": "Welcome and no deposit", "rows": [{"brand": "cv", "title": "One code stands between you and 150%", "files": ["cv-welcome-day0.html", "cv-fi-welcome-day0.html", "cv-welcome-day0-eur.html"]}, {"brand": "ab", "title": "Enter WinBlitz before you deposit", "files": ["ab-welcome-day0.html"]}, {"brand": "cv", "title": "GREATVIBES has not been used yet", "files": ["cv-no-deposit-day1.html", "cv-no-deposit-day1-eur.html"]}, {"brand": "ab", "title": "WinBlitz is still waiting", "files": ["ab-no-deposit-day1.html"]}, {"brand": "cv", "title": "Depositing takes about forty seconds", "files": ["cv-no-deposit-day3.html", "cv-fi-no-deposit-day3.html", "cv-no-deposit-day3-eur.html"]}, {"brand": "ab", "title": "Every way to deposit at Arcanebet", "files": ["ab-no-deposit-day3.html"]}, {"brand": "cv", "title": "Last note about your welcome bonus", "files": ["cv-no-deposit-day7.html", "cv-no-deposit-day7-eur.html"]}, {"brand": "ab", "title": "Last note about WinBlitz", "files": ["ab-no-deposit-day7.html"]}]}, {"group": "First deposit and early life", "rows": [{"brand": "cv", "title": "Three quick things to keep your bonus", "files": ["cv-first-deposit-confirmed.html", "cv-first-deposit-confirmed-eur.html"]}, {"brand": "ab", "title": "Play your free spins first", "files": ["ab-first-deposit-confirmed.html"]}, {"brand": "cv", "title": "Your first deposit with Pay N Play", "files": ["cv-first-deposit-help.html"]}, {"brand": "ab", "title": "Your first deposit with Interac", "files": ["ab-first-deposit-help.html"]}, {"brand": "cv", "title": "Your first week at CasinoVibes", "files": ["cv-first-week.html"]}, {"brand": "ab", "title": "Your first week at Arcanebet", "files": ["ab-first-week.html"]}, {"brand": "cv", "title": "Six promo days a week, no code needed", "files": ["cv-second-deposit-nudge.html"]}, {"brand": "ab", "title": "What is running this week", "files": ["ab-second-deposit-nudge.html"]}, {"brand": "cv", "title": "We've saved something special for you", "files": ["cv-conversion-boost.html"]}, {"brand": "cv", "title": "Three things running at CasinoVibes right now", "files": ["cv-quiet-3-days.html", "cv-quiet-3-days-fi.html"]}, {"brand": "ab", "title": "Three things running at Arcanebet right now", "files": ["ab-quiet-3-days.html"]}]}, {"group": "Weekly plan and boosts", "rows": [{"brand": "cv", "title": "Your week at CasinoVibes: 7-13 December", "files": ["cv-weekly-plan-nvip.html"]}, {"brand": "cv", "title": "Your week at CasinoVibes: 7-13 December", "files": ["cv-weekly-plan-vip.html"]}, {"brand": "cv", "title": "Your weekly boost: 100% up to &euro;200 + 50 free spins", "files": ["cv-weekly-boost.html"]}, {"brand": "ab", "title": "Your weekly boost: 100% up to &euro;200 + 50 free spins", "files": ["ab-weekly-boost.html"]}, {"brand": "cv", "title": "Your weekly VIP boost: 50% up to &euro;500", "files": ["cv-vip-weekly-boost.html"]}, {"brand": "ab", "title": "Your weekly VIP boost: 50% up to &euro;500", "files": ["ab-vip-weekly-boost.html"]}]}, {"group": "Weekend, tournaments and promotions", "rows": [{"brand": "cv", "title": "Your weekend at CasinoVibes: &euro;2,500 Christmas Draw", "files": ["cv-weekend.html"]}, {"brand": "ab", "title": "Your weekend at Arcanebet: win up to 1,000x your bet", "files": ["ab-weekend.html"]}, {"brand": "cv", "title": "Weekend Cashback: 15% back this weekend", "files": ["cv-cashback-reminder.html"]}, {"brand": "ab", "title": "Weekend Cashback Booster: 15% back this weekend", "files": ["ab-cashback-reminder.html"]}, {"brand": "cv", "title": "Play Together this weekend", "files": ["cv-play-together.html"]}, {"brand": "cv", "title": "Penguin King Weekend Tournament: &euro;1,000 up for grabs", "files": ["cv-adhoc-18dec.html", "cv-adhoc-18dec-a.html", "cv-adhoc-18dec-b.html", "cv-adhoc-18dec-fi.html", "cv-adhoc-18dec-a-fi.html", "cv-adhoc-18dec-b-fi.html"]}, {"brand": "ab", "title": "Penguin King Weekend Tournament: &euro;1,000 up for grabs", "files": ["ab-adhoc-18dec.html"]}, {"brand": "cv", "title": "Deposit &euro;40 today, take 20 free spins", "files": ["cv-pragmatic-sunday.html"]}, {"brand": "ab", "title": "Deposit &euro;40 today, take 20 free spins", "files": ["ab-pragmatic-sunday.html"]}, {"brand": "cv", "title": "Your bets now earn up to 5&times; more coins", "files": ["cv-loyalty-refer.html", "cv-loyalty-refer-fi.html"]}]}, {"group": "Newsletters", "rows": [{"brand": "cv", "title": "Your weekly New Games Newsletter is here", "files": ["cv-new-games.html"]}, {"brand": "ab", "title": "Your weekly New Games Newsletter is here", "files": ["ab-new-games.html"]}, {"brand": "cv", "title": "Your weekly VIP New Games Newsletter is here", "files": ["cv-new-games-vip.html"]}, {"brand": "ab", "title": "Your weekly VIP New Games Newsletter is here", "files": ["ab-new-games-vip.html"]}]}, {"group": "Lapsed and reactivation", "rows": [{"brand": "cv", "title": "Come back to a 100% deposit boost at CasinoVibes", "files": ["cv-lapsed-reactivation.html"]}, {"brand": "ab", "title": "Come back to a 100% deposit boost at Arcanebet", "files": ["ab-lapsed-reactivation.html"]}, {"brand": "cv", "title": "DECFUN ends tomorrow night", "files": ["cv-lapsed-reminder.html"]}, {"brand": "ab", "title": "DECFUN ends tomorrow night", "files": ["ab-lapsed-reminder.html"]}, {"brand": "cv", "title": "A VIP reload is waiting at CasinoVibes", "files": ["cv-vip-reactivation.html"]}, {"brand": "ab", "title": "A VIP reload is waiting at Arcanebet", "files": ["ab-vip-reactivation.html"]}, {"brand": "cv", "title": "VIPDECFUN ends tomorrow night", "files": ["cv-vip-reminder.html"]}, {"brand": "ab", "title": "VIPDECFUN ends tomorrow night", "files": ["ab-vip-reminder.html"]}]}, {"group": "Withdrawals", "rows": [{"brand": "cv", "title": "Your withdrawal is with our team", "files": ["cv-first-withdrawal.html"]}, {"brand": "ab", "title": "Your withdrawal is with our team", "files": ["ab-first-withdrawal.html"]}, {"brand": "cv", "title": "Your withdrawal is approved", "files": ["cv-withdrawal-approved.html", "cv-withdrawal-approved-fi.html"]}, {"brand": "ab", "title": "Your withdrawal is approved", "files": ["ab-withdrawal-approved.html"]}]}, {"group": "Other", "rows": [{"brand": "cv", "title": "Day 6: wager &euro;75, get a &euro;3 bonus", "files": ["cv-12days-day6.html"]}, {"brand": "cv", "title": "Day 7: two &euro;30 deposits, 20 free spins", "files": ["cv-12days-day7.html"]}]}];
+const BRANDNAME = {cv:"CasinoVibes", ab:"Arcanebet"};
+let fBrand = "all", fState = "all";
 
-<div class="section-title" style="margin-top:38px">Template library</div>
-<p class="meta" style="margin:0 0 14px">Everything built so far, grouped by where it sits in the journey. FI and EUR mark
-language and currency variants of the same template.</p>
-<div class="section-title">Welcome and no deposit</div><div class="lib">
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">One code stands between you and 150%</span><span class="btns"><a class="btn alt" href="https://marcorapidpace.github.io/VBtech/cv-fi-welcome-day0.html" target="_blank" rel="noopener">Suomi</a><a class="btn alt" href="https://marcorapidpace.github.io/VBtech/cv-welcome-day0-eur.html" target="_blank" rel="noopener">EUR</a><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-welcome-day0.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand ab">AB</span><span class="subj">Enter WinBlitz before you deposit</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/ab-welcome-day0.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">GREATVIBES has not been used yet</span><span class="btns"><a class="btn alt" href="https://marcorapidpace.github.io/VBtech/cv-no-deposit-day1-eur.html" target="_blank" rel="noopener">EUR</a><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-no-deposit-day1.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand ab">AB</span><span class="subj">WinBlitz is still waiting</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/ab-no-deposit-day1.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">Depositing takes about forty seconds</span><span class="btns"><a class="btn alt" href="https://marcorapidpace.github.io/VBtech/cv-fi-no-deposit-day3.html" target="_blank" rel="noopener">Suomi</a><a class="btn alt" href="https://marcorapidpace.github.io/VBtech/cv-no-deposit-day3-eur.html" target="_blank" rel="noopener">EUR</a><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-no-deposit-day3.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand ab">AB</span><span class="subj">Every way to deposit at Arcanebet</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/ab-no-deposit-day3.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">Last note about your welcome bonus</span><span class="btns"><a class="btn alt" href="https://marcorapidpace.github.io/VBtech/cv-no-deposit-day7-eur.html" target="_blank" rel="noopener">EUR</a><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-no-deposit-day7.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand ab">AB</span><span class="subj">Last note about WinBlitz</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/ab-no-deposit-day7.html" target="_blank" rel="noopener">View</a></span></div>
-</div>
-<div class="section-title">First deposit and early life</div><div class="lib">
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">Three quick things to keep your bonus</span><span class="btns"><a class="btn alt" href="https://marcorapidpace.github.io/VBtech/cv-first-deposit-confirmed-eur.html" target="_blank" rel="noopener">EUR</a><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-first-deposit-confirmed.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand ab">AB</span><span class="subj">Play your free spins first</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/ab-first-deposit-confirmed.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">Your first deposit with Pay N Play</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-first-deposit-help.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand ab">AB</span><span class="subj">Your first deposit with Interac</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/ab-first-deposit-help.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">Your first week at CasinoVibes</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-first-week.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand ab">AB</span><span class="subj">Your first week at Arcanebet</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/ab-first-week.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">Six promo days a week, no code needed</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-second-deposit-nudge.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand ab">AB</span><span class="subj">What is running this week</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/ab-second-deposit-nudge.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">We've saved something special for you</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-conversion-boost.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">Three things running at CasinoVibes right now</span><span class="btns"><a class="btn alt" href="https://marcorapidpace.github.io/VBtech/cv-quiet-3-days-fi.html" target="_blank" rel="noopener">Suomi</a><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-quiet-3-days.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand ab">AB</span><span class="subj">Three things running at Arcanebet right now</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/ab-quiet-3-days.html" target="_blank" rel="noopener">View</a></span></div>
-</div>
-<div class="section-title">Weekly plan and boosts</div><div class="lib">
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">Your week at CasinoVibes: 7-13 December</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-weekly-plan-nvip.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">Your week at CasinoVibes: 7-13 December</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-weekly-plan-vip.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">Your weekly boost: 100% up to &euro;200 + 50 free spins</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-weekly-boost.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand ab">AB</span><span class="subj">Your weekly boost: 100% up to &euro;200 + 50 free spins</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/ab-weekly-boost.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">Your weekly VIP boost: 50% up to &euro;500</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-vip-weekly-boost.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand ab">AB</span><span class="subj">Your weekly VIP boost: 50% up to &euro;500</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/ab-vip-weekly-boost.html" target="_blank" rel="noopener">View</a></span></div>
-</div>
-<div class="section-title">Weekend, tournaments and promotions</div><div class="lib">
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">Your weekend at CasinoVibes: &euro;2,500 Christmas Draw</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-weekend.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand ab">AB</span><span class="subj">Your weekend at Arcanebet: win up to 1,000x your bet</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/ab-weekend.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">Weekend Cashback: 15% back this weekend</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-cashback-reminder.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand ab">AB</span><span class="subj">Weekend Cashback Booster: 15% back this weekend</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/ab-cashback-reminder.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">Play Together this weekend</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-play-together.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">Penguin King Weekend Tournament: &euro;1,000 up for grabs</span><span class="btns"><a class="btn alt" href="https://marcorapidpace.github.io/VBtech/cv-adhoc-18dec-a.html" target="_blank" rel="noopener">A</a><a class="btn alt" href="https://marcorapidpace.github.io/VBtech/cv-adhoc-18dec-b.html" target="_blank" rel="noopener">B</a><a class="btn alt" href="https://marcorapidpace.github.io/VBtech/cv-adhoc-18dec-fi.html" target="_blank" rel="noopener">Suomi</a><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-adhoc-18dec.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand ab">AB</span><span class="subj">Penguin King Weekend Tournament: &euro;1,000 up for grabs</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/ab-adhoc-18dec.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">Deposit &euro;40 today, take 20 free spins</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-pragmatic-sunday.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand ab">AB</span><span class="subj">Deposit &euro;40 today, take 20 free spins</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/ab-pragmatic-sunday.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">Your bets now earn up to 5&times; more coins</span><span class="btns"><a class="btn alt" href="https://marcorapidpace.github.io/VBtech/cv-loyalty-refer-fi.html" target="_blank" rel="noopener">Suomi</a><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-loyalty-refer.html" target="_blank" rel="noopener">View</a></span></div>
-</div>
-<div class="section-title">Newsletters</div><div class="lib">
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">Your weekly New Games Newsletter is here</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-new-games.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand ab">AB</span><span class="subj">Your weekly New Games Newsletter is here</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/ab-new-games.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">Your weekly VIP New Games Newsletter is here</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-new-games-vip.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand ab">AB</span><span class="subj">Your weekly VIP New Games Newsletter is here</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/ab-new-games-vip.html" target="_blank" rel="noopener">View</a></span></div>
-</div>
-<div class="section-title">Lapsed and reactivation</div><div class="lib">
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">Come back to a 100% deposit boost at CasinoVibes</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-lapsed-reactivation.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand ab">AB</span><span class="subj">Come back to a 100% deposit boost at Arcanebet</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/ab-lapsed-reactivation.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">DECFUN ends tomorrow night</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-lapsed-reminder.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand ab">AB</span><span class="subj">DECFUN ends tomorrow night</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/ab-lapsed-reminder.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">A VIP reload is waiting at CasinoVibes</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-vip-reactivation.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand ab">AB</span><span class="subj">A VIP reload is waiting at Arcanebet</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/ab-vip-reactivation.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">VIPDECFUN ends tomorrow night</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-vip-reminder.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand ab">AB</span><span class="subj">VIPDECFUN ends tomorrow night</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/ab-vip-reminder.html" target="_blank" rel="noopener">View</a></span></div>
-</div>
-<div class="section-title">Withdrawals</div><div class="lib">
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">Your withdrawal is with our team</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-first-withdrawal.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand ab">AB</span><span class="subj">Your withdrawal is with our team</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/ab-first-withdrawal.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">Your withdrawal is approved</span><span class="btns"><a class="btn alt" href="https://marcorapidpace.github.io/VBtech/cv-withdrawal-approved-fi.html" target="_blank" rel="noopener">Suomi</a><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-withdrawal-approved.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand ab">AB</span><span class="subj">Your withdrawal is approved</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/ab-withdrawal-approved.html" target="_blank" rel="noopener">View</a></span></div>
-</div>
-<div class="section-title">Other</div><div class="lib">
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">Day 6: wager &euro;75, get a &euro;3 bonus</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-12days-day6.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">Day 7: two &euro;30 deposits, 20 free spins</span><span class="btns"><a class="btn" href="https://marcorapidpace.github.io/VBtech/cv-12days-day7.html" target="_blank" rel="noopener">View</a></span></div>
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">Championship p&auml;&auml;ttyy tiistaina &ndash; nelj&auml; p&auml;iv&auml;&auml; aikaa</span><span class="btns"><a class="btn alt" href="https://marcorapidpace.github.io/VBtech/cv-adhoc-18dec-a-fi.html" target="_blank" rel="noopener">Suomi</a></span></div>
-<div class="libitem"><span class="brand cv">CV</span><span class="subj">Joulun arvonta: viikko j&auml;ljell&auml;</span><span class="btns"><a class="btn alt" href="https://marcorapidpace.github.io/VBtech/cv-adhoc-18dec-b-fi.html" target="_blank" rel="noopener">Suomi</a></span></div>
-</div>
+function vlabel(f){
+  if (/-fi\.html$|^cv-fi-/.test(f)) return "Suomi";
+  if (/-eur\.html$/.test(f)) return "EUR";
+  if (/-a\.html$/.test(f)) return "A";
+  if (/-b\.html$/.test(f)) return "B";
+  return "View";
+}
+function btn(f, pri){
+  const l = vlabel(f);
+  return '<a class="btn'+((pri && l==="View")?" pri":"")+'" href="'+BASE+f+'" target="_blank" rel="noopener">'+l+'</a>';
+}
 
-<div class="foot">
-Previews are served from GitHub Pages and update within a minute or two of a change. If a preview looks out of date,
-add <code>?v=</code> and anything after it to the address to force a fresh copy.
-</div>
+function renderSends(){
+  const list = SENDS.filter(s => (fBrand==="all"||s.brand===fBrand) && (fState==="all"||s.scls===fState));
+  document.getElementById("n-week").textContent = list.length;
+  const days = [];
+  list.forEach(s => {
+    let d = days.find(x => x.date === s.date);
+    if (!d) { d = {date:s.date, items:[]}; days.push(d); }
+    d.items.push(s);
+  });
+  const html = days.map(d =>
+    '<div class="card"><div class="grouplabel" style="margin-top:0">'+d.date+' <span class="n">'+d.items.length+'</span></div>' +
+    d.items.map(s =>
+      '<div class="row" data-id="'+SENDS.indexOf(s)+'">' +
+        '<span class="t">'+s.time+'</span>' +
+        '<span class="bchip '+s.brand+'">'+(s.brand==="cv"?"CV":"AB")+'</span>' +
+        '<span class="nm">'+s.name+(s.vip?'<span class="vip">VIP</span>':'')+'</span>' +
+        '<span class="c">'+s.cost+'</span>' +
+        '<span class="pill '+s.scls+'">'+s.status+'</span>' +
+      '</div>').join("") +
+    '</div>').join("");
+  document.getElementById("sends").innerHTML = html || '<div class="card"><p class="lede" style="margin:6px 0">Nothing matches that filter.</p></div>';
+}
 
-</div>
+function renderLib(){
+  let n = 0;
+  const html = LIB.map(g => {
+    const rows = g.rows.filter(r => fBrand==="all" || r.brand===fBrand);
+    if (!rows.length) return "";
+    n += rows.length;
+    return '<div class="grouplabel">'+g.group+' <span class="n">'+rows.length+'</span></div><div class="card" style="padding-top:8px">' +
+      rows.map(r =>
+        '<div class="librow"><span class="bchip '+r.brand+'">'+(r.brand==="cv"?"CV":"AB")+'</span>' +
+        '<span class="s">'+r.title+'</span><span class="btns">'+r.files.map(f=>btn(f,true)).join("")+'</span></div>'
+      ).join("") + '</div>';
+  }).join("");
+  document.getElementById("lib").innerHTML = html;
+  document.getElementById("n-lib").textContent = n;
+}
+
+function openPanel(i){
+  const s = SENDS[i];
+  document.getElementById("panelbody").innerHTML =
+    '<h2>'+s.name+'</h2>' +
+    '<div class="panelmeta"><span class="bchip '+s.brand+'">'+BRANDNAME[s.brand]+'</span>'+s.date+' &middot; '+s.time+' CET' +
+      '<span class="pill '+s.scls+'">'+s.status+'</span></div>' +
+    '<div class="flabel">Who</div><div class="fval">'+s.who+'</div>' +
+    '<div class="flabel">What</div><div class="fval">'+s.what+'</div>' +
+    '<div class="flabel">Why</div><div class="fval">'+s.why+'</div>' +
+    '<div class="flabel">When</div><div class="fval">'+s.when+'</div>' +
+    '<div class="flabel">Bonus cost</div><div class="fval">'+s.cost+'</div>' +
+    '<div class="flabel">Measure</div><div class="fval">'+s.measure+'</div>' +
+    '<div class="flabel">Template</div>' +
+    '<div class="btns">'+s.tmpl.map(t=>'<a class="btn'+(t[0]==="English"?" pri":"")+'" href="'+BASE+t[1]+'" target="_blank" rel="noopener">'+t[0]+'</a>').join("")+'</div>';
+  document.getElementById("panel").classList.add("open");
+  document.getElementById("panel").setAttribute("aria-hidden","false");
+  document.getElementById("scrim").classList.add("on");
+}
+function closePanel(){
+  document.getElementById("panel").classList.remove("open");
+  document.getElementById("panel").setAttribute("aria-hidden","true");
+  document.getElementById("scrim").classList.remove("on");
+}
+
+document.getElementById("sends").addEventListener("click", e => {
+  const r = e.target.closest(".row"); if (r) openPanel(+r.dataset.id);
+});
+document.getElementById("close").addEventListener("click", closePanel);
+document.getElementById("scrim").addEventListener("click", closePanel);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closePanel(); });
+
+function wire(id, key){
+  document.getElementById(id).addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    [...e.currentTarget.querySelectorAll(".chip")].forEach(c => c.setAttribute("aria-pressed", String(c === b)));
+    if (key === "brand") fBrand = b.dataset.brand; else fState = b.dataset.state;
+    renderSends(); renderLib(); closePanel();
+  });
+}
+wire("brandchips","brand"); wire("statechips","state");
+renderSends(); renderLib();
+</script>
 </body>
 </html>
