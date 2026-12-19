@@ -1,3 +1,14 @@
+# =============================================================================
+#  SYNC: READ THIS BEFORE EDITING
+#
+#  The twice-daily Hub sync rebuilds SENDS from the CRM Hub. That is correct.
+#  But it must NOT remove the OVERRIDES block or the apply_overrides() call
+#  further down. They hold decisions taken after the Hub was last written, and
+#  without them the sync reverts live facts twice a day.
+#
+#  Rebuild SENDS and LIB freely. Leave OVERRIDES and apply_overrides() alone.
+# =============================================================================
+
 import re, glob, json
 
 BASE = ""   # relative: works on GitHub Pages and inside the Claude artifact (sandbox blocks cross-origin iframes)
@@ -267,6 +278,7 @@ function openPanel(i){
     '<h2>'+s.name+'</h2>' +
     '<div class="panelmeta"><span class="bchip '+s.brand+'">'+BRANDNAME[s.brand]+'</span>'+s.date+' &middot; '+s.time+' CET' +
       '<span class="pill '+s.scls+'">'+s.status+'</span></div>' +
+    (s.hubdiff ? '<div class="flabel" style="color:var(--warn)">Ahead of the Hub</div>' + '<div class="fval" style="border-left:3px solid var(--warn);padding-left:10px">'+s.hubdiff+'</div>' : '') +
     '<div class="flabel">Who</div><div class="fval">'+s.who+'</div>' +
     '<div class="flabel">What</div><div class="fval">'+s.what+'</div>' +
     '<div class="flabel">Why</div><div class="fval">'+s.why+'</div>' +
@@ -433,6 +445,59 @@ if left: lib.append(dict(group="Other", rows=[dict(brand=('cv' if f.startswith('
 shell = SHELL
 import subprocess
 BUILD = subprocess.check_output(['git','rev-parse','--short','HEAD']).decode().strip()
+
+# ---------------------------------------------------------------- overrides
+# Decisions taken after the Hub was last written. The sync rebuilds SENDS from
+# the Hub, so without this it reverts them on every run. Each entry says who
+# decided and when, and shows on the card as "Ahead of the Hub" so nobody reads
+# the calendar as agreeing with a Hub that says something else.
+#
+# Clear an entry the moment the Hub catches up. This is a holding pen, not a
+# second source of truth: if an entry is still here in a week, chase the Hub.
+OVERRIDES = [
+ dict(match=("cv", "Sun 20 Dec", "16:30"),
+      by="Amir, 18 Dec 16:51 (offer) and Bogdan, 18 Dec 17:06 (game and code)",
+      was="20 free spins at &euro;0.20 on an unnamed Pragmatic game, no code, &asymp; &euro;400",
+      set=dict(status="Ready &middot; Fruit Party, FRUITPARTYGO", scls="ready",
+               cost="&asymp; &euro;1,200"),
+      sub=[("20 free spins", "60 free spins"),
+           ("a Pragmatic game Bogdan picks from the lobby file", "Fruit Party, code FRUITPARTYGO"),
+           ("a Pragmatic game from the lobby file (Bogdan)", "Fruit Party, code FRUITPARTYGO"),
+           ("Pragmatic game from the lobby file (Bogdan)", "Fruit Party, code FRUITPARTYGO"),
+           ("valid 7 days", "valid 7 days once activated")]),
+ dict(match=("ab", "Sun 20 Dec", "16:30"),
+      by="Amir, 18 Dec 16:51 (offer) and Bogdan, 18 Dec 17:06 (game and code)",
+      was="20 free spins at &euro;0.20 on an unnamed Pragmatic game, no code, &asymp; &euro;60",
+      set=dict(status="Ready &middot; Fruit Party, FRUITPARTYGO", scls="ready",
+               cost="&asymp; &euro;180"),
+      sub=[("20 free spins", "60 free spins"),
+           ("a Pragmatic game from the lobby file (Bogdan)", "Fruit Party, code FRUITPARTYGO"),
+           ("Pragmatic game from the lobby file (Bogdan)", "Fruit Party, code FRUITPARTYGO"),
+           ("Max bet &euro;5", "Max bet &euro;5, 7 days once activated")]),
+]
+
+def apply_overrides(sends):
+    hit = 0
+    for o in OVERRIDES:
+        brand, date, time = o["match"]
+        for s in sends:
+            if (s.get("brand"), s.get("date"), s.get("time")) == (brand, date, time):
+                s.update(o["set"])
+                for find, repl in o.get("sub", []):
+                    for k, v in list(s.items()):
+                        if isinstance(v, str) and find in v and repl not in v:
+                            s[k] = v.replace(find, repl)
+                s["hubdiff"] = ("The Hub still says: " + o["was"] + ". Changed by " + o["by"]
+                                + ". The calendar follows the decision, the Hub has not been updated yet.")
+                hit += 1
+    missed = len(OVERRIDES) - hit
+    if missed:
+        print("  !! %d override(s) matched nothing: check the date or time still exists" % missed)
+    return hit
+
+_n = apply_overrides(SENDS)
+print("overrides applied:", _n, "of", len(OVERRIDES))
+
 out = shell.replace('{{BUILD}}', BUILD).replace('{{BASE}}', BASE).replace('{{SENDS}}', json.dumps(SENDS)).replace('{{LIB}}', json.dumps(lib))
 open('calendar.html','w',encoding='utf-8').write(out)
 open('index.html','w',encoding='utf-8').write(out)   # the calendar is the landing page

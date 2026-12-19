@@ -22,11 +22,29 @@ they are for. The CRM is the live system and may not.
 
 Two things follow:
 
-- The twice-daily sync rebuilds the calendar from the Hub, so anything in a template that the
-  Hub does not know about is reverted at the next run. That is the rule working, not a bug.
-  The fix is always to update the Hub, never to special-case the sync.
 - When Marco does say otherwise, write down what he authorised, so the next run can tell a
   deliberate override from drift.
+- The twice-daily sync rebuilds the calendar from the Hub, so anything the Hub does not know
+  about is reverted at the next run.
+
+### Calendar overrides
+
+An earlier version of this file said to fix that only by updating the Hub and never to
+special-case the sync. Marco overruled that on 19 December, after the sync reverted the same
+Sunday offer three times: the calendar has to show what Amir actually decided, and waiting on
+a Hub edit meant Amir and Bogdan reading a stale offer and a cost a third of the real one.
+
+So `tools-mkcalendar.py` carries an `OVERRIDES` list, applied after SENDS is built. It is a
+holding pen, not a second source of truth, and it is deliberately awkward in three ways:
+
+- every entry records who decided and when,
+- the card shows an **Ahead of the Hub** block saying what the Hub still says, so nobody reads
+  the calendar as agreeing with a Hub that does not,
+- substitutions are scoped to one send, so a genuine 20 free spins elsewhere is untouched.
+
+**Clear an entry the moment the Hub catches up.** If one is still there a week later, the
+answer is not a better override, it is to chase the Hub. The CRM rule above is unchanged:
+overrides live in the calendar, never in RapidPace.
 
 ## Pages
 
