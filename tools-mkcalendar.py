@@ -181,7 +181,7 @@ html[data-theme="ab"] .bchip.ab{background:rgba(255,185,96,.14);color:#FFB960;bo
   </div>
 
   <h1 id="week">This week <span class="tag">Previews only &ndash; nothing is sent</span></h1>
-  <p class="lede">18 to 20 December. Every send with its brief as it stands in the CRM Hub, and a button that opens the template exactly as a player will receive it.</p>
+  <p class="lede">18 to 21 December. Every send with its brief as it stands in the CRM Hub, and a button that opens the template exactly as a player will receive it.</p>
   <p class="lede small">Click a card for the full brief. Merge tags such as <code>{{username}}</code> stay unresolved in a preview, and the unsubscribe link only works once the send is attached to a Subscription in RapidPace. Earlier days of the week, with their results, are in the Hub.</p>
   <div class="week" id="sends"></div>
 
@@ -410,6 +410,64 @@ SENDS = [
       when="Sun 20 Dec, 16:30 CET",
       measure="Sunday depositors and claims vs the last 6 Sundays (CV Sunday average about &euro;14.6k deposits)",
       tmpl=[("English","ab-pragmatic-sunday.html")]),
+
+ dict(brand="cv", date="Mon 21 Dec", time="11:00", group="NEXT WEEK",
+      name="12 Days of Christmas &ndash; Day 8 reminder (win 50x in one spin)",
+      status="Needs preparation &middot; player list from Metabase", scls="prep", cost="&asymp; &euro;0", vip=True,
+      who="CasinoVibes VIPs eligible for 12 Days of Christmas (Potential VIP, Bronze, Silver, Gold, Platinum VIP, Recently Lapsed VIP, Dormant VIP; EX VIP excluded), marketing consent &middot; about 107 players &middot; Metabase CV 654 (live)",
+      what="Day 8 (21.12) of 12 Days of Christmas: win 50x in one spin &rarr; &euro;4 bonus. Press Join on today's page before playing; real money only on Jingle Vibes games. Reward credited within 24 h, 1&times; wagering, max bet &euro;5, 7 days",
+      why="Players must press Join on each day's page before playing, so a daily reminder of that day's mission drives participation. No extra bonus",
+      when="Mon 21 Dec, 11:00 CET",
+      measure="Daily joiners and completions per mission"),
+ dict(brand="cv", date="Mon 21 Dec", time="11:00", group="NEXT WEEK",
+      name="Christmas VIP free spins &ndash; CasinoVibes",
+      status="Needs preparation &middot; proposed offer", scls="prep", cost="&asymp; &euro;300", vip=True,
+      who="CasinoVibes VIP tiers Bronze VIP to Platinum VIP (VIP labels), all markets, marketing consent; Potential, Dormant and EX VIP excluded &middot; about 84 players &middot; Metabase CV 661 (live)",
+      what="Subject: Your Christmas free spins are here. 50 free spins on Pragmatic Christmas version of a popular low/medium-volatility title &ndash; team picks, no deposit needed. Max bet &euro;5",
+      why="Black Friday VIP free spins (GatesofOlympus1000VIP) by segment, 7 days after the drop: VIP tiers 116 credited &rarr; 87 depositors, &euro;38,838 deposits, &euro;199 converted, GGR &euro;20,360. Dormant players 0 of 136 deposited, so they are left out. Followed next day by the Christmas &amp; New Year VIP deposit offer",
+      when="Mon 21 Dec, 11:00 CET",
+      measure="Depositors within 7 days, compared with Black Friday"),
+ dict(brand="ab", date="Mon 21 Dec", time="11:00", group="NEXT WEEK",
+      name="Christmas VIP free spins &ndash; ArcaneBet",
+      status="Needs preparation &middot; proposed offer", scls="prep", cost="&asymp; &euro;200", vip=True,
+      who="ArcaneBet VIP tiers Bronze VIP to Platinum VIP (VIP labels), marketing consent; Potential, Dormant and EX VIP excluded &middot; about 19 players &middot; Metabase AB 499 (live, by market slot)",
+      what="Subject: Your Christmas free spins are here. 50 free spins on Pragmatic Christmas version of a popular low/medium-volatility title &ndash; team picks, no deposit needed (or CAD/NZD). Max bet &euro;5",
+      why="Black Friday VIP free spins (GatesofOlympus1000VIP) by segment, 7 days after the drop: VIP tiers 21 credited &rarr; 17 depositors, &euro;13,017 deposits, &euro;152 converted, GGR &euro;12,280. Dormant players 0 of 303 deposited, so they are left out. ArcaneBet weekly VIP deposit matches are too small to back (5 depositors over two sends) and are not planned",
+      when="Mon 21 Dec, 11:00 CET",
+      measure="Depositors within 7 days, compared with Black Friday"),
+ dict(brand="cv", date="Mon 21 Dec", time="15:00", group="NEXT WEEK",
+      name="External G1 &middot; Offer C &ndash; 20 Christmas free spins (Christmas Big Bass Bonanza) (FI + EN)",
+      status="Needs preparation &middot; proposed offer", scls="prep", cost="&asymp; &euro;50",
+      who="External database, group 1: SendGrid lists EXT Offer Test G1 FI (55) + G1 EN (531) (15.12) &middot; about 586 players",
+      what="Free spins on Christmas Big Bass Bonanza (Pragmatic), no deposit needed. 1x wagering on winnings. Max bet &euro;5",
+      why="Acquisition from the pooled external lists. Three offers run side by side on the same day so we can see which converts; every contact gets one email every 5 days, and the offers rotate between groups",
+      when="Mon 21 Dec, 15:00 CET",
+      measure="Per group: sign-ups (btag 90254055 + sign-up code or email match to the group list) and first depositors (VIBEPLUS2 claim or deposit by email match), compared across the three offers sent the same day"),
+ dict(brand="cv", date="Mon 21 Dec", time="15:00", group="NEXT WEEK",
+      name="External G2 &middot; Offer B &ndash; Christmas Draw (FI + EN)",
+      status="Needs preparation &middot; backoffice setup", scls="prep", cost="&asymp; &euro;50",
+      who="External database, group 2: SendGrid lists EXT Offer Test G2 FI (55) + G2 EN (530) (15.12) &middot; about 585 players",
+      what="Wave 2 (21.12), group 2: Offer B: Christmas Draw &ndash; sign up and play Jingle Vibes games: 1 ticket per &euro;10 real-money wagered, &euro;2,500 shared by 100 winners, drawn 25 Dec",
+      why="Acquisition from the pooled external lists. Three offers run side by side on the same day so we can see which converts; every contact gets one email every 5 days, and the offers rotate between groups",
+      when="Mon 21 Dec, 15:00 CET",
+      measure="Per group: sign-ups (btag 90254055 + sign-up code or email match to the group list) and first depositors (VIBEPLUS2 claim or deposit by email match), compared across the three offers sent the same day"),
+ dict(brand="cv", date="Mon 21 Dec", time="15:00", group="NEXT WEEK",
+      name="External G3 &middot; Offer A &ndash; 5 free spins (The Dog House Megaways) (FI + EN)",
+      status="Needs preparation &middot; proposed offer", scls="prep", cost="&asymp; &euro;50",
+      who="External database, group 3: SendGrid lists EXT Offer Test G3 FI (55) + G3 EN (530) (15.12) &middot; about 585 players",
+      what="Free spins on The Dog House Megaways (Pragmatic), no deposit needed. 1x wagering on winnings. Max bet &euro;5",
+      why="Acquisition from the pooled external lists. Three offers run side by side on the same day so we can see which converts; every contact gets one email every 5 days, and the offers rotate between groups",
+      when="Mon 21 Dec, 15:00 CET",
+      measure="Per group: sign-ups (btag 90254055 + sign-up code or email match to the group list) and first depositors (VIBEPLUS2 claim or deposit by email match), compared across the three offers sent the same day"),
+ dict(brand="cv", date="Mon 21 Dec", time="&mdash;", group="NEXT WEEK",
+      name="Weekly Plan &ndash; what's on this week at CasinoVibes",
+      status="Proposed", scls="prep", cost="&asymp; &euro;0",
+      who="All active non-VIP CasinoVibes players with marketing consent (same list as 7 Dec). No Metabase list linked yet",
+      what="Subject: What's on this week at CasinoVibes. This week's live promotions. No extra bonus",
+      why="A Monday overview of everything live that week (Monday Featured Spins, Game of the Week, Thursday Spin Drop, the weekend tournament, Saturday Reload, 7-Day Vibes, Refer a Friend). No bonus of its own. First sent 7 Dec: 3,690 delivered, 34.9% opens, 7.8% clicks &ndash; the best clicks of any non-VIP CasinoVibes email in the Hub",
+      when="Mon 21 Dec, time not set",
+      measure="Clicks and claims on the week's promotions; depositors during the week",
+      tmpl=[("English","cv-weekly-plan-nvip.html")]),
 ]
 
 GROUPS = [
