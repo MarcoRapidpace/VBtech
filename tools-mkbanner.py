@@ -78,15 +78,36 @@ def build(kind, src, out):
             # there and leave the subject where the artist put it.
             x0 = x1 - new_w
     else:
-        # Too tall. Centre the window on where the artwork actually sits
-        # rather than on the middle of the frame: these frames hang their
-        # subject low, and an even trim clips the game logo off the bottom.
+        # Too tall for the target, so there is height to give away and, often,
+        # room to slide sideways as well. Two corrections, in this order.
+        a = np.asarray(im.convert("RGB")).astype(int)
+        def weight(x_lo, x_hi, y_lo, y_hi, axis):
+            d = np.abs(a[y_lo:y_hi, x_lo:x_hi] - np.array(bg)).sum(axis=2)
+            return d.sum(axis=axis)
+
+        # 1. Sideways. Filling the frame is not the same as looking centred:
+        #    the Arcanebet Fruit Party art puts its weight well right of the
+        #    middle, leaving flat teal down the left. Slide onto the artwork's
+        #    own centre of mass, as far as the content box allows, and only
+        #    while the window still beats the target width so centring never
+        #    costs sharpness.
+        col = weight(x0, x1, y0, y1, 0)
+        cx = x0 + int(round((col * np.arange(w)).sum() / max(col.sum(), 1)))
+        widest = 2 * min(cx - x0, x1 - cx)
+        if tw <= widest < w and int(round(widest / target)) <= h:
+            print("      centred on the artwork, %dpx off the middle"
+                  % abs(cx - (x0 + x1) // 2))
+            x0, x1 = cx - widest // 2, cx + widest // 2
+            w = x1 - x0
+
+        # 2. Up and down, and here the rule is anchor low, not centre. These
+        #    frames stand the game logo along the bottom edge and float loose
+        #    fruit and sparks along the top. A centred trim takes a bite out
+        #    of the logo, which is the one part a player reads: it cut "PARTY"
+        #    in half on this very band. Losing the top of a glow costs nothing.
         new_h = int(round(w / target))
-        a = np.asarray(im.convert("RGB")).astype(int)[y0:y1, x0:x1]
-        strength = np.abs(a - np.array(bg)).sum(axis=2).sum(axis=1)
-        centre = y0 + int(round((strength * np.arange(h)).sum() / max(strength.sum(), 1)))
-        top = min(max(centre - new_h // 2, y0), y1 - new_h)
-        y0, y1 = top, top + new_h
+        y0 = y1 - new_h
+
     crop = im.crop((x0, y0, x1, y1)).convert("RGB")
     crop = crop.resize((tw, th), Image.LANCZOS)
     os.makedirs(os.path.dirname(out), exist_ok=True)
