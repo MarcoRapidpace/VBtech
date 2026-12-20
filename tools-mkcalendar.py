@@ -384,8 +384,8 @@ SENDS = [
 
  dict(brand="cv", date="Sun 20 Dec", time="11:00", group="THIS WEEK",
       name="12 Days of Christmas &ndash; Day 7 reminder (2 deposits of &euro;30+)",
-      status="Templates ready &middot; 7508 EN + 7509 FI &middot; needs the list", scls="prep", cost="&asymp; &euro;0", vip=True,
-      who="CasinoVibes VIPs eligible for 12 Days of Christmas (Potential VIP, Bronze, Silver, Gold, Platinum, Recently Lapsed VIP, Dormant VIP; EX VIP excluded), marketing consent &middot; about 107 players &middot; Metabase CV 654 (live) &middot; split by language as on Day 6: Suomi 80, English 29",
+      status="Ready &middot; 7508 EN + 7509 FI &middot; lists sent", scls="ready", cost="&asymp; &euro;0", vip=True,
+      who="CasinoVibes VIPs eligible for 12 Days of Christmas (Potential VIP, Bronze, Silver, Gold, Platinum, Recently Lapsed VIP, Dormant VIP; EX VIP excluded), marketing consent &middot; 108 on the CV 654 export of 20 Dec 09:07, split by country: Suomi 80, English 28 (one English player from Day 6 has dropped off)",
       what="Day 7 (20.12) of 12 Days of Christmas: 2 deposits of &euro;30+ &rarr; 20 free spins on Sweet Bonanza Xmas 2500. Press Join on today's page before playing; real money only on Jingle Vibes games. Reward credited within 24 h, 1&times; wagering, max bet &euro;5, 7 days",
       why="Players must press Join on each day's page before playing, so a daily reminder of that day's mission drives participation. No extra bonus",
       when="Sun 20 Dec, 11:00 CET",
