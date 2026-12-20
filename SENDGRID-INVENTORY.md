@@ -116,3 +116,31 @@ So CasinoVibes splits, and the Pragmatic Sunday list of 290 split 257 Finnish to
 Arcanebet stays in one English send, which matches both its history and its list: of 30 players,
 14 are in Canada, 5 in New Zealand, 4 in Ireland and 4 in Finland, and there is no Arcanebet
 Finnish template.
+
+### Every sender identity in SendGrid, and its reply-to (read 20 December 2026)
+
+From Marketing, Senders. Twelve identities.
+
+| Nickname | From | Reply-to |
+|---|---|---|
+| arcanebet Non Pomo | `info@info.arcanebet.com` | `cs@vbtech.ai` |
+| arcanebet Promotional | `news@news.arcanebet.com` | `cs@vbtech.ai` |
+| VIP team arcanebet | `vip@support.arcanebet.com` | `cs@vbtech.ai` |
+| AB hello bare | `hello@arcanebet.com` | `cs@vbtech.ai` |
+| AB hello mail | `hello@mail.arcanebet.com` | `cs@vbtech.ai` |
+| support@promo.casinovibes.com | `support@promo.casinovibes.com` | `cs@vbtech.ai` |
+| VIP team Casinovibes | `vip@support.casinovibes.com` | `cs@vbtech.ai` |
+| CV hello bare | `hello@casinovibes.com` | `cs@vbtech.ai` |
+| CV hello mail | `hello@mail.casinovibes.com` | `cs@vbtech.ai` |
+| arcanebet noreply | `noreply@info.arcanebet.com` | itself |
+| CV no-reply | `noreply@casinovibes.com` | itself |
+| BZ no-reply | `noreply@boomzy.com` | itself |
+
+Every marketing identity on both brands replies to **`cs@vbtech.ai`**, with no exceptions. Only
+the three no-reply identities reply to themselves, and none of those sends marketing. So the
+Reply to Email we set on each RapidPace campaign at Step 1 matches SendGrid exactly, and there
+is nothing to change.
+
+Two identities not in the earlier note: `news@news.arcanebet.com` (arcanebet Promotional) and
+`vip@support.arcanebet.com` (the Arcanebet VIP team), which is the Arcanebet counterpart of the
+CasinoVibes VIP sender. Boomzy is a third brand on the same account and is nothing to do with us.
