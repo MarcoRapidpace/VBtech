@@ -80,3 +80,39 @@ Not yet confirmed (not in the competition engine; emails feature them only once 
 
 Check against the live site: the Hub lists Monday Featured Spins with code AngelvsSinner, but the live page on 10 Dec says
 Sugar Supreme Powernudge with code SugarSupremeSpins (€25 deposit, 25 spins at €0.20, 1x in 24h). Templates follow the site.
+
+## Which sends went out in which language (read from SendGrid, 20 December 2026)
+
+Marco asked before the Pragmatic Sunday send. Read from Marketing, Single Sends, the 50 most
+recent (8 Dec to 18 Dec).
+
+**CasinoVibes splits by language on some programmes and not others.**
+
+| Split into two sends | Finnish only | One send, no language in the name |
+|---|---|---|
+| 12 Days of Christmas VIP reminders, every single day: `CV FI` about 72 delivered and `CV Others` 41 to 45 | `14.12 Play Together Bonus Hunts CV FI`, 2,763 delivered | `17.12 New Games Newsletter NVIP CV`, 8,215 |
+| External acquisition G1, G2, G3: `CV FI` about 50 and `CV EN` about 530 | | `14.12 Weekly Plan NVIP CV`, 3,507 |
+| | | `11.12 Hacksaw Weekend Tournament CV`, 2,819 |
+| | | `08.12 High-Mid Value Weekly DECBOOST200 CV`, 1,459 |
+| | | every Lapsed send, and VIP Weekly |
+
+Note the naming: on the 12 Days sends the non-Finnish half is called **Others**, not EN. Only the
+external acquisition lists use EN.
+
+**Arcanebet has never split.** Not one send in the window carries a language: the two New Games
+Newsletters (7,997 and 8,470), the Hacksaw Weekend Tournament, all four Lapsed sends, VIP
+VIPDEC500 and DECBOOST200. All single language.
+
+### What that means for us, and why we are not copying it
+
+On historic practice a non-VIP weekend offer is one English send: the Hacksaw Weekend Tournament
+went to 2,819 in a single mail, and that is the same audience shape as Pragmatic Sunday. But
+Play Together shows they will mail 2,763 in Finnish when they decide to, so the single send is a
+habit rather than a rule, and Marco's instruction is to follow the playbook over what SendGrid
+happens to have done. The 19 December Loyalty and Refer a Friend send already went 1,415 Finnish
+to 316 English on that same list.
+
+So CasinoVibes splits, and the Pragmatic Sunday list of 290 split 257 Finnish to 33 English.
+Arcanebet stays in one English send, which matches both its history and its list: of 30 players,
+14 are in Canada, 5 in New Zealand, 4 in Ireland and 4 in Finland, and there is no Arcanebet
+Finnish template.
