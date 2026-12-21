@@ -286,25 +286,29 @@ function openPanel(i){
     '<div class="flabel">Bonus cost</div><div class="fval">'+s.cost+'</div>' +
     '<div class="flabel">Measure</div><div class="fval">'+s.measure+'</div>' +
     '<div class="flabel">Template</div>' +
-    '<div class="btns">'+s.tmpl.map((t,n)=>'<a class="btn'+(n===0?" pri":"")+'" href="'+PREV+t[1]+'?b='+BUILD+'" target="_blank" rel="noopener">'+t[0]+'</a>').join("")+'</div>' +
+    (s.tmpl ? '<div class="btns">'+s.tmpl.map((t,n)=>'<a class="btn'+(n===0?" pri":"")+'" href="'+PREV+t[1]+'?b='+BUILD+'" target="_blank" rel="noopener">'+t[0]+'</a>').join("")+'</div>'
+            : '<div class="fval" style="color:var(--dim)">Not built yet.</div>') +
     (s.crm ? '<div class="flabel">In RapidPace <span style="font-weight:600;letter-spacing:0;text-transform:none;color:var(--dim)">&middot; needs a CRM login</span></div>' +
              '<div class="btns" style="margin-top:6px">' +
              s.crm.map(c => '<a class="btn" href="'+c[1]+'" target="_blank" rel="noopener">'+c[0]+'</a>').join("") +
              '</div>' : '') +
-    '<div class="prevhead"><span class="flabel" style="margin:0">Preview</span>' +
-      '<span class="chipset prevtoggle" id="prevtoggle">' +
-        '<button class="chip" data-w="600" aria-pressed="true">Desktop</button>' +
-        '<button class="chip" data-w="390" aria-pressed="false">Mobile</button>' +
-      '</span></div>' +
-    '<div class="prevbox" id="prevbox"><iframe id="prevframe" title="Email preview" loading="lazy"></iframe></div>' +
-    '<p class="prevnote">Scaled down to fit. Open the template above to see it full size.</p>';
-  previewSrc = PREV + s.tmpl[0][1] + "?b=" + BUILD;
-  setPreview(600);
-  document.getElementById("prevtoggle").addEventListener("click", e => {
-    const b = e.target.closest(".chip"); if (!b) return;
-    [...e.currentTarget.querySelectorAll(".chip")].forEach(c => c.setAttribute("aria-pressed", String(c === b)));
-    setPreview(+b.dataset.w);
-  });
+    (s.tmpl ?
+      '<div class="prevhead"><span class="flabel" style="margin:0">Preview</span>' +
+        '<span class="chipset prevtoggle" id="prevtoggle">' +
+          '<button class="chip" data-w="600" aria-pressed="true">Desktop</button>' +
+          '<button class="chip" data-w="390" aria-pressed="false">Mobile</button>' +
+        '</span></div>' +
+      '<div class="prevbox" id="prevbox"><iframe id="prevframe" title="Email preview" loading="lazy"></iframe></div>' +
+      '<p class="prevnote">Scaled down to fit. Open the template above to see it full size.</p>' : '');
+  if (s.tmpl) {
+    previewSrc = PREV + s.tmpl[0][1] + "?b=" + BUILD;
+    setPreview(600);
+    document.getElementById("prevtoggle").addEventListener("click", e => {
+      const b = e.target.closest(".chip"); if (!b) return;
+      [...e.currentTarget.querySelectorAll(".chip")].forEach(c => c.setAttribute("aria-pressed", String(c === b)));
+      setPreview(+b.dataset.w);
+    });
+  }
   document.getElementById("panel").classList.add("open");
   document.getElementById("panel").setAttribute("aria-hidden","false");
   document.getElementById("scrim").classList.add("on");
@@ -340,14 +344,6 @@ renderSends(); renderLib();
 
 SENDS = [
  dict(brand="cv", date="Mon 21 Dec", time="11:00", group="THIS WEEK",
-      name="12 Days of Christmas &ndash; Day 8 reminder (win 50x in one spin)",
-      status="Needs preparation &middot; player list from Metabase", scls="prep", cost="&asymp; &euro;0", vip=True,
-      who="CasinoVibes VIPs eligible for 12 Days of Christmas (Potential VIP, Bronze, Silver, Gold, Platinum VIP, Recently Lapsed VIP, Dormant VIP; EX VIP excluded), marketing consent &middot; about 107 players &middot; Metabase CV 654 (live)",
-      what="Day 8 (21.12) of 12 Days of Christmas: win 50x in one spin &rarr; &euro;4 bonus. Press Join on today's page before playing; real money only on Jingle Vibes games. Reward credited within 24 h, 1&times; wagering, max bet &euro;5, 7 days",
-      why="Players must press Join on each day's page before playing, so a daily reminder of that day's mission drives participation. No extra bonus",
-      when="Mon 21 Dec, 11:00 CET",
-      measure="Daily joiners and completions per mission"),
- dict(brand="cv", date="Mon 21 Dec", time="11:00", group="THIS WEEK",
       name="Christmas VIP free spins &ndash; CasinoVibes",
       status="Waiting on the game and the bonus code &middot; the Hub still shows no bonus code, no subject line, no layout and no artwork, and the offer terms (minimum deposit, spin value, spin wagering, validity) are not set", scls="blocked", cost="&asymp; &euro;300", vip=True,
       who="CasinoVibes VIP tiers Bronze VIP to Platinum VIP (VIP labels), all markets, marketing consent; Potential, Dormant and EX VIP excluded &middot; about 84 players &middot; Metabase CV 661 (live)",
@@ -363,6 +359,14 @@ SENDS = [
       why="Black Friday VIP free spins (GatesofOlympus1000VIP) by segment, 7 days after the drop: VIP tiers 21 credited &rarr; 17 depositors, &euro;13,017 deposits, &euro;152 converted, GGR &euro;12,280. Dormant players 0 of 303 deposited, so they are left out. ArcaneBet weekly VIP deposit matches are too small to back (5 depositors over two sends) and are not planned",
       when="Mon 21 Dec, 11:00 CET",
       measure="Depositors within 7 days, compared with Black Friday"),
+ dict(brand="cv", date="Mon 21 Dec", time="14:00", group="THIS WEEK",
+      name="Play Together Christmas Calendar &ndash; email 1 (Mon + Tue)",
+      status="Needs preparation &middot; backoffice setup", scls="prep", cost="&asymp; &euro;0",
+      who="All players who play (active, marketing consent) + streamers &middot; Metabase CV 638 (live)",
+      what="Play Together Christmas Calendar (streamer advent calendar, 21&ndash;27 Dec): daily surprise per day plus add-ons and Slot Bounties. No bonus from us. Copy as agreed by Amir in chat (21 Dec)",
+      why="Streamer advent calendar 21&ndash;27 Dec with a daily surprise and &euro;2,300+ in add-ons. Mike asked for a weekly Play Together email, also to players who have never played Play Together. 14 Dec Play Together email: 2,792 sent, 37% opens, 1.2% clicks",
+      when="Mon 21 Dec, 14:00 CET",
+      measure="Play Together buy-ins and players vs last week; clicks to the event pages"),
  dict(brand="cv", date="Mon 21 Dec", time="15:00", group="THIS WEEK",
       name="External G1 &middot; Offer C &ndash; 20 Christmas free spins (Christmas Big Bass Bonanza) (FI + EN)",
       status="Needs preparation &middot; proposed offer", scls="prep", cost="&asymp; &euro;50",
@@ -452,6 +456,14 @@ SENDS = [
       why="Players must press Join on each day's page before playing, so a daily reminder of that day's mission drives participation. No extra bonus",
       when="Wed 23 Dec, 11:00 CET",
       measure="Daily joiners and completions per mission"),
+ dict(brand="cv", date="Wed 23 Dec", time="12:00", group="THIS WEEK",
+      name="Play Together Christmas Calendar &ndash; email 2 (Wed + Thu)",
+      status="Needs preparation &middot; backoffice setup", scls="prep", cost="&asymp; &euro;0",
+      who="All players who play (active, marketing consent) + streamers &middot; Metabase CV 638 (live)",
+      what="Play Together Christmas Calendar (streamer advent calendar, 21&ndash;27 Dec): daily surprise per day plus add-ons and Slot Bounties. No bonus from us. Copy as agreed by Amir in chat (21 Dec)",
+      why="Streamer advent calendar 21&ndash;27 Dec with a daily surprise and &euro;2,300+ in add-ons. Mike asked for a weekly Play Together email, also to players who have never played Play Together. 14 Dec Play Together email: 2,792 sent, 37% opens, 1.2% clicks",
+      when="Wed 23 Dec, 12:00 CET",
+      measure="Play Together buy-ins and players vs last week; clicks to the event pages"),
  dict(brand="cv", date="Wed 23 Dec", time="16:30", group="THIS WEEK",
       name="Christmas &ndash; last day for raffle tickets (no new bonus)",
       status="Proposed", scls="prep", cost="&asymp; &euro;300",
@@ -494,6 +506,14 @@ SENDS = [
       why="Players must press Join on each day's page before playing, so a daily reminder of that day's mission drives participation. No extra bonus",
       when="Fri 25 Dec, 11:00 CET",
       measure="Daily joiners and completions per mission"),
+ dict(brand="cv", date="Fri 25 Dec", time="12:00", group="THIS WEEK",
+      name="Play Together Christmas Calendar &ndash; email 3 (Fri &ndash; Sun)",
+      status="Needs preparation &middot; backoffice setup", scls="prep", cost="&asymp; &euro;0",
+      who="All players who play (active, marketing consent) + streamers &middot; Metabase CV 638 (live)",
+      what="Play Together Christmas Calendar (streamer advent calendar, 21&ndash;27 Dec): daily surprise per day plus add-ons and Slot Bounties. No bonus from us. Copy as agreed by Amir in chat (21 Dec)",
+      why="Streamer advent calendar 21&ndash;27 Dec with a daily surprise and &euro;2,300+ in add-ons. Mike asked for a weekly Play Together email, also to players who have never played Play Together. 14 Dec Play Together email: 2,792 sent, 37% opens, 1.2% clicks",
+      when="Fri 25 Dec, 12:00 CET",
+      measure="Play Together buy-ins and players vs last week; clicks to the event pages"),
  dict(brand="ab", date="Fri 25 Dec", time="16:30", group="THIS WEEK",
       name="Pragmatic Play Weekend Tournament &ndash; ArcaneBet (to confirm)",
       status="Waiting on the tournament &middot; Weekend Tournament 4 is still &quot;Not yet confirmed&quot; in the Hub, and the game is still to pick", scls="blocked", cost="&asymp; &euro;100",
@@ -572,25 +592,6 @@ BUILD = subprocess.check_output(['git','rev-parse','--short','HEAD']).decode().s
 # Clear an entry the moment the Hub catches up. This is a holding pen, not a
 # second source of truth: if an entry is still here in a week, chase the Hub.
 OVERRIDES = [
- dict(match=("cv", "Sun 20 Dec", "16:30"),
-      by="Amir, 18 Dec 16:51 (offer) and Bogdan, 18 Dec 17:06 (game and code)",
-      was="20 free spins at &euro;0.20 on an unnamed Pragmatic game, no code, &asymp; &euro;400",
-      set=dict(status="Prepared to test email &middot; 7513 EN + 7520 FI &middot; Sent not ticked; the 20:30 SendGrid sync failed", scls="ready",
-               cost="&asymp; &euro;1,200"),
-      sub=[("20 free spins", "60 free spins"),
-           ("a Pragmatic game Bogdan picks from the lobby file", "Fruit Party, code FRUITPARTYGO"),
-           ("a Pragmatic game from the lobby file (Bogdan)", "Fruit Party, code FRUITPARTYGO"),
-           ("Pragmatic game from the lobby file (Bogdan)", "Fruit Party, code FRUITPARTYGO"),
-           ("valid 7 days", "valid 7 days once activated")]),
- dict(match=("ab", "Sun 20 Dec", "16:30"),
-      by="Amir, 18 Dec 16:51 (offer), Bogdan, 18 Dec 17:06 (game and code), Amir, 20 Dec (same code on ArcaneBet)",
-      was="20 free spins at &euro;0.20 on an unnamed Pragmatic game, no code, &asymp; &euro;60. Its backoffice setup step was ticked on 20 Dec at 13:41, so the code is set up on ArcaneBet",
-      set=dict(status="Template 7515 ready &middot; the Hub still shows list, draft, test and sent open", scls="ready",
-               cost="&asymp; &euro;180"),
-      sub=[("20 free spins", "60 free spins"),
-           ("a Pragmatic game from the lobby file (Bogdan)", "Fruit Party, code FRUITPARTYGO"),
-           ("Pragmatic game from the lobby file (Bogdan)", "Fruit Party, code FRUITPARTYGO"),
-           ("Max bet &euro;5", "Max bet &euro;5, 7 days once activated")]),
 ]
 
 def apply_overrides(sends):
