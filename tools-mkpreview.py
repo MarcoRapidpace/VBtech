@@ -20,6 +20,8 @@ MAP = {
 }
 # matched on the file name alone, because the Stripo and Contentful paths carry long hashes
 BY_NAME = {
+  'KNeglz4iGa3iHD55ktkOFHA5LmgldETzCWCjx35B.png'  : '../img/tiles/cv-play-with-roosteeni.jpg',
+  'pgp_sugarsupremepowernudge-1ik6qeuq8b.jpg'     : '../img/tiles/cv-sugar-supreme-powernudge.jpg',
   'cv-12-days-christmas-email-hero-v3.jpg'        : '../img/preview/cv-12days-hero.jpg',
   'cvpenguinkingweekendtournament.jpg'            : '../img/banners-wide/cv-penguin-king-weekend-tournament.jpg',
   'cvpenguinkingweekendtournamentfi'              : '../img/banners-wide/cv-penguin-king-weekend-tournament-fi.jpg',
