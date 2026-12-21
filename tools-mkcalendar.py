@@ -181,7 +181,7 @@ html[data-theme="ab"] .bchip.ab{background:rgba(255,185,96,.14);color:#FFB960;bo
   </div>
 
   <h1 id="week">This week <span class="tag">Previews only &ndash; nothing is sent</span></h1>
-  <p class="lede">20 to 26 December. Every send with its brief as it stands in the CRM Hub, and a button that opens the template exactly as a player will receive it.</p>
+  <p class="lede">21 to 26 December. Every send with its brief as it stands in the CRM Hub, and a button that opens the template exactly as a player will receive it.</p>
   <p class="lede small">Click a card for the full brief. Merge tags such as <code>{{username}}</code> stay unresolved in a preview, and the unsubscribe link only works once the send is attached to a Subscription in RapidPace. Earlier days of the week, with their results, are in the Hub.</p>
   <div class="week" id="sends"></div>
 
@@ -339,27 +339,6 @@ renderSends(); renderLib();
 """
 
 SENDS = [
- dict(brand="cv", date="Sun 20 Dec", time="16:30", group="THIS WEEK",
-      name="Pragmatic Sunday &ndash; Holiday Prize Express + deposit spins",
-      status="Ready &middot; Fruit Party, FRUITPARTYGO", scls="ready", cost="&asymp; &euro;1,200",
-      who="Non-VIP depositors of the last 14 days with no deposit since Fri 18 Dec 00:00 CET, marketing consent &middot; 290 on the CV 655 export of 20 Dec 12:06, split by country: Suomi 257, English 33 (the one &Aring;land player goes English, &Aring;land is Swedish-speaking)",
-      what="Holiday Prize Express (Pragmatic network: collect 3 festive symbols in Xmas slots for multipliers or free spins) as the headline. Sunday offer: deposit &euro;40 on Sun 20 Dec &rarr; 60 free spins at &euro;0.20 (or equivalent) on Fruit Party, code FRUITPARTYGO. 1x wagering on winnings, max bet &euro;5 or equivalent, valid 7 days once activated, one claim per player. One line: Penguin King weekend tournament and Game of the Week end tonight 23:59",
-      why="Sunday is the weakest deposit day; Pragmatic promotion (Holiday Prize Express) with Sunday deposit spins",
-      when="Sun 20 Dec, 16:30 CET",
-      measure="Sunday depositors and claims vs the last 6 Sundays (CV Sunday average about &euro;14.6k deposits)",
-      tmpl=[("English","cv-pragmatic-sunday.html"),("Suomi","cv-pragmatic-sunday-fi.html")],
-      crm=[("English &middot; 7513","https://app.rapidpacecrm.com/kti6tdgacg/templates/email/7513"),("Suomi &middot; 7520","https://app.rapidpacecrm.com/kti6tdgacg/templates/email/7520")]),
- dict(brand="ab", date="Sun 20 Dec", time="16:30", group="THIS WEEK",
-      name="Pragmatic Sunday &ndash; Holiday Prize Express + deposit spins (CA / NZ / other)",
-      status="Ready &middot; Fruit Party, FRUITPARTYGO", scls="ready", cost="&asymp; &euro;180",
-      who="Non-VIP depositors of the last 14 days with no deposit since Fri 18 Dec 00:00 CET, marketing consent &middot; 30 on the AB 484 export of 20 Dec 12:06, one English list: Canada 14, New Zealand 5, Ireland 4, Finland 4, then Norway, Sweden and Greece. ArcaneBet has never split a send by language and has no Finnish template",
-      what="60 free spins at &euro;0.2 on Fruit Party, code FRUITPARTYGO, after a &euro;40 deposit (or CAD/NZD). 1x wagering on winnings. Max bet &euro;5, 7 days once activated",
-      why="Same as CasinoVibes: Pragmatic promotion with Sunday deposit spins",
-      when="Sun 20 Dec, 16:30 CET",
-      measure="Sunday depositors and claims vs the last 6 Sundays (CV Sunday average about &euro;14.6k deposits)",
-      tmpl=[("English","ab-pragmatic-sunday.html")],
-      crm=[("Template 7515","https://app.rapidpacecrm.com/xzmbsrrysf/templates/email/7515")]),
-
  dict(brand="cv", date="Mon 21 Dec", time="11:00", group="THIS WEEK",
       name="12 Days of Christmas &ndash; Day 8 reminder (win 50x in one spin)",
       status="Needs preparation &middot; player list from Metabase", scls="prep", cost="&asymp; &euro;0", vip=True,
@@ -370,7 +349,7 @@ SENDS = [
       measure="Daily joiners and completions per mission"),
  dict(brand="cv", date="Mon 21 Dec", time="11:00", group="THIS WEEK",
       name="Christmas VIP free spins &ndash; CasinoVibes",
-      status="Needs preparation &middot; proposed offer", scls="prep", cost="&asymp; &euro;300", vip=True,
+      status="Waiting on the game and the bonus code &middot; the Hub still shows no bonus code, no subject line, no layout and no artwork, and the offer terms (minimum deposit, spin value, spin wagering, validity) are not set", scls="blocked", cost="&asymp; &euro;300", vip=True,
       who="CasinoVibes VIP tiers Bronze VIP to Platinum VIP (VIP labels), all markets, marketing consent; Potential, Dormant and EX VIP excluded &middot; about 84 players &middot; Metabase CV 661 (live)",
       what="Subject: Your Christmas free spins are here. 50 free spins on Pragmatic Christmas version of a popular low/medium-volatility title &ndash; team picks, no deposit needed. Max bet &euro;5",
       why="Black Friday VIP free spins (GatesofOlympus1000VIP) by segment, 7 days after the drop: VIP tiers 116 credited &rarr; 87 depositors, &euro;38,838 deposits, &euro;199 converted, GGR &euro;20,360. Dormant players 0 of 136 deposited, so they are left out. Followed next day by the Christmas &amp; New Year VIP deposit offer",
@@ -378,7 +357,7 @@ SENDS = [
       measure="Depositors within 7 days, compared with Black Friday"),
  dict(brand="ab", date="Mon 21 Dec", time="11:00", group="THIS WEEK",
       name="Christmas VIP free spins &ndash; ArcaneBet",
-      status="Needs preparation &middot; proposed offer", scls="prep", cost="&asymp; &euro;200", vip=True,
+      status="Waiting on the game and the bonus code &middot; the Hub still shows no bonus code, no subject line, no layout and no artwork, and the offer terms (minimum deposit, spin value, spin wagering, validity) are not set", scls="blocked", cost="&asymp; &euro;200", vip=True,
       who="ArcaneBet VIP tiers Bronze VIP to Platinum VIP (VIP labels), marketing consent; Potential, Dormant and EX VIP excluded &middot; about 19 players &middot; Metabase AB 499 (live, by market slot)",
       what="Subject: Your Christmas free spins are here. 50 free spins on Pragmatic Christmas version of a popular low/medium-volatility title &ndash; team picks, no deposit needed (or CAD/NZD). Max bet &euro;5",
       why="Black Friday VIP free spins (GatesofOlympus1000VIP) by segment, 7 days after the drop: VIP tiers 21 credited &rarr; 17 depositors, &euro;13,017 deposits, &euro;152 converted, GGR &euro;12,280. Dormant players 0 of 303 deposited, so they are left out. ArcaneBet weekly VIP deposit matches are too small to back (5 depositors over two sends) and are not planned",
