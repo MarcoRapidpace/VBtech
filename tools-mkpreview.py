@@ -23,6 +23,7 @@ BY_NAME = {
   'KNeglz4iGa3iHD55ktkOFHA5LmgldETzCWCjx35B.png'  : '../img/tiles/cv-play-with-roosteeni.jpg',
   'pgp_sugarsupremepowernudge-1ik6qeuq8b.jpg'     : '../img/tiles/cv-sugar-supreme-powernudge.jpg',
   'pgp_thedoghousemegaways-1i42g2da00.jpg'         : '../img/tiles/cv-dog-house-megaways.jpg',
+  'ab-5-lions-megaways-2.jpg'                       : '../img/tiles/ab-5-lions-megaways-2.jpg',
   'cv-12-days-christmas-email-hero-v3.jpg'        : '../img/preview/cv-12days-hero.jpg',
   'cvpenguinkingweekendtournament.jpg'            : '../img/banners-wide/cv-penguin-king-weekend-tournament.jpg',
   'cvpenguinkingweekendtournamentfi'              : '../img/banners-wide/cv-penguin-king-weekend-tournament-fi.jpg',
