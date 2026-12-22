@@ -85,3 +85,16 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
+# Phone-width wrapper for each preview, so "Open mobile in new tab" shows a full-height phone view.
+import pathlib
+_dir = pathlib.Path(__file__).resolve().parent / "preview"
+for _f in sorted(_dir.glob("*.html")):
+    if _f.name.startswith("mobile-"):
+        continue
+    (_dir / ("mobile-" + _f.name)).write_text(
+        '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<title>Mobile view: %s</title><style>html,body{margin:0;height:100%%;background:#2b2d33}'
+        'iframe{display:block;margin:0 auto;width:390px;max-width:100%%;height:100%%;border:0;background:#fff}</style></head>'
+        '<body><iframe src="%s" title="Mobile preview"></iframe></body></html>\n' % (_f.stem, _f.name), encoding="utf-8")
