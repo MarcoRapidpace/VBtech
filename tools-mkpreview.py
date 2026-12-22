@@ -21,6 +21,12 @@ MAP = {
 }
 # matched on the file name alone, because the Stripo and Contentful paths carry long hashes
 BY_NAME = {
+  'spm-3-zeus-pots-1liihs92ba5.jpg' : '../img/tiles/ab-new-spm-3-zeus-pots.jpg',
+  'rbp-wildfire-rush-island-power-1liihsa2ba8.jpg' : '../img/tiles/ab-new-rbp-wildfire-rush-island-power.jpg',
+  'pp-man-vs-ape-1li80lk2ans.jpg' : '../img/tiles/ab-new-pp-man-vs-ape.jpg',
+  'hsg-lead-for-lunch-1li80ll2apn.jpg' : '../img/tiles/ab-new-hsg-lead-for-lunch.jpg',
+  'gam-ramsesbookdeluxe-4x5.png' : '../img/tiles/cv-pt-ramses.jpg',
+  'bgm_bonanzatrillion-1kc58dp18vt.jpg' : '../img/tiles/cv-pt-bonanza-trillion.jpg',
   'spm-3-zeus-pots-1liii2d2786.jpg' : '../img/tiles/ab-new-spm-3-zeus-pots.jpg',
   'rbp-wildfire-rush-island-power-1liii2f2789.jpg' : '../img/tiles/ab-new-rbp-wildfire-rush-island-power.jpg',
   'pp-man-vs-ape-1li80n2271o.jpg' : '../img/tiles/ab-new-pp-man-vs-ape.jpg',
