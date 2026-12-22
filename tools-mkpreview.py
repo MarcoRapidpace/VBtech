@@ -14,12 +14,20 @@ SG   = 'https://cdn.mcauto-images-production.sendgrid.net/11ce437dc832b390/'
 STRIPO = 'https://egxor.stripocdnplugin.email/content/'
 
 MAP = {
+  'https://images.ctfassets.net/aquu71aj1qdw/42C7WJRJokUphpO6eVy3nv/e9e5dd464fa77417e908dd56367c0924/image.png': '../img/preview/cv-christmas-draw-banner.jpg',
   SG + '2d2063cf-579a-44eb-af9b-0c649295e750/1200x143.png': '../img/preview/cv-header-bar.png',
   SG + 'ac6f5a21-701f-4186-9082-ecf5a073398d/692x104.png' : '../img/preview/cv-payment-logos.png',
   SG + '8365d812-42b0-40bd-acdc-b18242797854/1200x142.png': '../img/preview/ab-header-bar.png',
 }
 # matched on the file name alone, because the Stripo and Contentful paths carry long hashes
 BY_NAME = {
+  'spm-3-zeus-pots-1liii2d2786.jpg' : '../img/tiles/ab-new-spm-3-zeus-pots.jpg',
+  'rbp-wildfire-rush-island-power-1liii2f2789.jpg' : '../img/tiles/ab-new-rbp-wildfire-rush-island-power.jpg',
+  'pp-man-vs-ape-1li80n2271o.jpg' : '../img/tiles/ab-new-pp-man-vs-ape.jpg',
+  'hsg-lead-for-lunch-1li80n32722.jpg' : '../img/tiles/ab-new-hsg-lead-for-lunch.jpg',
+  'hsg_xmasdrop94-1lgs0i5qgv.jpg' : '../img/tiles/cv-xmas-xmasdrop.jpg',
+  'spm_wildsanta2-1lgtrnih0k.jpg' : '../img/tiles/cv-xmas-wildsanta2.jpg',
+  'gtt-santas-coin-express-1lh0bkt2894.jpg' : '../img/tiles/cv-xmas-santas-coin-express.jpg',
   'cv-play-with-mryolo.jpg'                        : '../img/tiles/cv-play-with-mryolo.jpg',
   'cv-play-with-caqtori.jpg'                       : '../img/tiles/cv-play-with-caqtori.jpg',
   'KNeglz4iGa3iHD55ktkOFHA5LmgldETzCWCjx35B.png'  : '../img/tiles/cv-play-with-roosteeni.jpg',
